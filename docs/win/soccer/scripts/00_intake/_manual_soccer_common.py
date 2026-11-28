@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Shared parsing helpers for manual soccer intake scripts."""
 
+import csv
 from pathlib import Path
 import re
 
@@ -11,6 +12,54 @@ TIME_RE = re.compile(
     re.IGNORECASE,
 )
 RECORD_RE = re.compile(r"\s*\([^)]*\)\s*$")
+
+TEAM_MAP_FILE = Path("docs/win/soccer/mappings/team_map_soccer.csv")
+
+# Same league spellings that name_normalization.py accepts.
+LEAGUE_ALIASES = {
+    "la liga": "laliga",
+    "la_liga": "laliga",
+    "serie a": "seriea",
+    "serie_a": "seriea",
+    "ligue 1": "ligue1",
+    "ligue_1": "ligue1",
+}
+
+_TEAM_MAP = None
+
+
+def _normalize_league_name(value: str) -> str:
+    key = (value or "").strip().lower()
+    return LEAGUE_ALIASES.get(key, key)
+
+
+def _load_team_map() -> dict:
+    team_map = {}
+
+    if not TEAM_MAP_FILE.exists():
+        return team_map
+
+    with open(TEAM_MAP_FILE, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            league = _normalize_league_name(row.get("league", ""))
+            alias = (row.get("alias") or "").strip().lower()
+            canonical = (row.get("canonical_team") or "").strip()
+
+            if league and alias and canonical:
+                team_map[(league, alias)] = canonical
+
+    return team_map
+
+
+def normalize_team(league_value: str, team: str) -> str:
+    """Return the canonical team name from team_map_soccer.csv, or the name unchanged."""
+    global _TEAM_MAP
+
+    if _TEAM_MAP is None:
+        _TEAM_MAP = _load_team_map()
+
+    key = (_normalize_league_name(league_value), (team or "").strip().lower())
+    return _TEAM_MAP.get(key, team)
 
 
 def clean_market_for_path(value: str) -> str:

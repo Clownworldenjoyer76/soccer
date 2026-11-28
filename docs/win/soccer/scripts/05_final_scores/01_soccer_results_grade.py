@@ -440,7 +440,11 @@ def process_source(
         all_rows.append(day_df)
 
     if all_rows:
-        final = pd.concat(all_rows, ignore_index=True)
+        all_columns = list(dict.fromkeys(col for frame in all_rows for col in frame.columns))
+        final = pd.concat(
+            [frame.dropna(axis=1, how="all") for frame in all_rows if not frame.empty],
+            ignore_index=True,
+        ).reindex(columns=all_columns)
         final.to_csv(master_file, index=False)
 
         (

@@ -185,11 +185,36 @@ def validate_xg_inputs(row):
     return True, parsed, component_total, total_difference, ""
 
 
+def has_no_dratings_xg(row):
+    return all(safe_float(row.get(col)) is None for col in XG_COLS)
+
+
+def row_with_pricing_xg(row):
+    """
+    Copy of the row used for pricing. A row with no DRatings xG at all (the game
+    had no DRatings prediction) prices from the trained models' goal predictions.
+    The row that is written out keeps its DRatings columns blank.
+    """
+    priced = dict(row)
+    if not has_no_dratings_xg(priced):
+        return priced
+    ml_home = safe_float(priced.get("ml_home_goals"))
+    ml_away = safe_float(priced.get("ml_away_goals"))
+    if ml_home is None or ml_away is None or ml_home < 0.0 or ml_away < 0.0:
+        return priced
+    priced["home_xg"] = ml_home
+    priced["away_xg"] = ml_away
+    priced["expected_total_goals"] = round(ml_home + ml_away, 6)
+    return priced
+
+
 def validate_xg_dataframe(df: pd.DataFrame, file_path: Path, summary: dict) -> pd.DataFrame:
     clean_rows = []
     invalid_count = 0
     for source_index, row in df.iterrows():
-        valid, parsed, component_total, total_difference, reason = validate_xg_inputs(row)
+        valid, parsed, component_total, total_difference, reason = validate_xg_inputs(
+            row_with_pricing_xg(row)
+        )
         if not valid:
             invalid_count += 1
             summary["rows_rejected_invalid_xg"] += 1
@@ -203,8 +228,9 @@ def validate_xg_dataframe(df: pd.DataFrame, file_path: Path, summary: dict) -> p
             )
             continue
         clean_row = row.copy()
-        for col in XG_COLS:
-            clean_row[col] = parsed[col]
+        if not has_no_dratings_xg(row):
+            for col in XG_COLS:
+                clean_row[col] = parsed[col]
         clean_rows.append(clean_row)
 
     if invalid_count:
@@ -546,9 +572,14 @@ def process_match_odds(df, cfg, file_path, summary):
         home_prob = safe_float(r.get("home_prob"))
         draw_prob = safe_float(r.get("draw_prob"))
         away_prob = safe_float(r.get("away_prob"))
+        if home_prob is None and draw_prob is None and away_prob is None:
+            home_prob = safe_float(r.get("ml_home_prob"))
+            draw_prob = safe_float(r.get("ml_draw_prob"))
+            away_prob = safe_float(r.get("ml_away_prob"))
 
-        dc = get_pricing(r.get("home_xg"), r.get("away_xg"), r.get("expected_total_goals"), cfg.rho)
-        if not validate_row_pricing(dc, r, cfg, file_path, source_index, "match_odds", summary):
+        px = row_with_pricing_xg(r)
+        dc = get_pricing(px.get("home_xg"), px.get("away_xg"), px.get("expected_total_goals"), cfg.rho)
+        if not validate_row_pricing(dc, px, cfg, file_path, source_index, "match_odds", summary):
             continue
 
         auth, sources, pricing_source = authoritative_market_probs(
@@ -627,8 +658,9 @@ def _process_total(df, cfg, file_path, summary, market, over_key, under_key):
     for source_index, row in df.iterrows():
         r = row.to_dict()
         r.pop("engine_match_distance", None)
-        dc = get_pricing(r.get("home_xg"), r.get("away_xg"), r.get("expected_total_goals"), cfg.rho)
-        if not validate_row_pricing(dc, r, cfg, file_path, source_index, market, summary):
+        px = row_with_pricing_xg(r)
+        dc = get_pricing(px.get("home_xg"), px.get("away_xg"), px.get("expected_total_goals"), cfg.rho)
+        if not validate_row_pricing(dc, px, cfg, file_path, source_index, market, summary):
             continue
         auth, sources, pricing_source = authoritative_market_probs(
             dc, r, market, file_path, source_index, summary
@@ -673,8 +705,9 @@ def process_btts(df, cfg, file_path, summary):
     for source_index, row in df.iterrows():
         r = row.to_dict()
         r.pop("engine_match_distance", None)
-        dc = get_pricing(r.get("home_xg"), r.get("away_xg"), r.get("expected_total_goals"), cfg.rho)
-        if not validate_row_pricing(dc, r, cfg, file_path, source_index, "btts", summary):
+        px = row_with_pricing_xg(r)
+        dc = get_pricing(px.get("home_xg"), px.get("away_xg"), px.get("expected_total_goals"), cfg.rho)
+        if not validate_row_pricing(dc, px, cfg, file_path, source_index, "btts", summary):
             continue
         auth, sources, pricing_source = authoritative_market_probs(
             dc, r, "btts", file_path, source_index, summary

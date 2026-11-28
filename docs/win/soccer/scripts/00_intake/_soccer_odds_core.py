@@ -1595,6 +1595,14 @@ def row_for_event(
     if local_kickoff.date() != requested_date:
         return None
 
+    if kickoff <= datetime.now(timezone.utc):
+        if client.verbose:
+            client.log(
+                f"  {league_name} {event_id}: kickoff "
+                f"{local_kickoff.isoformat()} already passed; skipped"
+            )
+        return None
+
     home_team, away_team = event_teams(event)
 
     competition_id = (

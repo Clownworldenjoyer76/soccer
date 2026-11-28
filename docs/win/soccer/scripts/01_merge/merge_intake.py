@@ -241,7 +241,7 @@ def process_slate(
             book_path
         )
 
-        if not preds:
+        if not preds and not books:
             clear_slate_outputs(
                 date,
                 league,
@@ -249,7 +249,7 @@ def process_slate(
 
             log(
                 f"SKIP {date} {league}: "
-                f"no normalized predictions"
+                f"no normalized predictions and no sportsbook rows"
             )
 
             summary["skipped"] += 1
@@ -456,6 +456,72 @@ def process_slate(
                 ]
             )
 
+        # Sportsbook games with no matched DRatings prediction still get rows.
+        # DRatings columns are left blank; apply_juice.py takes xG from the
+        # trained models' goal predictions for these rows.
+        ml_only_rows = 0
+
+        for gid, sportsbook in book_idx.items():
+            if gid in matched_book_ids:
+                continue
+
+            ml_only_rows += 1
+            log(
+                "SPORTSBOOK GAME WITHOUT PREDICTION | "
+                f"date={date} | "
+                f"league={league} | "
+                f"game_id={gid} | "
+                f"fixture="
+                f"{prediction_label(sportsbook)} | "
+                f"row written with blank DRatings columns"
+            )
+
+            base = [
+                sportsbook["game_id"],
+                sportsbook["sport"],
+                sportsbook["league"],
+                sportsbook["match_date"],
+                sportsbook["match_time"],
+                sportsbook["home_team"],
+                sportsbook["away_team"],
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+            ]
+
+            match_odds_rows.append(
+                base
+                + [
+                    sportsbook["dk_home_decimal"],
+                    sportsbook["dk_draw_decimal"],
+                    sportsbook["dk_away_decimal"],
+                ]
+            )
+            total_25_rows.append(
+                base
+                + [
+                    sportsbook["dk_over25_decimal"],
+                    sportsbook["dk_under25_decimal"],
+                ]
+            )
+            total_35_rows.append(
+                base
+                + [
+                    sportsbook["dk_over35_decimal"],
+                    sportsbook["dk_under35_decimal"],
+                ]
+            )
+            btts_rows.append(
+                base
+                + [
+                    sportsbook["btts_yes"],
+                    sportsbook["btts_no"],
+                ]
+            )
+
         prediction_rows = len(
             preds
         )
@@ -524,7 +590,9 @@ def process_slate(
             f"sportsbook_duplicate_game_id="
             f"{duplicate_book_ids} | "
             f"sportsbook_without_prediction="
-            f"{sportsbook_without_prediction}"
+            f"{sportsbook_without_prediction} | "
+            f"rows_without_prediction_written="
+            f"{ml_only_rows}"
         )
 
         summary[
@@ -663,10 +731,18 @@ def main():
     }
 
     try:
-        for pred_file in sorted(
-            PRED_DIR.glob("*.csv")
-        ):
-            stem = pred_file.stem
+        slate_stems = sorted(
+            {
+                path.stem
+                for path in PRED_DIR.glob("*.csv")
+            }
+            | {
+                path.stem
+                for path in BOOK_DIR.glob("*.csv")
+            }
+        )
+
+        for stem in slate_stems:
             league = None
             date = None
 
@@ -690,7 +766,7 @@ def main():
             if not league or not date:
                 log(
                     f"SKIP unrecognized file: "
-                    f"{pred_file.name}"
+                    f"{stem}.csv"
                 )
 
                 continue

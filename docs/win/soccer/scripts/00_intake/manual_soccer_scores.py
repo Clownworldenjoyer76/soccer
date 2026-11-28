@@ -12,6 +12,7 @@ from _manual_soccer_common import (
     group_rows_by_match_date,
     normalize_match_date,
     normalize_match_time,
+    normalize_team,
     prepare_manual_input,
     split_into_blocks,
     split_tabs,
@@ -139,6 +140,8 @@ def parse_match_block(block: list[str], league_value: str) -> dict:
     match_time, away_team, next_index = parse_time_and_away_team(block)
     home_team, next_index = parse_home_team(block, next_index)
     home_score, away_score = parse_scores(block, next_index)
+    home_team = normalize_team(league_value, home_team)
+    away_team = normalize_team(league_value, away_team)
 
     return {
         "sport": "soccer",
@@ -194,6 +197,22 @@ def read_existing_rows(path: Path) -> list[dict]:
     return _qodana_return_value
 
 
+def drop_duplicate_rows(rows: list[dict]) -> list[dict]:
+    kept = {}
+    order = []
+
+    for row in rows:
+        key = row_key(row)
+
+        if key not in kept:
+            kept[key] = row
+            order.append(key)
+        elif row_has_scores(row) and not row_has_scores(kept[key]):
+            kept[key] = row
+
+    return [kept[key] for key in order]
+
+
 def merge_rows(existing_rows: list[dict], incoming_rows: list[dict]) -> list[dict]:
     merged = []
     existing_by_key = {}
@@ -239,7 +258,7 @@ def merge_rows(existing_rows: list[dict], incoming_rows: list[dict]) -> list[dic
         merged.append(row)
         handled_keys.add(key)
 
-    return merged
+    return drop_duplicate_rows(merged)
 
 
 def write_csv(path: Path, rows: list[dict]) -> None:

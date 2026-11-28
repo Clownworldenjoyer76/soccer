@@ -139,9 +139,9 @@ def validate_probs(h, d, a):
     if any(v < 0 or v > 1 for v in probs):
         return False, "outside_0_1"
 
-    total = sum(probs)
+    total = round(sum(probs), 6)
 
-    if abs(total - 1.0) > PROB_SUM_TOLERANCE:
+    if abs(round(total - 1.0, 6)) > PROB_SUM_TOLERANCE:
         return False, f"sum={total:.12f}"
 
     return True, "valid"

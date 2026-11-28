@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 import traceback
 import pandas as pd
@@ -126,6 +126,90 @@ def build_game_id_map(games_file):
     log_summary(f"GAME_ID MAP | {games_file.name} | unique_games={len(game_id_map)}")
     return game_id_map
 
+def load_neighbor_games(date_str):
+    """Games files for the day before, the day of, and the day after date_str."""
+    base = datetime.strptime(date_str, "%Y_%m_%d")
+    frames = []
+    for offset in (-1, 0, 1):
+        day = (base + timedelta(days=offset)).strftime("%Y_%m_%d")
+        path = games_file_for_date(day)
+        if not path.exists():
+            continue
+        games_df = safe_read_csv(path)
+        if games_df.empty or not validate_headers(games_df, GAMES_REQUIRED, path):
+            continue
+        frames.append(normalize_key_columns(games_df))
+    if not frames:
+        return pd.DataFrame()
+    return pd.concat(frames, ignore_index=True)
+
+def apply_espn_fallback(merged, date_str, score_file):
+    """
+    ESPN (the games master) is the authority for date and home/away.
+    For score rows with no exact match, look for the same league and the same
+    two teams (either order) within one day. Accept only one unambiguous game.
+    Matched rows take ESPN's date, home team and away team; scores are swapped
+    when the score row had the teams the other way round.
+    """
+    missing_index = merged.index[merged["game_id"].isna()]
+    if len(missing_index) == 0:
+        return merged
+
+    neighbors = load_neighbor_games(date_str)
+    if neighbors.empty:
+        return merged
+
+    base = datetime.strptime(date_str, "%Y_%m_%d")
+    neighbors = neighbors.copy()
+    neighbors["day_offset"] = neighbors["match_date_key"].map(
+        lambda value: abs((datetime.strptime(value, "%Y_%m_%d") - base).days)
+    )
+
+    for idx in missing_index:
+        row = merged.loc[idx]
+        pair = {row["home_team_key"], row["away_team_key"]}
+        same_league = neighbors[neighbors["league_key"] == row["league_key"]]
+        candidates = same_league[
+            same_league.apply(
+                lambda g: {g["home_team_key"], g["away_team_key"]} == pair,
+                axis=1,
+            )
+        ]
+        if candidates.empty:
+            continue
+
+        closest = candidates[candidates["day_offset"] == candidates["day_offset"].min()]
+        if closest["game_id"].nunique() != 1:
+            log_error(
+                f"AMBIGUOUS GAME_ID MATCH | {score_file} | {row['league']} "
+                f"{row['match_date']} {row['home_team']} v {row['away_team']} | "
+                f"game_ids={sorted(closest['game_id'].astype(str).unique())}"
+            )
+            continue
+
+        game = closest.iloc[0]
+        reversed_order = row["home_team_key"] != game["home_team_key"]
+        if reversed_order:
+            home_score, away_score = row["away_score"], row["home_score"]
+        else:
+            home_score, away_score = row["home_score"], row["away_score"]
+
+        log_summary(
+            f"FALLBACK MATCH | {score_file.name} | game_id={game['game_id']} | "
+            f"score_row={row['match_date']} {row['home_team']} v {row['away_team']} | "
+            f"espn_row={game['match_date']} {game['home_team']} v {game['away_team']} | "
+            f"reversed={reversed_order}"
+        )
+
+        merged.loc[idx, "game_id"] = game["game_id"]
+        merged.loc[idx, "match_date"] = game["match_date"]
+        merged.loc[idx, "home_team"] = game["home_team"]
+        merged.loc[idx, "away_team"] = game["away_team"]
+        merged.loc[idx, "home_score"] = home_score
+        merged.loc[idx, "away_score"] = away_score
+
+    return merged
+
 def add_game_id_to_score_file(score_file):
     league = score_file.parent.name
     date_str = extract_date_from_dirty_score_file(score_file)
@@ -151,6 +235,8 @@ def add_game_id_to_score_file(score_file):
         on=["league_key","match_date_key","home_team_key","away_team_key"],
         how="left",
     )
+
+    merged = apply_espn_fallback(merged, date_str, score_file)
 
     missing = merged["game_id"].isna().sum()
     attached = len(merged) - missing

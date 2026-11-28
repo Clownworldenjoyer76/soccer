@@ -12,6 +12,7 @@ from _manual_soccer_common import (
     group_rows_by_match_date,
     normalize_match_date,
     normalize_match_time,
+    normalize_team,
     prepare_manual_input,
     split_into_blocks,
     split_tabs,
@@ -107,13 +108,13 @@ def parse_game_block(block: list[str], league_value: str) -> dict:
 
     match_date = normalize_match_date(block[0])
     match_time = normalize_match_time(block[1])
-    away_team = clean_team(block[2])
+    away_team = normalize_team(league_value, clean_team(block[2]))
 
     home_team_parts = split_tabs(block[3])
     if len(home_team_parts) < 2:
         raise ValueError(f"Could not parse home_team and away_prob from: {block[3]}")
 
-    home_team = clean_team(home_team_parts[0])
+    home_team = normalize_team(league_value, clean_team(home_team_parts[0]))
     away_prob = home_team_parts[1]
 
     prob_parts = split_tabs(block[4])
