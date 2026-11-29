@@ -1,25 +1,25 @@
 === ESPN endpoint diagnostic ===
-utc_time=2026-11-29T08:00:11Z
-runner=DESKTOP-PSA331V
+utc_time=2026-11-29T17:58:28Z
+runner=GitHub Actions 1000112898
 date=20261129
 league=usa.1
 
 [production_limit_1000]
 url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261129&limit=1000
 curl_exit=0
-http|content_type|bytes|effective_url=403|text/html|451|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261129&limit=1000
+http|content_type|bytes|effective_url=403|text/html|449|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261129&limit=1000
 json=no
 
 [site_api_limit_100]
 url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261129&limit=100
 curl_exit=0
-http|content_type|bytes|effective_url=403|text/html|451|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261129&limit=100
+http|content_type|bytes|effective_url=403|text/html|449|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261129&limit=100
 json=no
 
 [site_api_no_limit]
 url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261129
 curl_exit=0
-http|content_type|bytes|effective_url=403|text/html|451|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261129
+http|content_type|bytes|effective_url=403|text/html|449|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261129
 json=no
 
 [site_web_api]
@@ -31,13 +31,13 @@ json=yes type=dict | keys=code
 [cdn_scoreboard]
 url=https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261129
 curl_exit=0
-http|content_type|bytes|effective_url=200|application/json;charset=utf-8|256831|https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261129
+http|content_type|bytes|effective_url=200|application/json;charset=utf-8|257113|https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261129
 json=yes type=dict | keys=news,pinnedCount,nowFeedMD5Hash,type,content,analytics,nowFeed,ads,targeting,nowFeedCount,meta,nowFeedSupported,sport,tier2Nav
 
 [public_scoreboard_page]
 url=https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261129
 curl_exit=0
-http|content_type|bytes|effective_url=200|text/html; charset=utf-8|521296|https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261129
+http|content_type|bytes|effective_url=200|text/html; charset=utf-8|524288|https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261129
 json=no
 
 [cdn_structure]
@@ -65,13 +65,13 @@ json=yes type=dict | keys=$ref,id,uid,date,name,shortName,season,seasonType,time
 [site_summary]
 url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/summary?event=401933719
 curl_exit=0
-http|content_type|bytes|effective_url=403|text/html|448|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/summary?event=401933719
+http|content_type|bytes|effective_url=403|text/html|446|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/summary?event=401933719
 json=no
 
 [cdn_game]
 url=https://cdn.espn.com/core/soccer/game?xhr=1&gameId=401933719
 curl_exit=0
-http|content_type|bytes|effective_url=200|text/html;charset=UTF-8|270662|http://cdn.espn.com/core/soccer/match?gameId=401933719
+http|content_type|bytes|effective_url=200|text/html;charset=UTF-8|274941|http://cdn.espn.com/core/soccer/match?gameId=401933719
 json=no
 
 [core_odds]
