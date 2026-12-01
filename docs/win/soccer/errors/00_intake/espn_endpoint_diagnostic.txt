@@ -1,6 +1,6 @@
 === ESPN endpoint diagnostic ===
-utc_time=2026-12-01T08:00:09Z
-runner=DESKTOP-PSA331V
+utc_time=2026-12-01T11:36:45Z
+runner=GitHub Actions 1000113136
 date=20261201
 league=usa.1
 
@@ -19,7 +19,7 @@ json=no
 [site_api_no_limit]
 url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261201
 curl_exit=0
-http|content_type|bytes|effective_url=403|text/html|449|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261201
+http|content_type|bytes|effective_url=403|text/html|451|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261201
 json=no
 
 [site_web_api]
@@ -31,13 +31,13 @@ json=yes type=dict | keys=code
 [cdn_scoreboard]
 url=https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261201
 curl_exit=0
-http|content_type|bytes|effective_url=200|application/json;charset=utf-8|267281|https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261201
+http|content_type|bytes|effective_url=200|application/json;charset=utf-8|265629|https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261201
 json=yes type=dict | keys=news,pinnedCount,nowFeedMD5Hash,type,content,analytics,nowFeed,ads,targeting,nowFeedCount,meta,nowFeedSupported,sport,tier2Nav
 
 [public_scoreboard_page]
 url=https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261201
 curl_exit=0
-http|content_type|bytes|effective_url=200|text/html; charset=utf-8|521323|https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261201
+http|content_type|bytes|effective_url=202|text/html; charset=UTF-8|0|https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261201
 json=no
 
 [cdn_structure]
@@ -71,7 +71,7 @@ json=no
 [cdn_game]
 url=https://cdn.espn.com/core/soccer/game?xhr=1&gameId=401933719
 curl_exit=0
-http|content_type|bytes|effective_url=200|text/html;charset=UTF-8|310515|http://cdn.espn.com/core/soccer/match?gameId=401933719
+http|content_type|bytes|effective_url=200|text/html;charset=UTF-8|310475|http://cdn.espn.com/core/soccer/match?gameId=401933719
 json=no
 
 [core_odds]
