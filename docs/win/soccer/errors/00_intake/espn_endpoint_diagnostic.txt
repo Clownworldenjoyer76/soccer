@@ -1,5 +1,5 @@
 === ESPN endpoint diagnostic ===
-utc_time=2026-12-03T15:31:07Z
+utc_time=2026-12-03T17:13:38Z
 runner=DESKTOP-PSA331V
 date=20261203
 league=usa.1
@@ -31,13 +31,13 @@ json=yes type=dict | keys=code
 [cdn_scoreboard]
 url=https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261203
 curl_exit=0
-http|content_type|bytes|effective_url=200|application/json;charset=utf-8|213095|https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261203
+http|content_type|bytes|effective_url=200|application/json;charset=utf-8|213705|https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261203
 json=yes type=dict | keys=news,pinnedCount,nowFeedMD5Hash,type,content,analytics,nowFeed,ads,targeting,nowFeedCount,meta,nowFeedSupported,sport,tier2Nav
 
 [public_scoreboard_page]
 url=https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261203
 curl_exit=0
-http|content_type|bytes|effective_url=200|text/html; charset=utf-8|524476|https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261203
+http|content_type|bytes|effective_url=200|text/html; charset=utf-8|523828|https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261203
 json=no
 
 [cdn_structure]
@@ -64,13 +64,13 @@ json=no
 [cdn_game]
 url=https://cdn.espn.com/core/soccer/game?xhr=1&gameId=401937601
 curl_exit=0
-http|content_type|bytes|effective_url=200|text/html;charset=UTF-8|303650|http://cdn.espn.com/core/soccer/match?gameId=401937601
+http|content_type|bytes|effective_url=200|text/html;charset=UTF-8|303610|http://cdn.espn.com/core/soccer/match?gameId=401937601
 json=no
 
 [core_odds]
 url=https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/events/401937601/competitions/401937601/odds?limit=100
 curl_exit=0
-http|content_type|bytes|effective_url=200|application/json;charset=utf-8|6495|https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/events/401937601/competitions/401937601/odds?limit=100
+http|content_type|bytes|effective_url=200|application/json;charset=utf-8|6497|https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/events/401937601/competitions/401937601/odds?limit=100
 json=yes type=dict | keys=count,pageIndex,pageSize,pageCount,items | items=1
 
 [core_propbets]
