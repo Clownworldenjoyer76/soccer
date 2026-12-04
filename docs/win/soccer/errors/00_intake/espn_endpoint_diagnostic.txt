@@ -1,6 +1,6 @@
 === ESPN endpoint diagnostic ===
-utc_time=2026-12-04T08:01:01Z
-runner=DESKTOP-PSA331V
+utc_time=2026-12-04T10:50:09Z
+runner=GitHub Actions 1000113409
 date=20261204
 league=usa.1
 
@@ -31,13 +31,13 @@ json=yes type=dict | keys=code
 [cdn_scoreboard]
 url=https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261204
 curl_exit=0
-http|content_type|bytes|effective_url=200|application/json;charset=utf-8|217902|https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261204
+http|content_type|bytes|effective_url=200|application/json;charset=utf-8|211541|https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261204
 json=yes type=dict | keys=news,pinnedCount,nowFeedMD5Hash,type,content,analytics,nowFeed,ads,targeting,nowFeedCount,meta,nowFeedSupported,sport,tier2Nav
 
 [public_scoreboard_page]
 url=https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261204
 curl_exit=0
-http|content_type|bytes|effective_url=200|text/html; charset=utf-8|380985|https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261204
+http|content_type|bytes|effective_url=202|text/html; charset=UTF-8|0|https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261204
 json=no
 
 [cdn_structure]
@@ -64,7 +64,7 @@ json=no
 [cdn_game]
 url=https://cdn.espn.com/core/soccer/game?xhr=1&gameId=401937601
 curl_exit=0
-http|content_type|bytes|effective_url=200|text/html;charset=UTF-8|308094|http://cdn.espn.com/core/soccer/match?gameId=401937601
+http|content_type|bytes|effective_url=200|text/html;charset=UTF-8|308140|http://cdn.espn.com/core/soccer/match?gameId=401937601
 json=no
 
 [core_odds]
