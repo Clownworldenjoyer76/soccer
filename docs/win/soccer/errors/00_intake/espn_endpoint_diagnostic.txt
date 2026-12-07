@@ -1,81 +1,83 @@
 === ESPN endpoint diagnostic ===
-utc_time=2026-12-06T08:01:10Z
+utc_time=2026-12-07T08:02:15Z
 runner=DESKTOP-PSA331V
-date=20261206
+date=20261207
 league=usa.1
 
 [production_limit_1000]
-url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261206&limit=1000
+url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261207&limit=1000
 curl_exit=0
-http|content_type|bytes|effective_url=403|text/html|451|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261206&limit=1000
+http|content_type|bytes|effective_url=403|text/html|451|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261207&limit=1000
 json=no
 
 [site_api_limit_100]
-url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261206&limit=100
+url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261207&limit=100
 curl_exit=0
-http|content_type|bytes|effective_url=403|text/html|451|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261206&limit=100
+http|content_type|bytes|effective_url=403|text/html|451|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261207&limit=100
 json=no
 
 [site_api_no_limit]
-url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261206
+url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261207
 curl_exit=0
-http|content_type|bytes|effective_url=403|text/html|451|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261206
+http|content_type|bytes|effective_url=403|text/html|451|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261207
 json=no
 
 [site_web_api]
-url=https://site.web.api.espn.com/apis/v2/sports/soccer/usa.1/scoreboard?region=us&lang=en&contentorigin=espn&isqualified=true&limit=1000&dates=20261206
+url=https://site.web.api.espn.com/apis/v2/sports/soccer/usa.1/scoreboard?region=us&lang=en&contentorigin=espn&isqualified=true&limit=1000&dates=20261207
 curl_exit=0
-http|content_type|bytes|effective_url=404||12|https://site.web.api.espn.com/apis/v2/sports/soccer/usa.1/scoreboard?region=us&lang=en&contentorigin=espn&isqualified=true&limit=1000&dates=20261206
+http|content_type|bytes|effective_url=404||12|https://site.web.api.espn.com/apis/v2/sports/soccer/usa.1/scoreboard?region=us&lang=en&contentorigin=espn&isqualified=true&limit=1000&dates=20261207
 json=yes type=dict | keys=code
 
 [cdn_scoreboard]
-url=https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261206
+url=https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261207
 curl_exit=0
-http|content_type|bytes|effective_url=200|application/json;charset=utf-8|218432|https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261206
+http|content_type|bytes|effective_url=200|application/json;charset=utf-8|258566|https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261207
 json=yes type=dict | keys=news,pinnedCount,nowFeedMD5Hash,type,content,analytics,nowFeed,ads,targeting,nowFeedCount,meta,nowFeedSupported,sport,tier2Nav
 
 [public_scoreboard_page]
-url=https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261206
+url=https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261207
 curl_exit=0
-http|content_type|bytes|effective_url=200|text/html; charset=utf-8|428511|https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261206
+http|content_type|bytes|effective_url=200|text/html; charset=utf-8|381361|https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261207
 json=no
 
 [cdn_structure]
 top_level_keys=news,pinnedCount,nowFeedMD5Hash,type,content,analytics,nowFeed,ads,targeting,nowFeedCount,meta,nowFeedSupported,sport,tier2Nav
 event_list_paths_found=1
-event_list_path=$.content.sbData.events count=1
-event_candidates_found=1
-event_1=id:401937601 competition:401937601 date:2026-12-06T00:30Z home:New England Revolution away:Columbus Crew path:$.content.sbData.events[0]
-selected_event_id=401937601
-selected_competition_id=401937601
+event_list_path=$.content.sbData.events count=3
+event_candidates_found=3
+event_1=id:401937455 competition:401937455 date:2026-12-06T17:00Z home:Charlotte FC away:FC Cincinnati path:$.content.sbData.events[0]
+event_2=id:401937600 competition:401937600 date:2026-12-06T20:30Z home:FC Dallas away:St. Louis CITY SC path:$.content.sbData.events[1]
+event_3=id:401937447 competition:401937447 date:2026-12-06T23:30Z home:Vancouver Whitecaps away:San Jose Earthquakes path:$.content.sbData.events[2]
+selected_event_id=401937455
+selected_competition_id=401937455
 
 [core_event]
-url=https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/events/401937601
+url=https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/events/401937455
 curl_exit=0
-http|content_type|bytes|effective_url=200|application/json;charset=utf-8|12584|https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/events/401937601
+http|content_type|bytes|effective_url=200|application/json;charset=utf-8|12668|https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/events/401937455
 json=yes type=dict | keys=$ref,id,uid,date,name,shortName,season,seasonType,timeValid,competitions,links,venues,league
 
 [site_summary]
-url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/summary?event=401937601
+url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/summary?event=401937455
 curl_exit=0
-http|content_type|bytes|effective_url=403|text/html|448|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/summary?event=401937601
+http|content_type|bytes|effective_url=403|text/html|448|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/summary?event=401937455
 json=no
 
 [cdn_game]
-url=https://cdn.espn.com/core/soccer/game?xhr=1&gameId=401937601
+url=https://cdn.espn.com/core/soccer/game?xhr=1&gameId=401937455
 curl_exit=0
-http|content_type|bytes|effective_url=200|text/html;charset=UTF-8|337842|http://cdn.espn.com/core/soccer/match?gameId=401937601
+http|content_type|bytes|effective_url=200|text/html;charset=UTF-8|340920|http://cdn.espn.com/core/soccer/match?gameId=401937455
 json=no
 
 [core_odds]
-url=https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/events/401937601/competitions/401937601/odds?limit=100
+url=https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/events/401937455/competitions/401937455/odds?limit=100
 curl_exit=0
-http|content_type|bytes|effective_url=200|application/json;charset=utf-8|11232|https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/events/401937601/competitions/401937601/odds?limit=100
-json=yes type=dict | keys=count,pageIndex,pageSize,pageCount,items | items=2
+http|content_type|bytes|effective_url=200|application/json;charset=utf-8|45594|https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/events/401937455/competitions/401937455/odds?limit=100
+json=yes type=dict | keys=count,pageIndex,pageSize,pageCount,items | items=3
 
 [core_propbets]
-url=https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/events/401937601/competitions/401937601/propbets?limit=2000
+url=https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/events/401937455/competitions/401937455/propbets?limit=2000
 curl_exit=0
-http|content_type|bytes|effective_url=404||52|https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/events/401937601/competitions/401937601/propbets?limit=2000
+http|content_type|bytes|effective_url=404||52|https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/events/401937455/competitions/401937455/propbets?limit=2000
 json=yes type=dict | keys=error
 
