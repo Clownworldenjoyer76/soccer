@@ -476,6 +476,39 @@ jobs:
             --date "${RUN_DATE}" \
             2>&1 | tee docs/win/soccer/errors/01_merge/mls_ml_infer.txt
 
+      # Preserve completed inference before pricing, so a downstream failure
+      # cannot discard the runner's historical ML outputs or intake snapshot.
+      - name: Create soccer ML checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHECKPOINT="${RUNNER_TEMP}/soccer-ml-checkpoint.tar.gz"
+          printf 'commit=%s\nrun_id=%s\nrun_attempt=%s\nrun_date=%s\n' \
+            "${GITHUB_SHA}" "${GITHUB_RUN_ID}" "${GITHUB_RUN_ATTEMPT}" "${RUN_DATE}" \
+            > "${RUNNER_TEMP}/soccer-ml-checkpoint.txt"
+          tar -czf "${CHECKPOINT}" \
+            -C "${GITHUB_WORKSPACE}" \
+            docs/win/soccer/00_intake \
+            docs/win/soccer/01_merge \
+            docs/win/soccer/mappings \
+            docs/win/soccer/05_final_scores/results/final_scores \
+            docs/win/soccer/05_final_scores/results/final_scores_dirty \
+            docs/win/soccer/errors/00_intake \
+            docs/win/soccer/errors/01_merge \
+            -C "${RUNNER_TEMP}" soccer-ml-checkpoint.txt
+          test -s "${CHECKPOINT}"
+          tar -tzf "${CHECKPOINT}" > /dev/null
+          ls -lh "${CHECKPOINT}"
+
+      - name: Upload soccer ML checkpoint
+        uses: actions/upload-artifact@v4
+        with:
+          name: soccer-ml-checkpoint-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/soccer-ml-checkpoint.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
       # Restore the pipeline's existing Python version/dependencies after EPL inference.
       - name: Restore Python 3.11
         uses: actions/setup-python@v5
@@ -483,7 +516,20 @@ jobs:
           python-version: "3.11"
 
       - name: Soccer juice
+        id: soccer-juice
         run: python docs/win/soccer/scripts/02_juice/apply_juice.py
+
+      - name: Show soccer pricing failures
+        if: ${{ always() && steps.soccer-juice.outcome == 'failure' }}
+        shell: bash
+        run: |
+          LOG="docs/win/soccer/errors/02_juice/apply_juice_log.txt"
+          if [[ -f "${LOG}" ]]; then
+            echo "=== Pricing validation failures and summary ==="
+            grep -E 'REJECT |ERROR |SUMMARY:|FAILED|FATAL:' "${LOG}" || true
+          else
+            echo "Pricing log was not created. Inspect the Soccer juice step."
+          fi
 
       - name: Soccer edges
         run: python docs/win/soccer/scripts/03_edges/build_edges.py
@@ -633,3 +679,16 @@ jobs:
           git diff --cached --quiet || git commit -m "chore: update soccer pipeline health"
           git pull --rebase --autostash origin main
           git push origin main
+
+      # Upload logs even when a preceding stage stops the normal workflow.
+      - name: Upload soccer pipeline failure logs
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: soccer-pipeline-failure-logs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            docs/win/soccer/errors/
+            docs/win/soccer/05_final_scores/errors/
+            docs/win/soccer/pipeline_health.json
+          if-no-files-found: warn
+          retention-days: 7

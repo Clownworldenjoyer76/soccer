@@ -91,6 +91,8 @@ ML_MARKET_COLUMNS = {
 def log(msg: str) -> None:
     with open(LOG_FILE, "a", encoding="utf-8") as log_handle:
         log_handle.write(f"{datetime.now(timezone.utc).isoformat()} | {msg}\n")
+    if msg.startswith(("REJECT ", "ERROR ", "SUMMARY:", "DC UNAVAILABLE", "LEGACY JUICE UNAVAILABLE")):
+        print(msg, flush=True)
 
 
 def safe_float(val):
@@ -655,15 +657,30 @@ def process_match_odds(df, cfg, file_path, summary):
             None if away_prob is None or away_extra is None else away_prob + away_extra,
         ]
         juiced_probs = normalize_probs(raw_probs)
+        legacy_juice_status = "valid"
         if not validate_threeway_probs(juiced_probs):
-            summary["rows_rejected_invalid_adjusted_1x2"] += 1
+            # A failed legacy adjustment is not a failed ML market prediction.
+            # Preserve the adjustment inputs, leave diagnostic probabilities
+            # and decimals blank, and still enforce authoritative fair prices.
+            if str(r.get("league", "")).strip().casefold() not in ML_PRICING_LEAGUES:
+                summary["rows_rejected_invalid_adjusted_1x2"] += 1
+                log(
+                    "REJECT INVALID ADJUSTED 1X2 | "
+                    f"file={file_path.name} | line={source_index + 2} | "
+                    f"game_id={r.get('game_id', '')} | raw={raw_probs!r}"
+                )
+                continue
+            legacy_juice_status = "unavailable_invalid_adjustment"
+            summary["rows_legacy_juice_unavailable"] = (
+                summary.get("rows_legacy_juice_unavailable", 0) + 1
+            )
             log(
-                "REJECT INVALID ADJUSTED 1X2 | "
+                "LEGACY JUICE UNAVAILABLE | "
                 f"file={file_path.name} | line={source_index + 2} | "
                 f"game_id={r.get('game_id', '')} | raw={raw_probs!r} | "
-                f"normalized={juiced_probs!r}"
+                "authoritative ML probabilities retained"
             )
-            continue
+            juiced_probs = [None, None, None]
 
         engine_home_decimal = safe_decimal(auth["home_win"])
         engine_draw_decimal = safe_decimal(auth["draw"])
@@ -681,6 +698,7 @@ def process_match_odds(df, cfg, file_path, summary):
 
         r.update(
             {
+                "legacy_juice_status": legacy_juice_status,
                 "home_extra_juice": home_extra,
                 "draw_extra_juice": draw_extra,
                 "away_extra_juice": away_extra,
@@ -871,6 +889,7 @@ def main():
         "rows_rejected_invalid_xg": 0,
         "rows_dc_unavailable_negative_ml_goals": 0,
         "rows_rejected_invalid_adjusted_1x2": 0,
+        "rows_legacy_juice_unavailable": 0,
         "rows_rejected_pricing_invariant": 0,
         "empty": 0,
         "skipped": 0,
@@ -900,6 +919,7 @@ def main():
         f"rows_rejected_invalid_xg={summary['rows_rejected_invalid_xg']} | "
         f"rows_dc_unavailable_negative_ml_goals={summary['rows_dc_unavailable_negative_ml_goals']} | "
         f"rows_rejected_invalid_adjusted_1x2={summary['rows_rejected_invalid_adjusted_1x2']} | "
+        f"rows_legacy_juice_unavailable={summary['rows_legacy_juice_unavailable']} | "
         f"rows_rejected_pricing_invariant={summary['rows_rejected_pricing_invariant']} | "
         f"empty={summary['empty']} | skipped={summary['skipped']} | errors={summary['errors']}"
     )
