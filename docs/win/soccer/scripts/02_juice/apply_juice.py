@@ -227,13 +227,53 @@ def row_with_pricing_xg(row):
     return priced
 
 
+def ml_goal_status(row):
+    values = [safe_float(row.get(c)) for c in ("ml_home_goals", "ml_away_goals")]
+    if any(v is None for v in values):
+        return "missing_or_nonfinite"
+    return "negative" if any(v < 0 for v in values) else "valid"
+
+
+def dc_unavailable_for_negative_epl_goals(row, priced):
+    # Only the audited failure class: finite negative EPL regression outputs,
+    # with no independent goal forecast. Never bypass malformed native xG or
+    # projections, missing/nonfinite ML goals, or non-EPL validation failures.
+    return (
+        str(row.get("league", "")).strip().casefold() == "epl"
+        and "epl" in ML_PRICING_LEAGUES
+        and priced.get("dc_goal_rate_source") == "ml_goals"
+        and (not is_present(row.get("goal_forecast_source")) or str(row.get("goal_forecast_source")).strip() in {"none", "missing", "unavailable"})
+        and ml_goal_status(row) == "negative"
+    )
+
+
+def dc_for_market(row, cfg, file_path, source_index, market, summary):
+    priced = row_with_pricing_xg(row)
+    if dc_unavailable_for_negative_epl_goals(row, priced):
+        priced["dc_goal_rate_source"] = "unavailable_negative_ml_goals"
+        # Diagnostic fields intentionally absent; authoritative_market_probs
+        # still validates every independent ML market probability and fair price.
+        return priced, dict.fromkeys(("lambda_home", "lambda_away", "home_win", "draw", "away_win",
+                                      "over2_5", "under2_5", "over3_5", "under3_5", "btts_yes", "btts_no"))
+    dc = get_pricing(priced.get("home_xg"), priced.get("away_xg"), priced.get("expected_total_goals"), cfg.rho)
+    if not validate_row_pricing(dc, priced, cfg, file_path, source_index, market, summary):
+        return priced, None
+    return priced, dc
+
+
 def validate_xg_dataframe(df: pd.DataFrame, file_path: Path, summary: dict) -> pd.DataFrame:
     clean_rows = []
     invalid_count = 0
     for source_index, row in df.iterrows():
-        valid, parsed, component_total, total_difference, reason = validate_xg_inputs(
-            row_with_pricing_xg(row)
-        )
+        priced = row_with_pricing_xg(row)
+        if dc_unavailable_for_negative_epl_goals(row, priced):
+            summary["rows_dc_unavailable_negative_ml_goals"] = summary.get("rows_dc_unavailable_negative_ml_goals", 0) + 1
+            log(f"DC UNAVAILABLE | file={file_path.name} | game_id={row.get('game_id', '')} | "
+                f"ml_home_goals={row.get('ml_home_goals')} | ml_away_goals={row.get('ml_away_goals')} | "
+                "negative EPL ML goal regression; independent ML market pricing still required")
+            clean_rows.append(row.copy())
+            continue
+        valid, parsed, component_total, total_difference, reason = validate_xg_inputs(priced)
         if not valid:
             invalid_count += 1
             summary["rows_rejected_invalid_xg"] += 1
@@ -596,9 +636,8 @@ def process_match_odds(df, cfg, file_path, summary):
             draw_prob = safe_float(r.get("ml_draw_prob"))
             away_prob = safe_float(r.get("ml_away_prob"))
 
-        px = row_with_pricing_xg(r)
-        dc = get_pricing(px.get("home_xg"), px.get("away_xg"), px.get("expected_total_goals"), cfg.rho)
-        if not validate_row_pricing(dc, px, cfg, file_path, source_index, "match_odds", summary):
+        px, dc = dc_for_market(r, cfg, file_path, source_index, "match_odds", summary)
+        if dc is None:
             continue
 
         auth, sources, pricing_source = authoritative_market_probs(
@@ -667,6 +706,7 @@ def process_match_odds(df, cfg, file_path, summary):
                 "engine_away_fair_decimal": engine_away_decimal,
                 "pricing_source": pricing_source,
                 "dc_goal_rate_source": px["dc_goal_rate_source"],
+                "ml_goal_status": ml_goal_status(r),
             }
         )
         out_rows.append(r)
@@ -678,9 +718,8 @@ def _process_total(df, cfg, file_path, summary, market, over_key, under_key):
     for source_index, row in df.iterrows():
         r = row.to_dict()
         r.pop("engine_match_distance", None)
-        px = row_with_pricing_xg(r)
-        dc = get_pricing(px.get("home_xg"), px.get("away_xg"), px.get("expected_total_goals"), cfg.rho)
-        if not validate_row_pricing(dc, px, cfg, file_path, source_index, market, summary):
+        px, dc = dc_for_market(r, cfg, file_path, source_index, market, summary)
+        if dc is None:
             continue
         auth, sources, pricing_source = authoritative_market_probs(
             dc, r, market, file_path, source_index, summary
@@ -707,6 +746,7 @@ def _process_total(df, cfg, file_path, summary, market, over_key, under_key):
                 "engine_under_prob_source": sources[under_key],
                 "pricing_source": pricing_source,
                 "dc_goal_rate_source": px["dc_goal_rate_source"],
+                "ml_goal_status": ml_goal_status(r),
             }
         )
         out_rows.append(r)
@@ -726,9 +766,8 @@ def process_btts(df, cfg, file_path, summary):
     for source_index, row in df.iterrows():
         r = row.to_dict()
         r.pop("engine_match_distance", None)
-        px = row_with_pricing_xg(r)
-        dc = get_pricing(px.get("home_xg"), px.get("away_xg"), px.get("expected_total_goals"), cfg.rho)
-        if not validate_row_pricing(dc, px, cfg, file_path, source_index, "btts", summary):
+        px, dc = dc_for_market(r, cfg, file_path, source_index, "btts", summary)
+        if dc is None:
             continue
         auth, sources, pricing_source = authoritative_market_probs(
             dc, r, "btts", file_path, source_index, summary
@@ -755,6 +794,7 @@ def process_btts(df, cfg, file_path, summary):
                 "engine_btts_no_prob_source": sources["btts_no"],
                 "pricing_source": pricing_source,
                 "dc_goal_rate_source": px["dc_goal_rate_source"],
+                "ml_goal_status": ml_goal_status(r),
             }
         )
         out_rows.append(r)
@@ -829,6 +869,7 @@ def main():
         "files_written": 0,
         "rows_written": 0,
         "rows_rejected_invalid_xg": 0,
+        "rows_dc_unavailable_negative_ml_goals": 0,
         "rows_rejected_invalid_adjusted_1x2": 0,
         "rows_rejected_pricing_invariant": 0,
         "empty": 0,
@@ -857,6 +898,7 @@ def main():
         f"files_written={summary['files_written']} | "
         f"rows_written={summary['rows_written']} | "
         f"rows_rejected_invalid_xg={summary['rows_rejected_invalid_xg']} | "
+        f"rows_dc_unavailable_negative_ml_goals={summary['rows_dc_unavailable_negative_ml_goals']} | "
         f"rows_rejected_invalid_adjusted_1x2={summary['rows_rejected_invalid_adjusted_1x2']} | "
         f"rows_rejected_pricing_invariant={summary['rows_rejected_pricing_invariant']} | "
         f"empty={summary['empty']} | skipped={summary['skipped']} | errors={summary['errors']}"
