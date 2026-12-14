@@ -91,6 +91,9 @@ XG_COLS = [
 
 XG_TOTAL_TOLERANCE = 0.01
 
+# Historical source columns are scoring projections, not measured xG.
+PROJECTION_COLS = ["proj_home", "proj_away"]
+
 IDENTITY_REASONS = (
     "missing_sportsbook_game_id",
     "date_mismatch",
@@ -112,6 +115,10 @@ PRED_FIELDS = [
     "home_xg",
     "away_xg",
     "expected_total_goals",
+    "proj_home",
+    "proj_away",
+    "projected_total_goals",
+    "goal_forecast_source",
     "identity_status",
     "identity_reason",
     "identity_detail",
@@ -143,6 +150,8 @@ pred_files_written = []
 total_missing_ids = 0
 total_invalid_probability_rows = 0
 total_invalid_xg_rows = 0
+total_projected_goal_rows = 0
+total_native_xg_rows = 0
 total_prediction_input_rows = 0
 total_prediction_rows_written = 0
 
@@ -547,6 +556,37 @@ def validate_xg_fields(
         total_difference,
         "",
     )
+
+
+def validate_goal_forecast(row):
+    """Retain native xG unchanged; accept a separate, complete projected-goal pair.
+
+    A malformed or partial native xG set is still rejected. Projections are
+    never substituted into the xG columns, and no score/result is consulted.
+    """
+    projections = {col: finite_float(row.get(col)) for col in PROJECTION_COLS}
+    projections_valid = all(value is not None and value >= 0 for value in projections.values())
+    has_native_xg = any(clean_text(row.get(col)) for col in XG_COLS)
+    if has_native_xg:
+        valid, parsed, component_total, difference, error = validate_xg_fields(row)
+        if not valid:
+            return False, parsed, component_total, difference, error, ""
+        if projections_valid:
+            parsed.update(projections)
+            parsed["projected_total_goals"] = round(sum(projections.values()), 6)
+        else:
+            parsed.update({col: "" for col in PROJECTION_COLS})
+            parsed["projected_total_goals"] = ""
+        return True, parsed, component_total, difference, "", "native_xg"
+    if not projections_valid:
+        return False, {}, None, None, "missing native xG and invalid/missing projected goal pair", ""
+    total = round(sum(projections.values()), 6)
+    if not math.isfinite(total):
+        return False, {}, None, None, "non-finite projected goal total", ""
+    parsed = {col: "" for col in XG_COLS}
+    parsed.update(projections)
+    parsed["projected_total_goals"] = total
+    return True, parsed, None, None, "", "projected_goals"
 
 
 def build_games_fixture_catalog():
@@ -1283,6 +1323,8 @@ def clean_predictions(
     global total_missing_ids
     global total_invalid_probability_rows
     global total_invalid_xg_rows
+    global total_projected_goal_rows
+    global total_native_xg_rows
     global total_prediction_input_rows
     global total_prediction_rows_written
 
@@ -1471,8 +1513,9 @@ def clean_predictions(
                             component_total,
                             total_difference,
                             xg_error,
+                            goal_forecast_source,
                         ) = (
-                            validate_xg_fields(
+                            validate_goal_forecast(
                                 row
                             )
                         )
@@ -1488,7 +1531,7 @@ def clean_predictions(
                                     "",
                                 )
                                 for col
-                                in XG_COLS
+                                in XG_COLS + PROJECTION_COLS
                             }
 
                             component_text = (
@@ -1545,16 +1588,9 @@ def clean_predictions(
                                 ]
                             )
 
-                        for col in (
-                            XG_COLS
-                        ):
-                            row[
-                                col
-                            ] = (
-                                parsed_xg[
-                                    col
-                                ]
-                            )
+                        for col in XG_COLS + PROJECTION_COLS + ["projected_total_goals"]:
+                            row[col] = parsed_xg[col]
+                        row["goal_forecast_source"] = goal_forecast_source
 
                         # A prediction source file
                         # is authoritative for the
@@ -1623,9 +1659,11 @@ def clean_predictions(
                             identity_detail
                         )
 
-                        rows_out.append(
-                            row
-                        )
+                        rows_out.append(row)
+                        if goal_forecast_source == "projected_goals":
+                            total_projected_goal_rows += 1
+                        else:
+                            total_native_xg_rows += 1
 
                         identity_counts[
                             identity_reason
@@ -1767,8 +1805,7 @@ def clean_predictions(
                     f"({len(rows_out)} "
                     "rows retained for "
                     "model evaluation; "
-                    f"{missing_id} cannot "
-                    "enter sportsbook merge)"
+                    f"{missing_id} lack a game ID)"
                 )
 
             except Exception as processing_exc:
@@ -1779,6 +1816,7 @@ def clean_predictions(
                     f"{processing_exc}\n"
                     f"{traceback.format_exc()}"
                 )
+                raise
 
 
 def main():
@@ -1799,7 +1837,8 @@ def main():
         "xG validation enabled | "
         f"total_tolerance="
         f"{XG_TOTAL_TOLERANCE:.6f} | "
-        "negative_values=reject"
+        "negative_values=reject | "
+        "separate_projected_goal_pair=accepted_without_xg_substitution"
     )
 
     # Normalized files are generated
@@ -1908,7 +1947,9 @@ def main():
         f"invalid_1X2_rejected="
         f"{total_invalid_probability_rows} | "
         f"invalid_xG_rejected="
-        f"{total_invalid_xg_rows}"
+        f"{total_invalid_xg_rows} | "
+        f"native_xg={total_native_xg_rows} | "
+        f"projected_goals_only={total_projected_goal_rows}"
     )
 
     log(
@@ -1932,7 +1973,14 @@ def main():
     )
 
     print(
-        "Soccer cleaner complete."
+        "Soccer cleaner complete. "
+        f"input={total_prediction_input_rows} "
+        f"retained={total_prediction_rows_written} "
+        f"native_xg={total_native_xg_rows} "
+        f"projected_goals_only={total_projected_goal_rows} "
+        f"invalid_1x2={total_invalid_probability_rows} "
+        f"invalid_goal_forecast={total_invalid_xg_rows} "
+        f"missing_identity={total_missing_ids}"
     )
 
 

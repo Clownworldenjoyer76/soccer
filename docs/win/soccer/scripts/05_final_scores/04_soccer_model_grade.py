@@ -11,6 +11,8 @@ from pathlib import Path
 import pandas as pd
 
 RAW_DIR = Path("docs/win/soccer/01_merge")
+PRED_DIR = Path("docs/win/soccer/00_intake/predictions/normalized")
+BOOK_DIR = Path("docs/win/soccer/00_intake/sportsbook/normalized")
 ENGINE_DIR = Path("docs/win/soccer/02_juice")
 SCORES_DIR = Path("docs/win/soccer/05_final_scores/results/final_scores")
 OUT_DIR = Path("docs/win/soccer/05_final_scores/model_evaluation")
@@ -198,223 +200,159 @@ def probability_metrics(h, d, a, result):
     return brier, log_loss, rps
 
 
+def clean_text(value):
+    return "" if pd.isna(value) else str(value).strip()
+
+
+def fixture_key(row, date_field="match_date"):
+    return tuple(clean_text(row.get(field, "")).casefold() for field in
+                 ("league", date_field, "home_team", "away_team"))
+
+
 def build_score_index():
     idx = {}
-    files = 0
-    rows = 0
-
-    for path in sorted(
-        SCORES_DIR.glob("*/*.csv")
-    ):
+    ids = {}
+    files = rows = 0
+    for path in sorted(SCORES_DIR.glob("*/*.csv")):
         df = read_csv(path)
-
         if df.empty:
             continue
-
-        if not valid_headers(
-            df,
-            SCORE_REQUIRED,
-            path,
-        ):
-            continue
-
+        if not valid_headers(df, SCORE_REQUIRED, path):
+            raise ValueError(f"Invalid final score schema: {path}")
         files += 1
-
         for _, r in df.iterrows():
             rows += 1
-
-            gid = game_id(
-                r.get("game_id")
-            )
-
-            league = str(
-                r.get("league", "")
-            ).lower().strip()
-
-            hs = number(
-                r.get("home_score")
-            )
-
-            aws = number(
-                r.get("away_score")
-            )
-
-            if (
-                not gid
-                or not league
-                or hs is None
-                or aws is None
-            ):
-                log_error(
-                    f"SCORE ROW EXCLUDED | "
-                    f"{path} | "
-                    f"game_id={gid}"
-                )
+            gid = game_id(r.get("game_id"))
+            key = fixture_key(r, "game_date")
+            hs, aws = number(r.get("home_score")), number(r.get("away_score"))
+            if not all(key) or any(v is None or v < 0 or not v.is_integer() for v in (hs, aws)):
+                log_error(f"INVALID FINAL SCORE | {path} | {key}")
                 continue
-
-            key = (
-                league,
-                gid,
-            )
-
+            if key[1] != path.name[:10]:
+                raise ValueError(f"Off-date final score: {path} | {key}")
+            score = {"score_game_id": gid,
+                     "score_game_date": clean_text(r.get("game_date")),
+                     "score_match_time": clean_text(r.get("match_time")),
+                     "score_home_team": clean_text(r.get("home_team")),
+                     "score_away_team": clean_text(r.get("away_team")),
+                     "home_score": hs, "away_score": aws}
             if key in idx:
-                log_error(
-                    f"DUPLICATE FINAL SCORE | "
-                    f"league={league} "
-                    f"game_id={gid}"
-                )
-                continue
-
-            idx[key] = {
-                "score_game_date": str(
-                    r.get("game_date", "")
-                ).strip(),
-                "score_match_time": str(
-                    r.get("match_time", "")
-                ).strip(),
-                "score_home_team": str(
-                    r.get("home_team", "")
-                ).strip(),
-                "score_away_team": str(
-                    r.get("away_team", "")
-                ).strip(),
-                "home_score": hs,
-                "away_score": aws,
-            }
-
-    log_summary(
-        f"FINAL SCORES INDEXED | "
-        f"files={files} "
-        f"rows={rows} "
-        f"valid_games={len(idx)}"
-    )
-
+                raise ValueError(f"Duplicate final-score fixture: {key}")
+            if gid:
+                if gid in ids and ids[gid] != key:
+                    raise ValueError(f"Final-score ID collision: {gid} | {ids[gid]} | {key}")
+                ids[gid] = key
+            idx[key] = score
+    log_summary(f"FINAL SCORES INDEXED | files={files} rows={rows} valid_games={len(idx)}")
     return idx
 
 
 def build_engine_index(path):
+    if not path.exists():
+        return {}
     df = read_csv(path)
-
     if df.empty:
         return {}
-
-    if not valid_headers(
-        df,
-        ENGINE_REQUIRED,
-        path,
-    ):
-        return {}
-
+    if not valid_headers(df, ENGINE_REQUIRED + ["league", "match_date", "home_team", "away_team"], path):
+        raise ValueError(f"Invalid engine schema: {path}")
     idx = {}
-
     for _, r in df.iterrows():
-        gid = game_id(
-            r.get("game_id")
-        )
-
-        if not gid:
+        gid = game_id(r.get("game_id"))
+        key = fixture_key(r)
+        if not gid or not all(key):
             continue
-
-        if gid in idx:
-            log_error(
-                f"DUPLICATE ENGINE GAME_ID | "
-                f"{path} | "
-                f"game_id={gid}"
-            )
-            continue
-
-        idx[gid] = r.to_dict()
-
+        if key in idx:
+            raise ValueError(f"Duplicate engine fixture: {path} | {key}")
+        idx[key] = r.to_dict()
     return idx
+
+
+def slate_rows(path, required):
+    if not path.exists():
+        return {}
+    df = read_csv(path)
+    if df.empty:
+        return {}
+    if not valid_headers(df, required, path):
+        raise ValueError(f"Invalid input schema: {path}")
+    result = {}
+    for _, row in df.iterrows():
+        key = fixture_key(row)
+        if not all(key) or key[1] != path.name[:10]:
+            log_error(f"OFF-DATE OR INVALID FIXTURE | {path} | {key}")
+            continue
+        if key in result:
+            raise ValueError(f"Duplicate fixture: {path} | {key}")
+        result[key] = row.to_dict()
+    return result
 
 
 def process():
     scores = build_score_index()
 
-    raw_files = sorted(
-        RAW_DIR.glob("*_match_odds.csv")
-    )
-
-    log_summary(
-        f"RAW MATCH_ODDS FILES FOUND | "
-        f"count={len(raw_files)}"
-    )
-
+    if not PRED_DIR.is_dir() or not BOOK_DIR.is_dir():
+        raise FileNotFoundError("Normalized prediction and sportsbook directories are required")
+    stems = sorted({p.stem for p in PRED_DIR.glob("*.csv")} |
+                   {p.stem for p in BOOK_DIR.glob("*.csv")})
     out = []
     seen = set()
-
-    counts = {
-        "raw_rows": 0,
-        "known_scores": 0,
-        "no_score": 0,
-        "raw_invalid": 0,
-        "engine_missing": 0,
-        "engine_invalid": 0,
-    }
-
-    for raw_path in raw_files:
-        raw_df = read_csv(
-            raw_path
-        )
-
-        if raw_df.empty:
-            continue
-
-        if not valid_headers(
-            raw_df,
-            RAW_REQUIRED,
-            raw_path,
-        ):
-            continue
-
-        engine_idx = build_engine_index(
-            ENGINE_DIR
-            / raw_path.name
-        )
-
-        for _, r in raw_df.iterrows():
+    counts = {"raw_rows": 0, "known_scores": 0, "no_score": 0,
+              "raw_invalid": 0, "engine_missing": 0, "engine_invalid": 0,
+              "normalized_prediction_rows": 0, "predictions_graded": 0,
+              "predictions_graded_without_odds": 0, "blank_id_exact_score_matches": 0,
+              "ml_only_rows": 0, "identity_conflicts": 0}
+    for stem in stems:
+        pred_path = PRED_DIR / f"{stem}.csv"
+        raw_path = RAW_DIR / f"{stem}_match_odds.csv"
+        preds = slate_rows(pred_path, RAW_REQUIRED)
+        books = slate_rows(BOOK_DIR / f"{stem}.csv", RAW_REQUIRED[:7])
+        # Keep ML-only rows from the current merged sportsbook slate, but never
+        # let a stale merge row replace or duplicate a normalized prediction.
+        merged = slate_rows(raw_path, RAW_REQUIRED)
+        raw = dict(preds)
+        for key, row in merged.items():
+            if key not in books or key in raw:
+                continue
+            if game_id(row.get("game_id")) != game_id(books[key].get("game_id")):
+                raise ValueError(f"Merged sportsbook ID conflict: {key}")
+            # A stale raw prediction absent from normalized predictions must not
+            # be evaluated. ML-only rows intentionally have blank raw forecasts.
+            if any(number(row.get(f)) is not None for f in ("home_prob", "draw_prob", "away_prob")):
+                log_error(f"STALE MERGED PREDICTION EXCLUDED | {key}")
+                continue
+            raw[key] = row
+        engine_idx = build_engine_index(ENGINE_DIR / raw_path.name)
+        for key, r in raw.items():
             counts["raw_rows"] += 1
-
-            gid = game_id(
-                r.get("game_id")
-            )
-
-            league = str(
-                r.get("league", "")
-            ).lower().strip()
-
-            key = (
-                league,
-                gid,
-            )
-
-            if not gid or not league:
-                log_error(
-                    f"RAW ROW EXCLUDED | "
-                    f"{raw_path} | "
-                    f"blank league/game_id"
-                )
-                continue
-
+            is_prediction = key in preds
+            if is_prediction:
+                counts["normalized_prediction_rows"] += 1
+            else:
+                counts["ml_only_rows"] += 1
             if key in seen:
-                log_error(
-                    f"DUPLICATE RAW MODEL GAME | "
-                    f"league={league} "
-                    f"game_id={gid}"
-                )
-                continue
-
+                raise ValueError(f"Duplicate evaluation fixture: {key}")
             seen.add(key)
-
-            score = scores.get(
-                key
-            )
-
+            score = scores.get(key)
             if score is None:
                 counts["no_score"] += 1
                 continue
-
+            league = key[0]
+            gid = game_id(r.get("game_id"))
+            score_gid = score["score_game_id"]
+            if gid and score_gid and gid != score_gid:
+                counts["identity_conflicts"] += 1
+                log_error(f"PREDICTION/SCORE ID CONFLICT | {key} | {gid} != {score_gid}")
+                continue
+            if not gid or not score_gid:
+                counts["blank_id_exact_score_matches"] += 1
+            # Use an existing verified ID only; exact fixture matches may be
+            # graded without an ID when neither side has one.
+            gid = gid or score_gid
             counts["known_scores"] += 1
+            if is_prediction:
+                counts["predictions_graded"] += 1
+                if key not in books:
+                    counts["predictions_graded_without_odds"] += 1
 
             hs = score["home_score"]
             aws = score["away_score"]
@@ -482,9 +420,12 @@ def process():
                     f"{raw_status}"
                 )
 
-            e = engine_idx.get(
-                gid
-            )
+            e = engine_idx.get(key) if key in books else None
+            if e is not None and (not gid or game_id(e.get("game_id")) != gid
+                                  or game_id(books[key].get("game_id")) != gid):
+                log_error(f"ENGINE ID CONFLICT | {key}")
+                counts["identity_conflicts"] += 1
+                e = None
 
             if e is None:
                 counts[
@@ -588,9 +529,12 @@ def process():
                 )
             )
 
-            actual_total = (
-                hs + aws
-            )
+            actual_total = hs + aws
+            ph, pa = number(r.get("proj_home")), number(r.get("proj_away"))
+            pt = number(r.get("projected_total_goals"))
+            phe = ph - hs if ph is not None else None
+            pae = pa - aws if pa is not None else None
+            pte = pt - actual_total if pt is not None else None
 
             he = (
                 hxg - hs
@@ -666,6 +610,17 @@ def process():
                     "engine_brier": engine_brier,
                     "engine_log_loss": engine_log_loss,
                     "engine_rps": engine_rps,
+                    "prediction_source": "normalized_prediction" if is_prediction else "ml_only_merge",
+                    "odds_available": key in books,
+                    "goal_forecast_source": clean_text(r.get("goal_forecast_source", "")),
+                    "proj_home": ph,
+                    "proj_away": pa,
+                    "projected_total_goals": pt,
+                    **{f"{name}_{metric}": val for name, error in
+                       (("proj_home", phe), ("proj_away", pae), ("projected_total_goals", pte))
+                       for metric, val in (("error", error),
+                           ("abs_error", abs(error) if error is not None else None),
+                           ("squared_error", error**2 if error is not None else None))},
                     "home_xg": hxg,
                     "away_xg": axg,
                     "expected_total_goals": txg,
@@ -707,6 +662,8 @@ def process():
                 }
             )
 
+    if counts["identity_conflicts"]:
+        raise ValueError(f"Evaluation identity conflicts: {counts['identity_conflicts']}; see {ERROR_LOG}")
     if not out:
         if MASTER_FILE.exists():
             MASTER_FILE.unlink()

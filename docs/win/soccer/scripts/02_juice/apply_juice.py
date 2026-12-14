@@ -7,8 +7,7 @@
 # ML inference adds ml_* fields to EPL merge rows.
 #
 # This stage is the single production pricing authority:
-#   * EPL: selected trained ml_* probabilities are authoritative.
-#   * Other leagues: existing Dixon-Coles probabilities remain authoritative.
+#   * All configured leagues: trained ml_* probabilities are authoritative.
 #
 # The authoritative values are written into the existing engine_* probability
 # contract so Stage 3/4 do not need a competing pricing path. Explicit
@@ -185,26 +184,46 @@ def validate_xg_inputs(row):
     return True, parsed, component_total, total_difference, ""
 
 
+def is_present(value):
+    return not pd.isna(value) and bool(str(value).strip())
+
+
 def has_no_dratings_xg(row):
-    return all(safe_float(row.get(col)) is None for col in XG_COLS)
+    return not any(is_present(row.get(col)) for col in XG_COLS)
 
 
 def row_with_pricing_xg(row):
-    """
-    Copy of the row used for pricing. A row with no DRatings xG at all (the game
-    had no DRatings prediction) prices from the trained models' goal predictions.
-    The row that is written out keeps its DRatings columns blank.
+    """Temporary DC input only; never overwrite the original forecast fields.
+
+    Native xG retains priority. Historical projected goals are used as goal
+    rate estimates for the existing DC diagnostic, not as observed xG.
+    For sportsbook-only games, retain the existing ML goal-rate fallback.
+    ML market probabilities remain authoritative for all configured leagues.
     """
     priced = dict(row)
+    priced["dc_goal_rate_source"] = "native_xg"
     if not has_no_dratings_xg(priced):
         return priced
-    ml_home = safe_float(priced.get("ml_home_goals"))
-    ml_away = safe_float(priced.get("ml_away_goals"))
-    if ml_home is None or ml_away is None or ml_home < 0.0 or ml_away < 0.0:
-        return priced
-    priced["home_xg"] = ml_home
-    priced["away_xg"] = ml_away
-    priced["expected_total_goals"] = round(ml_home + ml_away, 6)
+    source = priced.get("goal_forecast_source")
+    projected = source == "projected_goals" if is_present(source) else False
+    fields = ("proj_home", "proj_away", "projected_total_goals")
+    if projected or any(is_present(priced.get(f)) for f in fields):
+        priced["dc_goal_rate_source"] = "projected_goals"
+        h, a, total = (safe_float(priced.get(f)) for f in fields)
+        if not projected or any(v is None or v < 0 for v in (h, a, total)):
+            return priced
+        if abs(round(total - (h + a), 6)) > XG_TOTAL_TOLERANCE:
+            return priced
+    else:
+        priced["dc_goal_rate_source"] = "ml_goals"
+        h = safe_float(priced.get("ml_home_goals"))
+        a = safe_float(priced.get("ml_away_goals"))
+        if h is None or a is None or h < 0 or a < 0:
+            return priced
+        total = round(h + a, 6)
+    priced["home_xg"] = h
+    priced["away_xg"] = a
+    priced["expected_total_goals"] = total
     return priced
 
 
@@ -647,6 +666,7 @@ def process_match_odds(df, cfg, file_path, summary):
                 "engine_draw_fair_decimal": engine_draw_decimal,
                 "engine_away_fair_decimal": engine_away_decimal,
                 "pricing_source": pricing_source,
+                "dc_goal_rate_source": px["dc_goal_rate_source"],
             }
         )
         out_rows.append(r)
@@ -686,6 +706,7 @@ def _process_total(df, cfg, file_path, summary, market, over_key, under_key):
                 "engine_over_prob_source": sources[over_key],
                 "engine_under_prob_source": sources[under_key],
                 "pricing_source": pricing_source,
+                "dc_goal_rate_source": px["dc_goal_rate_source"],
             }
         )
         out_rows.append(r)
@@ -733,6 +754,7 @@ def process_btts(df, cfg, file_path, summary):
                 "engine_btts_yes_prob_source": sources["btts_yes"],
                 "engine_btts_no_prob_source": sources["btts_no"],
                 "pricing_source": pricing_source,
+                "dc_goal_rate_source": px["dc_goal_rate_source"],
             }
         )
         out_rows.append(r)
@@ -815,7 +837,7 @@ def main():
     }
 
     log(
-        "PRODUCTION PRICING | epl=epl_ml | other_leagues=dixon_coles | "
+        "PRODUCTION PRICING | all_configured_leagues=ml | "
         "engine_* remains downstream authority contract"
     )
     log(

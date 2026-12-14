@@ -4,11 +4,16 @@ from __future__ import annotations
 
 import csv
 import re
+import os
+import tempfile
+from datetime import datetime
 from pathlib import Path
 
 
 SPORTSBOOK_ROOT = Path("docs/win/soccer/00_intake/sportsbook")
 OUTPUT_DIR = Path("docs/win/soccer/00_intake/games")
+FINAL_SCORES_ROOT = Path("docs/win/soccer/05_final_scores/results/final_scores")
+TEAM_MAP = Path("docs/win/soccer/mappings/team_map_soccer.csv")
 
 FIELDS = [
     "game_id",
@@ -50,6 +55,38 @@ def normalize_league(value: str) -> str:
 def source_date(path: Path) -> str:
     match = DATE_RE.match(path.name)
     return match.group(1) if match else ""
+
+
+def clean_id(value) -> str:
+    value = clean(value)
+    if value.lower() in ("nan", "none"):
+        return ""
+    return re.sub(r"\.0+$", "", value)
+
+
+def load_team_map():
+    mapping = {}
+    if TEAM_MAP.exists():
+        with TEAM_MAP.open(newline="", encoding="utf-8-sig") as handle:
+            for row in csv.DictReader(handle):
+                key = (normalize_league(row["league"]), clean(row["alias"]).casefold())
+                value = clean(row["canonical_team"])
+                if not value or (key in mapping and mapping[key] != value):
+                    raise ValueError(f"Conflicting team map entry: {key}")
+                mapping[key] = value
+    return mapping
+
+
+def row_from(raw, date_field="match_date", mapping=None):
+    row = {field: clean(raw.get(field)) for field in FIELDS}
+    row["sport"] = row["sport"].lower()
+    row["league"] = normalize_league(row["league"])
+    row["game_id"] = clean_id(row["game_id"])
+    row["match_date"] = clean(raw.get(date_field))
+    if mapping:
+        for field in ("home_team", "away_team"):
+            row[field] = mapping.get((row["league"], row[field].casefold()), row[field])
+    return row
 
 
 def source_files() -> list[Path]:
@@ -97,6 +134,13 @@ def validate_row(row: dict[str, str], path: Path) -> None:
             f"{path} contains fixture with missing required values "
             f"{missing}: {row}"
         )
+    if not row["game_id"].isdigit():
+        raise ValueError(f"Invalid game ID in {path}: {row}")
+    if row["sport"] != "soccer" or row["league"] not in set(LEAGUE_MAP.values()):
+        raise ValueError(f"Invalid sport or league in {path}: {row}")
+    datetime.strptime(row["match_date"], "%Y_%m_%d")
+    if row["home_team"].casefold() == row["away_team"].casefold():
+        raise ValueError(f"Identical home/away teams in {path}: {row}")
 
 
 def main() -> None:
@@ -110,6 +154,7 @@ def main() -> None:
         ],
     ] = {}
 
+    mapping = load_team_map()
     source_files_read = 0
     source_rows_read = 0
     off_date_rows_skipped = 0
@@ -186,6 +231,89 @@ def main() -> None:
                         f"ignored={row['game_id']}"
                     )
 
+    # Final-score-only fixtures must survive every rebuild. Final scores are an
+    # independent completed-game source; never invent odds or IDs for blank-ID rows.
+    score_only_added = 0
+    score_odds_matches = 0
+    score_blank_ids = 0
+    score_files_read = 0
+    prior_master_only = 0
+    if not FINAL_SCORES_ROOT.is_dir():
+        raise FileNotFoundError(f"Missing final scores directory: {FINAL_SCORES_ROOT}")
+    score_ids = {}
+    for path in sorted(FINAL_SCORES_ROOT.glob("*/*.csv")):
+        file_date = source_date(path)
+        if not file_date or not path.stem.endswith(f"_{path.parent.name}"):
+            continue
+        with path.open(newline="", encoding="utf-8-sig") as handle:
+            reader = csv.DictReader(handle)
+            required = (set(FIELDS) - {"match_date"}) | {"game_date", "home_score", "away_score"}
+            if not required <= set(reader.fieldnames or []):
+                raise ValueError(f"Missing final score columns in {path}: {sorted(required-set(reader.fieldnames or []))}")
+            score_files_read += 1
+            for raw in reader:
+                row = row_from(raw, "game_date", mapping)
+                if row["match_date"] != file_date or row["league"] != normalize_league(path.parent.name):
+                    raise ValueError(f"Off-date or wrong-league final score in {path}: {row}")
+                if not all(re.fullmatch(r"[0-9]+(?:\.0+)?", clean(raw.get(f))) for f in ("home_score", "away_score")):
+                    raise ValueError(f"Invalid completed score in {path}: {raw}")
+                if not row["game_id"]:
+                    score_blank_ids += 1
+                    continue
+                validate_row(row, path)
+                key = fixture_key(row)
+                existing = by_date.setdefault(file_date, {}).get(key)
+                if key in score_ids and score_ids[key] != row["game_id"]:
+                    raise ValueError(f"Conflicting final score IDs for {key}: {score_ids[key]} vs {row['game_id']}")
+                score_ids[key] = row["game_id"]
+                if existing is not None:
+                    if existing["game_id"] != row["game_id"]:
+                        raise ValueError(f"Odds/final ID disagreement for {key}: {existing['game_id']} vs {row['game_id']}")
+                    if not existing["match_time"]:
+                        existing["match_time"] = row["match_time"]
+                    score_odds_matches += 1
+                else:
+                    by_date[file_date][key] = row
+                    score_only_added += 1
+
+    # The import also preserved existing master-only fixtures. Retain those
+    # exact identities, but never use them to override odds or completed scores.
+    # A conflicting ID is a fatal preflight error, not an automatic date change.
+    for path in sorted(OUTPUT_DIR.glob("*_soccer_games.csv")):
+        file_date = source_date(path)
+        if not file_date:
+            continue
+        with path.open(newline="", encoding="utf-8-sig") as handle:
+            reader = csv.DictReader(handle)
+            if not set(FIELDS) <= set(reader.fieldnames or []):
+                raise ValueError(f"Existing master missing columns: {path}")
+            for raw in reader:
+                row = row_from(raw, mapping=mapping)
+                validate_row(row, path)
+                if row["match_date"] != file_date:
+                    raise ValueError(f"Off-date existing master row in {path}: {row}")
+                key = fixture_key(row)
+                existing = by_date.setdefault(file_date, {}).get(key)
+                if existing is None:
+                    by_date[file_date][key] = row
+                    prior_master_only += 1
+                elif existing["game_id"] != row["game_id"]:
+                    raise ValueError(f"Existing master ID disagreement for {key}: {existing['game_id']} vs {row['game_id']}")
+                elif not existing["match_time"]:
+                    existing["match_time"] = row["match_time"]
+
+    # Global uniqueness, including across dates and leagues, is checked BEFORE
+    # writing a single output. Earlier logic only checked each day's file.
+    all_ids = {}
+    for date, fixtures in sorted(by_date.items()):
+        for key, row in fixtures.items():
+            prior = all_ids.setdefault(row["game_id"], key)
+            if prior != key:
+                raise ValueError(f"Global game ID collision: {row['game_id']} | {prior} vs {key}")
+    print(f"MASTER PREFLIGHT | fixtures={len(all_ids)} | final_score_only={score_only_added} | "
+          f"odds_final_matches={score_odds_matches} | blank_final_ids_skipped={score_blank_ids} | "
+          f"prior_master_only={prior_master_only} | final_score_files={score_files_read}")
+
     files_written = 0
     games_written = 0
 
@@ -239,18 +367,16 @@ def main() -> None:
             / f"{match_date}_soccer_games.csv"
         )
 
-        with output_path.open(
-            "w",
-            newline="",
-            encoding="utf-8",
-        ) as handle:
-            writer = csv.DictWriter(
-                handle,
-                fieldnames=FIELDS,
-            )
-
-            writer.writeheader()
-            writer.writerows(rows)
+        fd, temp_name = tempfile.mkstemp(prefix=".games-master-", dir=OUTPUT_DIR)
+        try:
+            with os.fdopen(fd, "w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=FIELDS)
+                writer.writeheader()
+                writer.writerows(rows)
+            os.replace(temp_name, output_path)
+        finally:
+            if os.path.exists(temp_name):
+                os.unlink(temp_name)
 
         files_written += 1
         games_written += len(rows)

@@ -43,6 +43,8 @@ LOG_FILE = (
     / "merge_intake.txt"
 )
 
+FORECAST_FIELDS = ["proj_home", "proj_away", "projected_total_goals", "goal_forecast_source"]
+
 LEAGUES = [
     "epl",
     "laliga",
@@ -368,6 +370,10 @@ def process_slate(
 
                 continue
 
+            # An ID match must also agree on the exact fixture.
+            for field in ("league", "match_date", "home_team", "away_team"):
+                if str(prediction.get(field, "")).strip().casefold() != str(sportsbook.get(field, "")).strip().casefold():
+                    raise ValueError(f"Fixture mismatch for game_id={gid}: {field}")
             matched += 1
 
             matched_book_ids.add(
@@ -403,7 +409,7 @@ def process_slate(
                 prediction[
                     "expected_total_goals"
                 ],
-            ]
+            ] + [prediction.get(field, "") for field in FORECAST_FIELDS]
 
             match_odds_rows.append(
                 base
@@ -490,7 +496,7 @@ def process_slate(
                 "",
                 "",
                 "",
-            ]
+            ] + [""] * len(FORECAST_FIELDS)
 
             match_odds_rows.append(
                 base
@@ -647,7 +653,7 @@ def process_slate(
             "home_xg",
             "away_xg",
             "expected_total_goals",
-        ]
+        ] + FORECAST_FIELDS
 
         write_market_file(
             f"{date}_{league}_match_odds.csv",
@@ -854,9 +860,17 @@ def main():
         else:
             status = "SUCCESS"
 
-        log(
-            f"STATUS: {status}"
-        )
+        log(f"STATUS: {status}")
+        if summary["errors"]:
+            raise RuntimeError(f"Merge failed on {summary['errors']} slate(s); see {LOG_FILE}")
+        # Remove generated market files for slates no longer present in either input.
+        valid = {f"{stem}_{market}.csv" for stem in slate_stems
+                 for market in ("match_odds", "total_25", "total_35", "btts")}
+        for path in OUT_DIR.glob("*.csv"):
+            if path.name not in valid and any(path.stem.endswith(f"_{league}_{market}")
+                    for league in LEAGUES for market in ("match_odds", "total_25", "total_35", "btts")):
+                path.unlink()
+                log(f"DELETED STALE OUTPUT: {path}")
 
     except Exception as e:
         log(
