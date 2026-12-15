@@ -12,9 +12,10 @@
 # The authoritative values are written into the existing engine_* probability
 # contract so Stage 3/4 do not need a competing pricing path. Explicit
 # engine_*_prob_source / pricing_source columns identify the underlying source.
-# Dixon-Coles is still calculated and validated for every league; for EPL it is
-# retained as diagnostic dc_* output while the trained ML probabilities drive
-# fair odds, EV, Kelly, and selection downstream.
+# Dixon-Coles is a diagnostic for all ML-authoritative leagues. Validated
+# goal-rate inputs can produce mathematically invalid DC distributions; those
+# diagnostics are unavailable, never substituted for authoritative ML pricing.
+# Malformed goal inputs, invalid ML probabilities, and unexpected errors remain fatal.
 #
 # Legacy adjusted/juiced 1X2 fields remain diagnostic only.
 
@@ -249,17 +250,64 @@ def dc_unavailable_for_negative_epl_goals(row, priced):
     )
 
 
+class DixonColesDiagnosticError(ValueError):
+    """A mathematically unavailable DC distribution, not an ML pricing error."""
+
+
+DC_DIAGNOSTIC_KEYS = (
+    "lambda_home", "lambda_away", "home_win", "draw", "away_win",
+    "over2_5", "under2_5", "over3_5", "under3_5", "btts_yes", "btts_no",
+)
+
+
 def dc_for_market(row, cfg, file_path, source_index, market, summary):
     priced = row_with_pricing_xg(row)
     if dc_unavailable_for_negative_epl_goals(row, priced):
         priced["dc_goal_rate_source"] = "unavailable_negative_ml_goals"
-        # Diagnostic fields intentionally absent; authoritative_market_probs
-        # still validates every independent ML market probability and fair price.
-        return priced, dict.fromkeys(("lambda_home", "lambda_away", "home_win", "draw", "away_win",
-                                      "over2_5", "under2_5", "over3_5", "under3_5", "btts_yes", "btts_no"))
-    dc = get_pricing(priced.get("home_xg"), priced.get("away_xg"), priced.get("expected_total_goals"), cfg.rho)
-    if not validate_row_pricing(dc, priced, cfg, file_path, source_index, market, summary):
-        return priced, None
+        return priced, dict.fromkeys(DC_DIAGNOSTIC_KEYS)
+
+    # Do not use the diagnostic exception path for malformed inputs. This also
+    # protects direct callers that have not run validate_xg_dataframe first.
+    valid, _, _, _, reason = validate_xg_inputs(priced)
+    if not valid:
+        raise ValueError(f"Invalid goal-rate inputs before DC calculation: {reason}")
+    league = str(row.get("league", "")).strip().casefold()
+    if league not in ML_PRICING_LEAGUES:
+        dc = get_pricing(priced.get("home_xg"), priced.get("away_xg"),
+                         priced.get("expected_total_goals"), cfg.rho)
+        if not validate_row_pricing(dc, priced, cfg, file_path, source_index, market, summary):
+            return priced, None
+        return priced, dc
+
+    # Only explicitly classified numerical failures are nonfatal. Missing
+    # inputs/configuration, programming errors, and authoritative ML failures
+    # must not be swallowed. All ML probabilities and fair prices are still
+    # validated in each market processor after this diagnostic returns.
+    try:
+        dc = get_pricing(priced["home_xg"], priced["away_xg"],
+                         priced["expected_total_goals"], cfg.rho)
+        if dc is None:
+            raise RuntimeError("DC calculation unexpectedly returned no result for validated inputs")
+        valid, invariant, values = validate_dc_pricing(
+            dc, priced["home_xg"], priced["away_xg"], cfg.rho
+        )
+        if not valid:
+            raise DixonColesDiagnosticError(f"DC invariant={invariant} | values={values!r}")
+    except DixonColesDiagnosticError as exc:
+        original_source = priced["dc_goal_rate_source"]
+        priced["dc_goal_rate_source"] = "unavailable_invalid_dc"
+        summary["rows_dc_unavailable_invalid_distribution"] = (
+            summary.get("rows_dc_unavailable_invalid_distribution", 0) + 1
+        )
+        log(
+            "DC UNAVAILABLE | "
+            f"file={file_path.name} | line={source_index + 2} | "
+            f"game_id={row.get('game_id', '')} | market={market} | "
+            f"goal_rate_source={original_source} | "
+            f"home_rate={priced['home_xg']} | away_rate={priced['away_xg']} | "
+            f"rho={cfg.rho} | reason={exc} | independent ML market pricing still required"
+        )
+        return priced, dict.fromkeys(DC_DIAGNOSTIC_KEYS)
     return priced, dc
 
 
@@ -389,7 +437,7 @@ def poisson_score_probs(lam: float):
         probs.append(p)
         cumulative += p
     if 1.0 - cumulative > 1e-10:
-        raise ValueError(
+        raise DixonColesDiagnosticError(
             f"Poisson tail did not converge for lambda={lam}; "
             f"remaining_mass={1.0 - cumulative}"
         )
@@ -444,14 +492,14 @@ def price_from_xg(home_xg: float, away_xg: float, rho: float):
                 home_goals, away_goals, lambda_home, lambda_away, rho
             )
             if not math.isfinite(tau) or tau < 0:
-                raise ValueError(
+                raise DixonColesDiagnosticError(
                     "Dixon-Coles produced invalid low-score multiplier: "
                     f"home_xg={lambda_home}, away_xg={lambda_away}, rho={rho}, "
                     f"score={home_goals}-{away_goals}, tau={tau}"
                 )
             p = p_home * p_away * tau
             if not math.isfinite(p) or p < 0.0:
-                raise ValueError("Dixon-Coles produced invalid probability mass")
+                raise DixonColesDiagnosticError("Dixon-Coles produced invalid probability mass")
             total_mass += p
 
             if home_goals > away_goals:
@@ -467,7 +515,7 @@ def price_from_xg(home_xg: float, away_xg: float, rho: float):
             result["btts_yes" if home_goals > 0 and away_goals > 0 else "btts_no"] += p
 
     if not math.isfinite(total_mass) or total_mass <= 0:
-        raise ValueError(
+        raise DixonColesDiagnosticError(
             f"Invalid Dixon-Coles total probability mass for home_xg={lambda_home}, "
             f"away_xg={lambda_away}, rho={rho}, total_mass={total_mass}"
         )
@@ -888,6 +936,7 @@ def main():
         "rows_written": 0,
         "rows_rejected_invalid_xg": 0,
         "rows_dc_unavailable_negative_ml_goals": 0,
+        "rows_dc_unavailable_invalid_distribution": 0,
         "rows_rejected_invalid_adjusted_1x2": 0,
         "rows_legacy_juice_unavailable": 0,
         "rows_rejected_pricing_invariant": 0,
@@ -918,6 +967,7 @@ def main():
         f"rows_written={summary['rows_written']} | "
         f"rows_rejected_invalid_xg={summary['rows_rejected_invalid_xg']} | "
         f"rows_dc_unavailable_negative_ml_goals={summary['rows_dc_unavailable_negative_ml_goals']} | "
+        f"rows_dc_unavailable_invalid_distribution={summary['rows_dc_unavailable_invalid_distribution']} | "
         f"rows_rejected_invalid_adjusted_1x2={summary['rows_rejected_invalid_adjusted_1x2']} | "
         f"rows_legacy_juice_unavailable={summary['rows_legacy_juice_unavailable']} | "
         f"rows_rejected_pricing_invariant={summary['rows_rejected_pricing_invariant']} | "
