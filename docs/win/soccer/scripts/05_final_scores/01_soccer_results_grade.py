@@ -5,6 +5,8 @@ from __future__ import annotations
 
 from datetime import datetime
 from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[5]
 import traceback
 
 import pandas as pd
@@ -14,16 +16,16 @@ import pandas as pd
 # PATHS
 # =========================
 
-SELECT_DIR = Path("docs/win/soccer/04_select")
+SELECT_DIR = (REPO_ROOT / "docs/win/soccer/04_select")
 LOCKED_SELECT_DIR = SELECT_DIR / "locked"
-FINAL_SCORES_DIR = Path("docs/win/soccer/05_final_scores/results/final_scores")
+FINAL_SCORES_DIR = (REPO_ROOT / "docs/win/soccer/05_final_scores/results/final_scores")
 
-OUTPUT_DIR = Path("docs/win/soccer/05_final_scores/results/graded")
-LOCKED_OUTPUT_DIR = Path("docs/win/soccer/05_final_scores/results/graded_locked")
+OUTPUT_DIR = (REPO_ROOT / "docs/win/soccer/05_final_scores/results/graded")
+LOCKED_OUTPUT_DIR = (REPO_ROOT / "docs/win/soccer/05_final_scores/results/graded_locked")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 LOCKED_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-ERROR_DIR = Path("docs/win/soccer/05_final_scores/errors")
+ERROR_DIR = (REPO_ROOT / "docs/win/soccer/05_final_scores/errors")
 ERROR_DIR.mkdir(parents=True, exist_ok=True)
 
 ERROR_LOG = ERROR_DIR / "soccer_results_grade_errors.txt"

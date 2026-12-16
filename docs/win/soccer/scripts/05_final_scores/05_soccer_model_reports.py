@@ -8,15 +8,13 @@ import traceback
 from datetime import datetime
 from pathlib import Path
 
+REPO_ROOT = Path(__file__).resolve().parents[5]
+
 import pandas as pd
 
-MODEL_DIR = Path(
-    "docs/win/soccer/05_final_scores/model_evaluation"
-)
+MODEL_DIR = (REPO_ROOT / "docs/win/soccer/05_final_scores/model_evaluation")
 
-ERR_DIR = Path(
-    "docs/win/soccer/05_final_scores/errors"
-)
+ERR_DIR = (REPO_ROOT / "docs/win/soccer/05_final_scores/errors")
 
 MODEL_DIR.mkdir(
     parents=True,
@@ -162,7 +160,7 @@ def read_master():
             return pd.DataFrame()
 
         df = pd.read_csv(
-            MASTER_FILE
+            MASTER_FILE, dtype={"score_match_time": "string"}, low_memory=False
         )
 
         missing = [
@@ -607,6 +605,15 @@ def process():
             df
         )
     )
+
+    # Both models must be valid on the same fixture and have finite metrics.
+    matched = true_mask(df["raw_probs_valid"]) & true_mask(df["engine_probs_valid"])
+    for column in ("raw_brier", "raw_log_loss", "raw_rps", "engine_brier", "engine_log_loss", "engine_rps"):
+        values = pd.to_numeric(df[column], errors="coerce")
+        matched &= values.notna() & values.map(math.isfinite)
+    paired = build_model_metrics(df.loc[matched].copy())
+    paired.to_csv(MODEL_DIR / "SOCCER_model_metrics_matched.csv", index=False)
+    log_summary(f"MATCHED MODEL METRICS | fixtures={int(matched.sum())} | rows={len(paired)}")
 
     calibration = (
         build_calibration(

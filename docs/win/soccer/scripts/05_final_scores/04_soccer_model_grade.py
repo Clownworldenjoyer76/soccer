@@ -8,15 +8,17 @@ import traceback
 from datetime import datetime
 from pathlib import Path
 
+REPO_ROOT = Path(__file__).resolve().parents[5]
+
 import pandas as pd
 
-RAW_DIR = Path("docs/win/soccer/01_merge")
-PRED_DIR = Path("docs/win/soccer/00_intake/predictions/normalized")
-BOOK_DIR = Path("docs/win/soccer/00_intake/sportsbook/normalized")
-ENGINE_DIR = Path("docs/win/soccer/02_juice")
-SCORES_DIR = Path("docs/win/soccer/05_final_scores/results/final_scores")
-OUT_DIR = Path("docs/win/soccer/05_final_scores/model_evaluation")
-ERR_DIR = Path("docs/win/soccer/05_final_scores/errors")
+RAW_DIR = (REPO_ROOT / "docs/win/soccer/01_merge")
+PRED_DIR = (REPO_ROOT / "docs/win/soccer/00_intake/predictions/normalized")
+BOOK_DIR = (REPO_ROOT / "docs/win/soccer/00_intake/sportsbook/normalized")
+ENGINE_DIR = (REPO_ROOT / "docs/win/soccer/02_juice")
+SCORES_DIR = (REPO_ROOT / "docs/win/soccer/05_final_scores/results/final_scores")
+OUT_DIR = (REPO_ROOT / "docs/win/soccer/05_final_scores/model_evaluation")
+ERR_DIR = (REPO_ROOT / "docs/win/soccer/05_final_scores/errors")
 
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 ERR_DIR.mkdir(parents=True, exist_ok=True)
@@ -295,9 +297,11 @@ def process():
     stems = sorted({p.stem for p in PRED_DIR.glob("*.csv")} |
                    {p.stem for p in BOOK_DIR.glob("*.csv")})
     out = []
+    missing_score_rows = []
+    missing_id_rows = []
     seen = set()
     counts = {"raw_rows": 0, "known_scores": 0, "no_score": 0,
-              "raw_invalid": 0, "engine_missing": 0, "engine_invalid": 0,
+              "raw_invalid": 0, "raw_unavailable_ml_only": 0, "engine_missing": 0, "engine_invalid": 0,
               "normalized_prediction_rows": 0, "predictions_graded": 0,
               "predictions_graded_without_odds": 0, "blank_id_exact_score_matches": 0,
               "ml_only_rows": 0, "identity_conflicts": 0}
@@ -335,6 +339,7 @@ def process():
             score = scores.get(key)
             if score is None:
                 counts["no_score"] += 1
+                missing_score_rows.append(dict(zip(("league", "match_date", "home_team", "away_team"), key), game_id=game_id(r.get("game_id")), source="normalized_prediction" if is_prediction else "ml_only", reason="no_exact_final_score"))
                 continue
             league = key[0]
             gid = game_id(r.get("game_id"))
@@ -345,6 +350,7 @@ def process():
                 continue
             if not gid or not score_gid:
                 counts["blank_id_exact_score_matches"] += 1
+                missing_id_rows.append(dict(zip(("league", "match_date", "home_team", "away_team"), key), prediction_game_id=gid, score_game_id=score_gid, resolved_game_id=gid or score_gid, source="normalized_prediction" if is_prediction else "ml_only"))
             # Use an existing verified ID only; exact fixture matches may be
             # graded without an ID when neither side has one.
             gid = gid or score_gid
@@ -405,20 +411,15 @@ def process():
                 )
 
             else:
-                counts[
-                    "raw_invalid"
-                ] += 1
-
                 raw_brier = None
                 raw_log_loss = None
                 raw_rps = None
-
-                log_error(
-                    f"INVALID RAW PROBABILITIES | "
-                    f"league={league} "
-                    f"game_id={gid} | "
-                    f"{raw_status}"
-                )
+                if not is_prediction and all(pd.isna(r.get(f)) or str(r.get(f)).strip() == "" for f in ("home_prob", "draw_prob", "away_prob")):
+                    counts["raw_unavailable_ml_only"] += 1
+                    raw_status = "unavailable_ml_only"
+                else:
+                    counts["raw_invalid"] += 1
+                    log_error(f"INVALID RAW PROBABILITIES | league={league} game_id={gid} | {raw_status}")
 
             e = engine_idx.get(key) if key in books else None
             if e is not None and (not gid or game_id(e.get("game_id")) != gid
@@ -664,6 +665,9 @@ def process():
 
     if counts["identity_conflicts"]:
         raise ValueError(f"Evaluation identity conflicts: {counts['identity_conflicts']}; see {ERROR_LOG}")
+    pd.DataFrame(missing_score_rows, columns=["league", "match_date", "home_team", "away_team", "game_id", "source", "reason"]).to_csv(OUT_DIR / "SOCCER_missing_final_scores.csv", index=False)
+    pd.DataFrame(missing_id_rows, columns=["league", "match_date", "home_team", "away_team", "prediction_game_id", "score_game_id", "resolved_game_id", "source"]).to_csv(OUT_DIR / "SOCCER_missing_game_ids.csv", index=False)
+    log_summary(f"AUDIT | missing_scores={len(missing_score_rows)} | missing_id_matches={len(missing_id_rows)}")
     if not out:
         if MASTER_FILE.exists():
             MASTER_FILE.unlink()

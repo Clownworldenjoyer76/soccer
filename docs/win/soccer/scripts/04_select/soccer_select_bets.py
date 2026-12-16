@@ -920,7 +920,6 @@ def main():
     with open(LOG_FILE, "w", encoding="utf-8") as f:
         f.write(f"=== soccer select_bets RUN {_now()} ===\n")
 
-    clear_old_outputs()
     summary = {
         "files_processed": 0,
         "total_bets": 0,
@@ -981,6 +980,11 @@ def main():
                 _log(f"{file.name} FAILED: {e}\n{traceback.format_exc()}", "ERROR")
                 summary["errors"] += 1
 
+        if summary["errors"]:
+            raise RuntimeError(f"Selection failed for {summary['errors']} input files; prior outputs and locks preserved")
+        if not input_files:
+            raise RuntimeError("No edge input files; prior outputs and locks preserved")
+        clear_old_outputs()
         if all_bets:
             df_all = pd.DataFrame(all_bets)
             summary["total_bets"] = len(df_all)

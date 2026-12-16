@@ -23,6 +23,8 @@ from __future__ import annotations
 
 from datetime import datetime, UTC
 from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[5]
 import json
 import math
 import os
@@ -31,10 +33,10 @@ import traceback
 import pandas as pd
 
 
-BASE = Path("docs/win/soccer/05_final_scores")
+BASE = (REPO_ROOT / "docs/win/soccer/05_final_scores")
 REPORT_DIR = BASE / "reports"
 MODEL_DIR = BASE / "model_evaluation"
-OUTPUT_FILE = Path("frontend/data/dashboards/soccer.json")
+OUTPUT_FILE = (REPO_ROOT / "frontend/data/dashboards/soccer.json")
 ERROR_DIR = BASE / "errors"
 LOG_FILE = ERROR_DIR / "06_soccer_results_dashboard.txt"
 

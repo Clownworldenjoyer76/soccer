@@ -8,6 +8,8 @@
 
 from datetime import datetime
 from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[5]
 import shutil
 import traceback
 
@@ -18,13 +20,9 @@ import pandas as pd
 # PATHS
 # =========================
 
-INTERMEDIATE = Path(
-    "docs/win/soccer/05_final_scores/intermediate/work_soccer.csv"
-)
+INTERMEDIATE = (REPO_ROOT / "docs/win/soccer/05_final_scores/intermediate/work_soccer.csv")
 
-FINAL_DIR = Path(
-    "docs/win/soccer/05_final_scores"
-)
+FINAL_DIR = (REPO_ROOT / "docs/win/soccer/05_final_scores")
 
 REPORTS_DIR = (
     FINAL_DIR / "reports"

@@ -24,6 +24,8 @@ import traceback
 from datetime import datetime
 from pathlib import Path
 
+REPO_ROOT = Path(__file__).resolve().parents[5]
+
 import pandas as pd
 
 
@@ -31,10 +33,10 @@ import pandas as pd
 # PATHS
 # =========================
 
-GRADED_DIR        = Path("docs/win/soccer/05_final_scores/results/graded")
-EDGES_DIR         = Path("docs/win/soccer/03_edges")
-INTERMEDIATE_DIR  = Path("docs/win/soccer/05_final_scores/intermediate")
-ERROR_DIR         = Path("docs/win/soccer/05_final_scores/errors")
+GRADED_DIR        = (REPO_ROOT / "docs/win/soccer/05_final_scores/results/graded")
+EDGES_DIR         = (REPO_ROOT / "docs/win/soccer/03_edges")
+INTERMEDIATE_DIR  = (REPO_ROOT / "docs/win/soccer/05_final_scores/intermediate")
+ERROR_DIR         = (REPO_ROOT / "docs/win/soccer/05_final_scores/errors")
 
 INTERMEDIATE_DIR.mkdir(parents=True, exist_ok=True)
 ERROR_DIR.mkdir(parents=True, exist_ok=True)

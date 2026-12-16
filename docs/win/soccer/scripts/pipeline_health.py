@@ -15,12 +15,14 @@ import os
 import re
 from datetime import UTC, datetime
 from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[4]
 from zoneinfo import ZoneInfo
 
-BASE = Path("docs/win/soccer")
+BASE = (REPO_ROOT / "docs/win/soccer")
 OUTPUT = BASE / "pipeline_health.json"
 LOG = BASE / "errors/pipeline_health.txt"
-FRONTEND_OUTPUT = Path("frontend/data/pipeline_health/soccer.json")
+FRONTEND_OUTPUT = (REPO_ROOT / "frontend/data/pipeline_health/soccer.json")
 NY = ZoneInfo("America/New_York")
 SPORT_KEY = "soccer"
 SPORT_LABEL = "Soccer"
@@ -45,6 +47,11 @@ STAGES = [
     ("log", "Serie A ML Inference", "errors/01_merge/seriea_ml_infer.txt"),
     ("log", "Ligue 1 ML Inference", "errors/01_merge/ligue1_ml_infer.txt"),
     ("log", "MLS ML Inference", "errors/01_merge/mls_ml_infer.txt"),
+    ("log", "Soccer Pricing", "errors/02_juice/apply_juice_log.txt"),
+    ("log", "Soccer Edges", "errors/03_edges/edges_log.txt"),
+    ("log", "Soccer Selection", "errors/04_select/select_bets.txt"),
+    ("log", "Score Attachment", "05_final_scores/errors/01_soccer_add_game_id_summary.txt"),
+    ("log", "Dashboard", "05_final_scores/errors/06_soccer_results_dashboard.txt"),
     ("output", "Games Master", "00_intake/games/{date}_soccer_games.csv"),
     ("output", "Normalized Predictions", "00_intake/predictions/normalized/{date}_*.csv"),
     ("output", "Normalized Sportsbook", "00_intake/sportsbook/normalized/{date}_*.csv"),
@@ -243,7 +250,7 @@ def main() -> int:
         "stage_status": stages,
         "paths": paths,
         "workflow": {
-            "name": "Soccer Pipeline",
+            "name": "Soccer local recovery" if os.getenv("SOCCER_LOCAL_RECOVERY") == "1" else "Soccer Pipeline",
             "status": job_status.lower(),
             "run_id": clean(os.getenv("GITHUB_RUN_ID")),
             "run_attempt": clean(os.getenv("GITHUB_RUN_ATTEMPT")),
