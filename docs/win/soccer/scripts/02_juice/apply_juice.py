@@ -26,6 +26,10 @@ from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 
+import sys as _incremental_sys
+_incremental_sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import _incremental as inc
+
 import numpy as np
 import pandas as pd
 
@@ -884,10 +888,9 @@ def process_file(file_path: Path, configs: dict, summary: dict):
         if df.empty:
             log(f"EMPTY: {file_path.name}")
             summary["empty"] += 1
+            if out_path.exists():
+                out_path.unlink()
             return
-
-        if out_path.exists():
-            out_path.unlink()
 
         df = validate_xg_dataframe(df, file_path, summary)
         cfg = configs[league]
@@ -911,9 +914,9 @@ def process_file(file_path: Path, configs: dict, summary: dict):
                 f"{file_path.name}: validated={len(df)} priced={len(out_df)}"
             )
 
-        out_df.to_csv(out_path, index=False)
-        log(f"WROTE {out_path} ({len(out_df)} rows)")
-        summary["files_written"] += 1
+        if inc.write_csv(out_path, inc.frame_bytes(out_df), mode="derived"):
+            log(f"WROTE {out_path} ({len(out_df)} rows)")
+            summary["files_written"] += 1
         summary["rows_written"] += len(out_df)
     except Exception as processing_exc:
         if out_path.exists():
@@ -958,8 +961,31 @@ def main():
 
     configs = build_all_configs()
     input_files = sorted(INPUT_DIR.glob("*.csv"))
+    state = inc.State(SOCCER_ROOT, "juice", [Path(__file__)])
+    config_deps = {
+        league: inc.signature([CONFIG_ROOT / name / "3way_juice.csv",
+                               CONFIG_ROOT / name / "dc_soccer_pricing_engine.csv"])
+        for league, name in LEAGUE_TO_CONFIG.items()
+    }
+    if not input_files:
+        raise RuntimeError("No merged inputs; historical pricing files preserved")
+    unchanged = 0
+    expected = set()
     for file_path in input_files:
+        _, league, market = parse_stem(file_path.stem)
+        if not league or not market:
+            process_file(file_path, configs, summary)
+            continue
+        expected.add(file_path.name)
+        outputs = [OUTPUT_DIR / file_path.name]
+        deps = [inc.digest(file_path), *config_deps[league]]
+        if state.valid(file_path.name, deps, inc.snapshot(outputs)):
+            unchanged += 1
+            continue
+        before_errors = summary["errors"]
         process_file(file_path, configs, summary)
+        if summary["errors"] == before_errors:
+            state.record(file_path.name, deps, inc.snapshot(outputs))
 
     log(
         "SUMMARY: "
@@ -985,8 +1011,12 @@ def main():
             "apply_juice aborted because one or more input rows/files failed validation or pricing"
         )
 
+    inc.remove_stale_market_files(OUTPUT_DIR, expected)
+    state.retain(expected)
+    state.save()
+    log(f"INCREMENTAL | unchanged_files={unchanged}")
     log("COMPLETE")
-    print("apply_juice complete.")
+    print(f"JUICE | unchanged={unchanged} | written={summary['files_written']}")
 
 
 if __name__ == "__main__":

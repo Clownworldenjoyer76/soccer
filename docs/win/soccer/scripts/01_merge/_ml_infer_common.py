@@ -5,7 +5,15 @@ from __future__ import annotations
 
 from datetime import datetime
 from pathlib import Path
+
+import sys as _incremental_sys
+_incremental_sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import _incremental as inc
 import re
+import atexit
+import inspect
+import hashlib
+import json
 import unicodedata
 from zoneinfo import ZoneInfo
 
@@ -628,15 +636,20 @@ def enrich_merge_file(
             + bad.to_string(index=False)
         )
 
-    temp = path.with_suffix(
-        path.suffix + ".tmp"
-    )
-
-    out.to_csv(
-        temp,
-        index=False,
-    )
-    temp.replace(path)
+    # Preserve original base CSV strings, rather than reserializing odds
+    # and predictions through pandas on every historical inference pass.
+    header, raw_rows = inc.table(path.read_bytes())
+    if len(raw_rows) != len(out):
+        raise RuntimeError(f"{league_label} inference row accounting failed: {path}")
+    raw_id_index = header.index("game_id")
+    raw_ids = [normalize_game_id(row[raw_id_index]) for row in raw_rows]
+    if raw_ids != out["game_id"].tolist():
+        raise RuntimeError(f"{league_label} inference row order changed: {path}")
+    keep = [i for i, column in enumerate(header) if column not in ml_cols]
+    ml_header, ml_rows = inc.table(inc.frame_bytes(out[ml_cols]))
+    output_header = [header[i] for i in keep] + ml_header
+    output_rows = [[raw[i] for i in keep] + ml for raw, ml in zip(raw_rows, ml_rows)]
+    inc.write_csv(path, inc.csv_bytes(output_header, output_rows), mode="ml")
 
     return len(out)
 
@@ -762,6 +775,8 @@ class InferenceSupport:
         self.merge_suffixes = merge_suffixes
         self.detailed_bad_ids = detailed_bad_ids
         self.predict_func = None
+        self.incremental_state = None
+        self.model_signature = None
 
     @classmethod
     def from_module(
@@ -819,6 +834,15 @@ class InferenceSupport:
         joblib,
         root: Path,
     ) -> dict[str, object]:
+        model_files = [model_path(root, *self.model_registry[key]) for key in self.model_keys]
+        wrapper_files = sorted(root.glob("*.py"))
+        model_dependencies = [
+            [path.relative_to(root).as_posix(), inc.digest(path, binary=True)]
+            for path in model_files
+        ] + [[path.relative_to(root).as_posix(), inc.digest(path)] for path in wrapper_files]
+        self.model_signature = hashlib.sha256(
+            json.dumps(model_dependencies, separators=(",", ":")).encode("utf-8")
+        ).hexdigest()
         return load_all_bundles(
             joblib,
             root,
@@ -883,7 +907,21 @@ class InferenceSupport:
                 "has no prediction function bound."
             )
 
-        return process_date(
+        if self.incremental_state is None:
+            code = [Path(__file__)]
+            predict_source = inspect.getsourcefile(self.predict_func)
+            if predict_source:
+                code.append(Path(predict_source))
+            self.incremental_state = inc.State(soccer_root, f"ml_{self.league_key}", code)
+            atexit.register(self.incremental_state.save)
+        paths = [soccer_root / "01_merge" / f"{date_text}_{self.league_key}_{suffix}.csv"
+                 for suffix in self.merge_suffixes]
+        book = soccer_root / "00_intake" / "sportsbook" / "normalized" / f"{date_text}_{self.league_key}.csv"
+        deps = [inc.digest(book), self.model_signature]
+        if self.model_signature is not None and self.incremental_state.valid(
+                date_text, deps, inc.snapshot(paths)):
+            return []
+        updated = process_date(
             date_text,
             soccer_root,
             bundles,
@@ -893,3 +931,6 @@ class InferenceSupport:
             predict_func=self.predict_func,
             enrich_func=self.enrich_merge_file,
         )
+        if self.model_signature is not None:
+            self.incremental_state.record(date_text, deps, inc.snapshot(paths))
+        return updated

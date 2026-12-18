@@ -1,0 +1,66 @@
+[2026-12-18 10:38:06] SOCCER LOCAL PIPELINE | root=G:\soccer
+[2026-12-18 10:38:06] LOG | G:\soccer\local_pipeline_logs\pipeline_20261218_103806.log
+[2026-12-18 10:38:06] MODE | no Git operations; no dependency installation; no diagnostic probes
+[2026-12-18 10:38:06] START | Preflight
+> py -3.11 --version
+Python 3.11.9
+[2026-12-18 10:38:06] FAIL | Preflight | No native exit code received: py
+[2026-12-18 10:38:06] SKIP | Prepare directories | earlier failure
+[2026-12-18 10:38:06] SKIP | Pull ESPN soccer odds | earlier failure
+[2026-12-18 10:38:06] SKIP | Normalize soccer names | earlier failure
+[2026-12-18 10:38:06] SKIP | Build soccer games master | earlier failure
+[2026-12-18 10:38:06] SKIP | Normalize sportsbook and predictions | earlier failure
+[2026-12-18 10:38:06] SKIP | Soccer merge intake | earlier failure
+[2026-12-18 10:38:06] SKIP | EPL ML inference | earlier failure
+[2026-12-18 10:38:06] SKIP | Bundesliga ML inference | earlier failure
+[2026-12-18 10:38:06] SKIP | La Liga ML inference | earlier failure
+[2026-12-18 10:38:06] SKIP | Serie A ML inference | earlier failure
+[2026-12-18 10:38:06] SKIP | Ligue 1 ML inference | earlier failure
+[2026-12-18 10:38:06] SKIP | MLS ML inference | earlier failure
+[2026-12-18 10:38:06] SKIP | Soccer juice | earlier failure
+[2026-12-18 10:38:06] SKIP | Soccer edges | earlier failure
+[2026-12-18 10:38:06] SKIP | Soccer select | earlier failure
+[2026-12-18 10:38:06] SKIP | Add game IDs to soccer final scores | earlier failure
+[2026-12-18 10:38:06] SKIP | Soccer results grade | earlier failure
+[2026-12-18 10:38:06] SKIP | Soccer results analyze | earlier failure
+[2026-12-18 10:38:06] SKIP | Soccer results reports | earlier failure
+[2026-12-18 10:38:06] SKIP | Soccer model grade | earlier failure
+[2026-12-18 10:38:06] SKIP | Soccer model reports | earlier failure
+[2026-12-18 10:38:06] SKIP | Build soccer dashboard | earlier failure
+[2026-12-18 10:38:06] SKIP | Build soccer frontend | earlier failure
+[2026-12-18 10:38:06] START | Soccer Pipeline Health
+> py -3.11 -B docs/win/soccer/scripts/pipeline_health.py
+Soccer pipeline health: failed
+output: G:\soccer\docs\win\soccer\pipeline_health.json
+frontend: G:\soccer\frontend\data\pipeline_health\soccer.json
+WARNING: Soccer: 1 game(s) missing normalized predictions
+FATAL: Soccer workflow status is FAILURE
+[2026-12-18 10:38:15] FAIL | Soccer Pipeline Health | No native exit code received: py
+[2026-12-18 10:38:15] === STAGE SUMMARY ===
+[2026-12-18 10:38:15] FAIL | Preflight | 0.1s
+[2026-12-18 10:38:15] SKIP | Prepare directories | 0.0s
+[2026-12-18 10:38:15] SKIP | Pull ESPN soccer odds | 0.0s
+[2026-12-18 10:38:15] SKIP | Normalize soccer names | 0.0s
+[2026-12-18 10:38:15] SKIP | Build soccer games master | 0.0s
+[2026-12-18 10:38:15] SKIP | Normalize sportsbook and predictions | 0.0s
+[2026-12-18 10:38:15] SKIP | Soccer merge intake | 0.0s
+[2026-12-18 10:38:15] SKIP | EPL ML inference | 0.0s
+[2026-12-18 10:38:15] SKIP | Bundesliga ML inference | 0.0s
+[2026-12-18 10:38:15] SKIP | La Liga ML inference | 0.0s
+[2026-12-18 10:38:15] SKIP | Serie A ML inference | 0.0s
+[2026-12-18 10:38:15] SKIP | Ligue 1 ML inference | 0.0s
+[2026-12-18 10:38:15] SKIP | MLS ML inference | 0.0s
+[2026-12-18 10:38:15] SKIP | Soccer juice | 0.0s
+[2026-12-18 10:38:15] SKIP | Soccer edges | 0.0s
+[2026-12-18 10:38:15] SKIP | Soccer select | 0.0s
+[2026-12-18 10:38:15] SKIP | Add game IDs to soccer final scores | 0.0s
+[2026-12-18 10:38:15] SKIP | Soccer results grade | 0.0s
+[2026-12-18 10:38:15] SKIP | Soccer results analyze | 0.0s
+[2026-12-18 10:38:15] SKIP | Soccer results reports | 0.0s
+[2026-12-18 10:38:15] SKIP | Soccer model grade | 0.0s
+[2026-12-18 10:38:15] SKIP | Soccer model reports | 0.0s
+[2026-12-18 10:38:15] SKIP | Build soccer dashboard | 0.0s
+[2026-12-18 10:38:15] SKIP | Build soccer frontend | 0.0s
+[2026-12-18 10:38:15] FAIL | Soccer Pipeline Health | 9.4s
+[2026-12-18 10:38:15] FINISHED | result=FAILED | exit_code=1 | elapsed=00:00:09
+[2026-12-18 10:38:15] LOG | G:\soccer\local_pipeline_logs\pipeline_20261218_103806.log

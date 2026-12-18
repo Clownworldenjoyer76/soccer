@@ -16,6 +16,10 @@ import traceback
 from datetime import datetime, UTC
 from pathlib import Path
 
+import sys as _incremental_sys
+_incremental_sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import _incremental as inc
+
 import pandas as pd
 import yaml
 
@@ -412,6 +416,11 @@ def main():
 
     input_files = sorted(INPUT_DIR.glob("*.csv"))
     _log(f"Files found: {len(input_files)}")
+    if not input_files:
+        raise RuntimeError("No pricing inputs; historical edges preserved")
+    state = inc.State(BASE, "edges", [Path(__file__)])
+    unchanged = 0
+    expected = set()
 
     for file in input_files:
         name = file.name
@@ -433,12 +442,22 @@ def main():
         summary["files_found"] += 1
         _log(f"--- FILE: {name} market={market}")
 
+        expected.add(name)
+        out_path = OUTPUT_DIR / name
+        deps = [inc.digest(file)]
+        if state.valid(name, deps, inc.snapshot([out_path])):
+            unchanged += 1
+            continue
+
         try:
             df = pd.read_csv(file)
             if df.empty:
                 _log(f"{name} empty — skipping")
                 pf["status"] = "empty"
                 summary["skipped"] += 1
+                if out_path.exists():
+                    out_path.unlink()
+                state.record(name, deps, inc.snapshot([out_path]))
                 per_file.append(pf)
                 continue
 
@@ -461,18 +480,24 @@ def main():
                     "WARN",
                 )
 
-            out_path = OUTPUT_DIR / name
-            out.to_csv(out_path, index=False)
-            summary["files_written"] += 1
-            _log(f"WROTE: {out_path} ({len(out)} rows, {null_edges} null edges)")
+            if inc.write_csv(out_path, inc.frame_bytes(out), mode="derived"):
+                summary["files_written"] += 1
+                _log(f"WROTE: {out_path} ({len(out)} rows, {null_edges} null edges)")
+            state.record(name, deps, inc.snapshot([out_path]))
         except Exception as e:
             _log(f"{name} FAILED: {e}\n{traceback.format_exc()}", "ERROR")
             pf["status"] = "error"
             summary["errors"] += 1
         per_file.append(pf)
 
+    _log(f"INCREMENTAL | unchanged_files={unchanged}")
     _write_summary(summary, per_file)
-    print("edges complete.")
+    if summary["errors"]:
+        raise RuntimeError(f"Edge processing failed for {summary['errors']} file(s)")
+    inc.remove_stale_market_files(OUTPUT_DIR, expected)
+    state.retain(expected)
+    state.save()
+    print(f"EDGES | unchanged={unchanged} | written={summary['files_written']}")
 
 
 if __name__ == "__main__":

@@ -16,6 +16,10 @@ from collections import Counter
 from pathlib import Path
 from datetime import datetime, timezone
 
+import sys as _incremental_sys
+_incremental_sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import _incremental as inc
+
 PRED_DIR = Path(
     "docs/win/soccer/00_intake/predictions/normalized"
 )
@@ -200,16 +204,9 @@ def write_market_file(
 
         return
 
-    with open(
-        path,
-        "w",
-        newline="",
-        encoding="utf-8",
-    ) as f:
-        writer = csv.writer(f)
-
-        writer.writerow(header)
-        writer.writerows(rows)
+    if not inc.write_csv(path, inc.csv_bytes(header, rows),
+                         mode="prediction", base_only=True):
+        return
 
     log(
         f"WROTE {path} "
@@ -736,6 +733,8 @@ def main():
         "errors": 0,
     }
 
+    state = inc.State(Path(__file__).resolve().parents[2], "merge", [Path(__file__)])
+    unchanged = 0
     try:
         slate_stems = sorted(
             {
@@ -748,6 +747,8 @@ def main():
             }
         )
 
+        if not slate_stems:
+            raise RuntimeError("No normalized inputs; historical merge files preserved")
         for stem in slate_stems:
             league = None
             date = None
@@ -777,15 +778,16 @@ def main():
 
                 continue
 
-            summary[
-                "slates_processed"
-            ] += 1
-
-            process_slate(
-                date,
-                league,
-                summary,
-            )
+            deps = inc.signature([PRED_DIR / f"{stem}.csv", BOOK_DIR / f"{stem}.csv"])
+            outputs = [OUT_DIR / f"{stem}_{market}.csv" for market in inc.MARKETS]
+            if state.valid(stem, deps, inc.snapshot(outputs, base_only=True)):
+                unchanged += 1
+                continue
+            summary["slates_processed"] += 1
+            before_errors = summary["errors"]
+            process_slate(date, league, summary)
+            if summary["errors"] == before_errors:
+                state.record(stem, deps, inc.snapshot(outputs, base_only=True))
 
         if (
             summary["total_matched"]
@@ -860,6 +862,7 @@ def main():
         else:
             status = "SUCCESS"
 
+        log(f"INCREMENTAL | unchanged_slates={unchanged} | processed_slates={summary['slates_processed']}")
         log(f"STATUS: {status}")
         if summary["errors"]:
             raise RuntimeError(f"Merge failed on {summary['errors']} slate(s); see {LOG_FILE}")
@@ -871,6 +874,9 @@ def main():
                     for league in LEAGUES for market in ("match_odds", "total_25", "total_35", "btts")):
                 path.unlink()
                 log(f"DELETED STALE OUTPUT: {path}")
+        state.retain(set(slate_stems))
+        state.save()
+        print(f"MERGE | processed={summary['slates_processed']} | unchanged={unchanged} | written={summary['files_written']}")
 
     except Exception as e:
         log(

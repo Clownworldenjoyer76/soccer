@@ -1,314 +1,314 @@
 === 06_soccer_results_dashboard ===
-START_TIMESTAMP_UTC: 2026-12-17T15:27:57.261964+00:00
-2026-12-17T15:27:57.263805+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/model_evaluation/SOCCER_model_metrics.csv | exists=1 | rows=14
-2026-12-17T15:27:57.265036+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/model_evaluation/SOCCER_model_calibration.csv | exists=1 | rows=420
-2026-12-17T15:27:57.265877+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/model_evaluation/SOCCER_xg_metrics.csv | exists=1 | rows=7
-2026-12-17T15:27:57.266483+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/mls_market_tally.csv | exists=1 | rows=6
-2026-12-17T15:27:57.271709+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_ev.csv | exists=0 | rows=0
-2026-12-17T15:27:57.271739+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_ev.csv
-2026-12-17T15:27:57.271977+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_ev_home_draw_away_summary.csv | exists=0 | rows=0
-2026-12-17T15:27:57.271996+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_ev_home_draw_away_summary.csv
-2026-12-17T15:27:57.272105+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_kelly.csv | exists=0 | rows=0
-2026-12-17T15:27:57.272146+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_kelly.csv
-2026-12-17T15:27:57.272248+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_kelly_home_draw_away_summary.csv | exists=0 | rows=0
-2026-12-17T15:27:57.272264+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_kelly_home_draw_away_summary.csv
-2026-12-17T15:27:57.272378+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_month.csv | exists=0 | rows=0
-2026-12-17T15:27:57.272393+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_month.csv
-2026-12-17T15:27:57.272475+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_month_home_draw_away_summary.csv | exists=0 | rows=0
-2026-12-17T15:27:57.272490+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_month_home_draw_away_summary.csv
-2026-12-17T15:27:57.272574+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_odds.csv | exists=0 | rows=0
-2026-12-17T15:27:57.272588+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_odds.csv
-2026-12-17T15:27:57.272664+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_odds_home_draw_away_summary.csv | exists=0 | rows=0
-2026-12-17T15:27:57.272679+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_odds_home_draw_away_summary.csv
-2026-12-17T15:27:57.272762+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_model_prob.csv | exists=0 | rows=0
-2026-12-17T15:27:57.272789+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_model_prob.csv
-2026-12-17T15:27:57.272866+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_model_prob_home_draw_away_summary.csv | exists=0 | rows=0
-2026-12-17T15:27:57.272880+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_model_prob_home_draw_away_summary.csv
-2026-12-17T15:27:57.272960+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_win_prob.csv | exists=0 | rows=0
-2026-12-17T15:27:57.272974+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_win_prob.csv
-2026-12-17T15:27:57.273046+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_win_prob_home_draw_away_summary.csv | exists=0 | rows=0
-2026-12-17T15:27:57.273059+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/match_odds/mls_match_odds_by_win_prob_home_draw_away_summary.csv
-2026-12-17T15:27:57.273707+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/btts/mls_btts_by_ev.csv | exists=1 | rows=5
-2026-12-17T15:27:57.274235+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/btts/mls_btts_by_ev_yes_no_summary.csv | exists=1 | rows=6
-2026-12-17T15:27:57.275422+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/btts/mls_btts_by_kelly.csv | exists=1 | rows=6
-2026-12-17T15:27:57.275928+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/btts/mls_btts_by_kelly_yes_no_summary.csv | exists=1 | rows=8
-2026-12-17T15:27:57.276881+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/btts/mls_btts_by_month.csv | exists=1 | rows=5
-2026-12-17T15:27:57.277404+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/btts/mls_btts_by_month_yes_no_summary.csv | exists=1 | rows=7
-2026-12-17T15:27:57.278296+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/btts/mls_btts_by_odds.csv | exists=1 | rows=3
-2026-12-17T15:27:57.278684+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/btts/mls_btts_by_odds_yes_no_summary.csv | exists=1 | rows=3
-2026-12-17T15:27:57.279534+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/btts/mls_btts_by_model_prob.csv | exists=1 | rows=4
-2026-12-17T15:27:57.279902+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/btts/mls_btts_by_model_prob_yes_no_summary.csv | exists=1 | rows=4
-2026-12-17T15:27:57.280768+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/total_25/mls_total_25_by_ev.csv | exists=1 | rows=4
-2026-12-17T15:27:57.281151+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/total_25/mls_total_25_by_ev_over_under_summary.csv | exists=1 | rows=4
-2026-12-17T15:27:57.281993+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/total_25/mls_total_25_by_kelly.csv | exists=1 | rows=3
-2026-12-17T15:27:57.282382+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/total_25/mls_total_25_by_kelly_over_under_summary.csv | exists=1 | rows=3
-2026-12-17T15:27:57.283223+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/total_25/mls_total_25_by_month.csv | exists=1 | rows=3
-2026-12-17T15:27:57.283679+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/total_25/mls_total_25_by_month_over_under_summary.csv | exists=1 | rows=3
-2026-12-17T15:27:57.284528+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/total_25/mls_total_25_by_odds.csv | exists=1 | rows=2
-2026-12-17T15:27:57.284909+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/total_25/mls_total_25_by_odds_over_under_summary.csv | exists=1 | rows=2
-2026-12-17T15:27:57.285749+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/total_25/mls_total_25_by_model_prob.csv | exists=1 | rows=2
-2026-12-17T15:27:57.286131+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/total_25/mls_total_25_by_model_prob_over_under_summary.csv | exists=1 | rows=2
-2026-12-17T15:27:57.286994+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/total_35/mls_total_35_by_ev.csv | exists=1 | rows=5
-2026-12-17T15:27:57.287379+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/total_35/mls_total_35_by_ev_over_under_summary.csv | exists=1 | rows=6
-2026-12-17T15:27:57.288224+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/total_35/mls_total_35_by_kelly.csv | exists=1 | rows=7
-2026-12-17T15:27:57.288594+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/total_35/mls_total_35_by_kelly_over_under_summary.csv | exists=1 | rows=8
-2026-12-17T15:27:57.289442+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/total_35/mls_total_35_by_month.csv | exists=1 | rows=6
-2026-12-17T15:27:57.289876+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/total_35/mls_total_35_by_month_over_under_summary.csv | exists=1 | rows=6
-2026-12-17T15:27:57.290732+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/total_35/mls_total_35_by_odds.csv | exists=1 | rows=4
-2026-12-17T15:27:57.291100+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/total_35/mls_total_35_by_odds_over_under_summary.csv | exists=1 | rows=4
-2026-12-17T15:27:57.291936+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/total_35/mls_total_35_by_model_prob.csv | exists=1 | rows=3
-2026-12-17T15:27:57.292319+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/mls/total_35/mls_total_35_by_model_prob_over_under_summary.csv | exists=1 | rows=3
-2026-12-17T15:27:57.293171+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/epl_market_tally.csv | exists=1 | rows=8
-2026-12-17T15:27:57.297906+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/match_odds/epl_match_odds_by_ev.csv | exists=1 | rows=9
-2026-12-17T15:27:57.298388+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/match_odds/epl_match_odds_by_ev_home_draw_away_summary.csv | exists=1 | rows=16
-2026-12-17T15:27:57.299409+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/match_odds/epl_match_odds_by_kelly.csv | exists=1 | rows=9
-2026-12-17T15:27:57.299850+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/match_odds/epl_match_odds_by_kelly_home_draw_away_summary.csv | exists=1 | rows=17
-2026-12-17T15:27:57.300807+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/match_odds/epl_match_odds_by_month.csv | exists=1 | rows=12
-2026-12-17T15:27:57.301307+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/match_odds/epl_match_odds_by_month_home_draw_away_summary.csv | exists=1 | rows=30
-2026-12-17T15:27:57.302272+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/match_odds/epl_match_odds_by_odds.csv | exists=1 | rows=8
-2026-12-17T15:27:57.302687+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/match_odds/epl_match_odds_by_odds_home_draw_away_summary.csv | exists=1 | rows=12
-2026-12-17T15:27:57.303575+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/match_odds/epl_match_odds_by_model_prob.csv | exists=1 | rows=5
-2026-12-17T15:27:57.303957+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/match_odds/epl_match_odds_by_model_prob_home_draw_away_summary.csv | exists=1 | rows=7
-2026-12-17T15:27:57.304815+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/match_odds/epl_match_odds_by_win_prob.csv | exists=1 | rows=5
-2026-12-17T15:27:57.305203+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/match_odds/epl_match_odds_by_win_prob_home_draw_away_summary.csv | exists=1 | rows=7
-2026-12-17T15:27:57.306050+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/btts/epl_btts_by_ev.csv | exists=1 | rows=2
-2026-12-17T15:27:57.306438+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/btts/epl_btts_by_ev_yes_no_summary.csv | exists=1 | rows=4
-2026-12-17T15:27:57.307275+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/btts/epl_btts_by_kelly.csv | exists=1 | rows=4
-2026-12-17T15:27:57.307640+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/btts/epl_btts_by_kelly_yes_no_summary.csv | exists=1 | rows=8
-2026-12-17T15:27:57.308501+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/btts/epl_btts_by_month.csv | exists=1 | rows=12
-2026-12-17T15:27:57.308960+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/btts/epl_btts_by_month_yes_no_summary.csv | exists=1 | rows=22
-2026-12-17T15:27:57.309864+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/btts/epl_btts_by_odds.csv | exists=1 | rows=5
-2026-12-17T15:27:57.310249+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/btts/epl_btts_by_odds_yes_no_summary.csv | exists=1 | rows=7
-2026-12-17T15:27:57.311082+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/btts/epl_btts_by_model_prob.csv | exists=1 | rows=5
-2026-12-17T15:27:57.311470+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/btts/epl_btts_by_model_prob_yes_no_summary.csv | exists=1 | rows=7
-2026-12-17T15:27:57.312321+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/total_25/epl_total_25_by_ev.csv | exists=1 | rows=13
-2026-12-17T15:27:57.312695+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/total_25/epl_total_25_by_ev_over_under_summary.csv | exists=1 | rows=15
-2026-12-17T15:27:57.313628+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/total_25/epl_total_25_by_kelly.csv | exists=1 | rows=15
-2026-12-17T15:27:57.314040+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/total_25/epl_total_25_by_kelly_over_under_summary.csv | exists=1 | rows=19
-2026-12-17T15:27:57.314930+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/total_25/epl_total_25_by_month.csv | exists=1 | rows=12
-2026-12-17T15:27:57.315386+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/total_25/epl_total_25_by_month_over_under_summary.csv | exists=1 | rows=22
-2026-12-17T15:27:57.316295+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/total_25/epl_total_25_by_odds.csv | exists=1 | rows=5
-2026-12-17T15:27:57.316667+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/total_25/epl_total_25_by_odds_over_under_summary.csv | exists=1 | rows=7
-2026-12-17T15:27:57.317512+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/total_25/epl_total_25_by_model_prob.csv | exists=1 | rows=4
-2026-12-17T15:27:57.317874+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/total_25/epl_total_25_by_model_prob_over_under_summary.csv | exists=1 | rows=5
-2026-12-17T15:27:57.318728+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/total_35/epl_total_35_by_ev.csv | exists=1 | rows=12
-2026-12-17T15:27:57.319090+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/total_35/epl_total_35_by_ev_over_under_summary.csv | exists=1 | rows=12
-2026-12-17T15:27:57.319970+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/total_35/epl_total_35_by_kelly.csv | exists=1 | rows=10
-2026-12-17T15:27:57.320402+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/total_35/epl_total_35_by_kelly_over_under_summary.csv | exists=1 | rows=10
-2026-12-17T15:27:57.321273+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/total_35/epl_total_35_by_month.csv | exists=1 | rows=12
-2026-12-17T15:27:57.321708+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/total_35/epl_total_35_by_month_over_under_summary.csv | exists=1 | rows=12
-2026-12-17T15:27:57.322578+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/total_35/epl_total_35_by_odds.csv | exists=1 | rows=7
-2026-12-17T15:27:57.322945+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/total_35/epl_total_35_by_odds_over_under_summary.csv | exists=1 | rows=7
-2026-12-17T15:27:57.323887+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/total_35/epl_total_35_by_model_prob.csv | exists=1 | rows=4
-2026-12-17T15:27:57.324264+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/epl/total_35/epl_total_35_by_model_prob_over_under_summary.csv | exists=1 | rows=4
-2026-12-17T15:27:57.325142+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/laliga_market_tally.csv | exists=1 | rows=8
-2026-12-17T15:27:57.329773+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/match_odds/laliga_match_odds_by_ev.csv | exists=1 | rows=24
-2026-12-17T15:27:57.330267+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/match_odds/laliga_match_odds_by_ev_home_draw_away_summary.csv | exists=1 | rows=25
-2026-12-17T15:27:57.331295+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/match_odds/laliga_match_odds_by_kelly.csv | exists=1 | rows=8
-2026-12-17T15:27:57.331736+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/match_odds/laliga_match_odds_by_kelly_home_draw_away_summary.csv | exists=1 | rows=13
-2026-12-17T15:27:57.332732+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/match_odds/laliga_match_odds_by_month.csv | exists=1 | rows=11
-2026-12-17T15:27:57.333237+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/match_odds/laliga_match_odds_by_month_home_draw_away_summary.csv | exists=1 | rows=23
-2026-12-17T15:27:57.334175+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/match_odds/laliga_match_odds_by_odds.csv | exists=1 | rows=7
-2026-12-17T15:27:57.334575+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/match_odds/laliga_match_odds_by_odds_home_draw_away_summary.csv | exists=1 | rows=9
-2026-12-17T15:27:57.335484+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/match_odds/laliga_match_odds_by_model_prob.csv | exists=1 | rows=4
-2026-12-17T15:27:57.335863+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/match_odds/laliga_match_odds_by_model_prob_home_draw_away_summary.csv | exists=1 | rows=5
-2026-12-17T15:27:57.336752+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/match_odds/laliga_match_odds_by_win_prob.csv | exists=1 | rows=4
-2026-12-17T15:27:57.337155+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/match_odds/laliga_match_odds_by_win_prob_home_draw_away_summary.csv | exists=1 | rows=5
-2026-12-17T15:27:57.338019+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/btts/laliga_btts_by_ev.csv | exists=1 | rows=13
-2026-12-17T15:27:57.338436+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/btts/laliga_btts_by_ev_yes_no_summary.csv | exists=1 | rows=21
-2026-12-17T15:27:57.339353+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/btts/laliga_btts_by_kelly.csv | exists=1 | rows=13
-2026-12-17T15:27:57.339728+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/btts/laliga_btts_by_kelly_yes_no_summary.csv | exists=1 | rows=24
-2026-12-17T15:27:57.340693+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/btts/laliga_btts_by_month.csv | exists=1 | rows=12
-2026-12-17T15:27:57.341149+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/btts/laliga_btts_by_month_yes_no_summary.csv | exists=1 | rows=22
-2026-12-17T15:27:57.342047+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/btts/laliga_btts_by_odds.csv | exists=1 | rows=6
-2026-12-17T15:27:57.342448+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/btts/laliga_btts_by_odds_yes_no_summary.csv | exists=1 | rows=11
-2026-12-17T15:27:57.343313+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/btts/laliga_btts_by_model_prob.csv | exists=1 | rows=3
-2026-12-17T15:27:57.343684+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/btts/laliga_btts_by_model_prob_yes_no_summary.csv | exists=1 | rows=5
-2026-12-17T15:27:57.344525+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/total_25/laliga_total_25_by_ev.csv | exists=1 | rows=8
-2026-12-17T15:27:57.344906+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/total_25/laliga_total_25_by_ev_over_under_summary.csv | exists=1 | rows=8
-2026-12-17T15:27:57.345763+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/total_25/laliga_total_25_by_kelly.csv | exists=1 | rows=7
-2026-12-17T15:27:57.346134+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/total_25/laliga_total_25_by_kelly_over_under_summary.csv | exists=1 | rows=7
-2026-12-17T15:27:57.346948+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/total_25/laliga_total_25_by_month.csv | exists=1 | rows=12
-2026-12-17T15:27:57.347394+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/total_25/laliga_total_25_by_month_over_under_summary.csv | exists=1 | rows=12
-2026-12-17T15:27:57.348262+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/total_25/laliga_total_25_by_odds.csv | exists=1 | rows=9
-2026-12-17T15:27:57.348630+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/total_25/laliga_total_25_by_odds_over_under_summary.csv | exists=1 | rows=9
-2026-12-17T15:27:57.349503+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/total_25/laliga_total_25_by_model_prob.csv | exists=1 | rows=7
-2026-12-17T15:27:57.349861+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/total_25/laliga_total_25_by_model_prob_over_under_summary.csv | exists=1 | rows=7
-2026-12-17T15:27:57.350711+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/total_35/laliga_total_35_by_ev.csv | exists=1 | rows=6
-2026-12-17T15:27:57.351078+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/total_35/laliga_total_35_by_ev_over_under_summary.csv | exists=1 | rows=8
-2026-12-17T15:27:57.351936+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/total_35/laliga_total_35_by_kelly.csv | exists=1 | rows=11
-2026-12-17T15:27:57.352331+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/total_35/laliga_total_35_by_kelly_over_under_summary.csv | exists=1 | rows=12
-2026-12-17T15:27:57.353193+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/total_35/laliga_total_35_by_month.csv | exists=1 | rows=12
-2026-12-17T15:27:57.353635+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/total_35/laliga_total_35_by_month_over_under_summary.csv | exists=1 | rows=19
-2026-12-17T15:27:57.354571+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/total_35/laliga_total_35_by_odds.csv | exists=1 | rows=6
-2026-12-17T15:27:57.354945+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/total_35/laliga_total_35_by_odds_over_under_summary.csv | exists=1 | rows=6
-2026-12-17T15:27:57.355788+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/total_35/laliga_total_35_by_model_prob.csv | exists=1 | rows=3
-2026-12-17T15:27:57.356171+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/laliga/total_35/laliga_total_35_by_model_prob_over_under_summary.csv | exists=1 | rows=3
-2026-12-17T15:27:57.357006+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/ligue1_market_tally.csv | exists=1 | rows=6
-2026-12-17T15:27:57.361333+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/match_odds/ligue1_match_odds_by_ev.csv | exists=1 | rows=6
-2026-12-17T15:27:57.361762+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/match_odds/ligue1_match_odds_by_ev_home_draw_away_summary.csv | exists=1 | rows=10
-2026-12-17T15:27:57.362679+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/match_odds/ligue1_match_odds_by_kelly.csv | exists=1 | rows=20
-2026-12-17T15:27:57.363081+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/match_odds/ligue1_match_odds_by_kelly_home_draw_away_summary.csv | exists=1 | rows=37
-2026-12-17T15:27:57.364056+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/match_odds/ligue1_match_odds_by_month.csv | exists=1 | rows=11
-2026-12-17T15:27:57.364556+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/match_odds/ligue1_match_odds_by_month_home_draw_away_summary.csv | exists=1 | rows=21
-2026-12-17T15:27:57.365517+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/match_odds/ligue1_match_odds_by_odds.csv | exists=1 | rows=10
-2026-12-17T15:27:57.365915+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/match_odds/ligue1_match_odds_by_odds_home_draw_away_summary.csv | exists=1 | rows=15
-2026-12-17T15:27:57.366809+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/match_odds/ligue1_match_odds_by_model_prob.csv | exists=1 | rows=8
-2026-12-17T15:27:57.367213+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/match_odds/ligue1_match_odds_by_model_prob_home_draw_away_summary.csv | exists=1 | rows=13
-2026-12-17T15:27:57.368071+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/match_odds/ligue1_match_odds_by_win_prob.csv | exists=1 | rows=8
-2026-12-17T15:27:57.368468+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/match_odds/ligue1_match_odds_by_win_prob_home_draw_away_summary.csv | exists=1 | rows=13
-2026-12-17T15:27:57.369363+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/btts/ligue1_btts_by_ev.csv | exists=1 | rows=7
-2026-12-17T15:27:57.369742+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/btts/ligue1_btts_by_ev_yes_no_summary.csv | exists=1 | rows=9
-2026-12-17T15:27:57.370601+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/btts/ligue1_btts_by_kelly.csv | exists=1 | rows=4
-2026-12-17T15:27:57.370963+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/btts/ligue1_btts_by_kelly_yes_no_summary.csv | exists=1 | rows=5
-2026-12-17T15:27:57.371794+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/btts/ligue1_btts_by_month.csv | exists=1 | rows=10
-2026-12-17T15:27:57.372235+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/btts/ligue1_btts_by_month_yes_no_summary.csv | exists=1 | rows=20
-2026-12-17T15:27:57.373228+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/btts/ligue1_btts_by_odds.csv | exists=1 | rows=2
-2026-12-17T15:27:57.373617+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/btts/ligue1_btts_by_odds_yes_no_summary.csv | exists=1 | rows=4
-2026-12-17T15:27:57.374469+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/btts/ligue1_btts_by_model_prob.csv | exists=1 | rows=2
-2026-12-17T15:27:57.374891+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/btts/ligue1_btts_by_model_prob_yes_no_summary.csv | exists=1 | rows=3
-2026-12-17T15:27:57.375447+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_25/ligue1_total_25_by_ev.csv | exists=0 | rows=0
-2026-12-17T15:27:57.375468+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_25/ligue1_total_25_by_ev.csv
-2026-12-17T15:27:57.375581+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_25/ligue1_total_25_by_ev_over_under_summary.csv | exists=0 | rows=0
-2026-12-17T15:27:57.375597+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_25/ligue1_total_25_by_ev_over_under_summary.csv
-2026-12-17T15:27:57.375693+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_25/ligue1_total_25_by_kelly.csv | exists=0 | rows=0
-2026-12-17T15:27:57.375708+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_25/ligue1_total_25_by_kelly.csv
-2026-12-17T15:27:57.375790+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_25/ligue1_total_25_by_kelly_over_under_summary.csv | exists=0 | rows=0
-2026-12-17T15:27:57.375804+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_25/ligue1_total_25_by_kelly_over_under_summary.csv
-2026-12-17T15:27:57.375888+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_25/ligue1_total_25_by_month.csv | exists=0 | rows=0
-2026-12-17T15:27:57.375903+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_25/ligue1_total_25_by_month.csv
-2026-12-17T15:27:57.375980+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_25/ligue1_total_25_by_month_over_under_summary.csv | exists=0 | rows=0
-2026-12-17T15:27:57.375994+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_25/ligue1_total_25_by_month_over_under_summary.csv
-2026-12-17T15:27:57.376076+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_25/ligue1_total_25_by_odds.csv | exists=0 | rows=0
-2026-12-17T15:27:57.376090+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_25/ligue1_total_25_by_odds.csv
-2026-12-17T15:27:57.376181+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_25/ligue1_total_25_by_odds_over_under_summary.csv | exists=0 | rows=0
-2026-12-17T15:27:57.376196+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_25/ligue1_total_25_by_odds_over_under_summary.csv
-2026-12-17T15:27:57.376279+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_25/ligue1_total_25_by_model_prob.csv | exists=0 | rows=0
-2026-12-17T15:27:57.376293+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_25/ligue1_total_25_by_model_prob.csv
-2026-12-17T15:27:57.376368+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_25/ligue1_total_25_by_model_prob_over_under_summary.csv | exists=0 | rows=0
-2026-12-17T15:27:57.376382+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_25/ligue1_total_25_by_model_prob_over_under_summary.csv
-2026-12-17T15:27:57.376847+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_35/ligue1_total_35_by_ev.csv | exists=1 | rows=12
-2026-12-17T15:27:57.377244+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_35/ligue1_total_35_by_ev_over_under_summary.csv | exists=1 | rows=18
-2026-12-17T15:27:57.378160+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_35/ligue1_total_35_by_kelly.csv | exists=1 | rows=10
-2026-12-17T15:27:57.378544+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_35/ligue1_total_35_by_kelly_over_under_summary.csv | exists=1 | rows=14
-2026-12-17T15:27:57.379429+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_35/ligue1_total_35_by_month.csv | exists=1 | rows=11
-2026-12-17T15:27:57.379866+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_35/ligue1_total_35_by_month_over_under_summary.csv | exists=1 | rows=21
-2026-12-17T15:27:57.380773+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_35/ligue1_total_35_by_odds.csv | exists=1 | rows=7
-2026-12-17T15:27:57.381159+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_35/ligue1_total_35_by_odds_over_under_summary.csv | exists=1 | rows=8
-2026-12-17T15:27:57.382012+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_35/ligue1_total_35_by_model_prob.csv | exists=1 | rows=7
-2026-12-17T15:27:57.382399+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/ligue1/total_35/ligue1_total_35_by_model_prob_over_under_summary.csv | exists=1 | rows=7
-2026-12-17T15:27:57.383290+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/seriea_market_tally.csv | exists=1 | rows=7
-2026-12-17T15:27:57.387651+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/match_odds/seriea_match_odds_by_ev.csv | exists=1 | rows=6
-2026-12-17T15:27:57.388068+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/match_odds/seriea_match_odds_by_ev_home_draw_away_summary.csv | exists=1 | rows=8
-2026-12-17T15:27:57.388980+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/match_odds/seriea_match_odds_by_kelly.csv | exists=1 | rows=7
-2026-12-17T15:27:57.389396+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/match_odds/seriea_match_odds_by_kelly_home_draw_away_summary.csv | exists=1 | rows=9
-2026-12-17T15:27:57.390260+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/match_odds/seriea_match_odds_by_month.csv | exists=1 | rows=6
-2026-12-17T15:27:57.390707+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/match_odds/seriea_match_odds_by_month_home_draw_away_summary.csv | exists=1 | rows=9
-2026-12-17T15:27:57.391567+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/match_odds/seriea_match_odds_by_odds.csv | exists=1 | rows=8
-2026-12-17T15:27:57.391941+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/match_odds/seriea_match_odds_by_odds_home_draw_away_summary.csv | exists=1 | rows=9
-2026-12-17T15:27:57.392802+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/match_odds/seriea_match_odds_by_model_prob.csv | exists=1 | rows=7
-2026-12-17T15:27:57.393202+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/match_odds/seriea_match_odds_by_model_prob_home_draw_away_summary.csv | exists=1 | rows=9
-2026-12-17T15:27:57.394054+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/match_odds/seriea_match_odds_by_win_prob.csv | exists=1 | rows=7
-2026-12-17T15:27:57.394465+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/match_odds/seriea_match_odds_by_win_prob_home_draw_away_summary.csv | exists=1 | rows=9
-2026-12-17T15:27:57.395002+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/btts/seriea_btts_by_ev.csv | exists=0 | rows=0
-2026-12-17T15:27:57.395020+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/btts/seriea_btts_by_ev.csv
-2026-12-17T15:27:57.395141+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/btts/seriea_btts_by_ev_yes_no_summary.csv | exists=0 | rows=0
-2026-12-17T15:27:57.395157+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/btts/seriea_btts_by_ev_yes_no_summary.csv
-2026-12-17T15:27:57.395255+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/btts/seriea_btts_by_kelly.csv | exists=0 | rows=0
-2026-12-17T15:27:57.395269+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/btts/seriea_btts_by_kelly.csv
-2026-12-17T15:27:57.395348+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/btts/seriea_btts_by_kelly_yes_no_summary.csv | exists=0 | rows=0
-2026-12-17T15:27:57.395362+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/btts/seriea_btts_by_kelly_yes_no_summary.csv
-2026-12-17T15:27:57.395444+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/btts/seriea_btts_by_month.csv | exists=0 | rows=0
-2026-12-17T15:27:57.395458+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/btts/seriea_btts_by_month.csv
-2026-12-17T15:27:57.395533+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/btts/seriea_btts_by_month_yes_no_summary.csv | exists=0 | rows=0
-2026-12-17T15:27:57.395547+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/btts/seriea_btts_by_month_yes_no_summary.csv
-2026-12-17T15:27:57.395627+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/btts/seriea_btts_by_odds.csv | exists=0 | rows=0
-2026-12-17T15:27:57.395640+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/btts/seriea_btts_by_odds.csv
-2026-12-17T15:27:57.395713+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/btts/seriea_btts_by_odds_yes_no_summary.csv | exists=0 | rows=0
-2026-12-17T15:27:57.395727+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/btts/seriea_btts_by_odds_yes_no_summary.csv
-2026-12-17T15:27:57.395808+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/btts/seriea_btts_by_model_prob.csv | exists=0 | rows=0
-2026-12-17T15:27:57.395821+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/btts/seriea_btts_by_model_prob.csv
-2026-12-17T15:27:57.395908+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/btts/seriea_btts_by_model_prob_yes_no_summary.csv | exists=0 | rows=0
-2026-12-17T15:27:57.395922+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/btts/seriea_btts_by_model_prob_yes_no_summary.csv
-2026-12-17T15:27:57.396389+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/total_25/seriea_total_25_by_ev.csv | exists=1 | rows=3
-2026-12-17T15:27:57.396760+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/total_25/seriea_total_25_by_ev_over_under_summary.csv | exists=1 | rows=3
-2026-12-17T15:27:57.397606+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/total_25/seriea_total_25_by_kelly.csv | exists=1 | rows=4
-2026-12-17T15:27:57.397978+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/total_25/seriea_total_25_by_kelly_over_under_summary.csv | exists=1 | rows=4
-2026-12-17T15:27:57.398800+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/total_25/seriea_total_25_by_month.csv | exists=1 | rows=5
-2026-12-17T15:27:57.399241+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/total_25/seriea_total_25_by_month_over_under_summary.csv | exists=1 | rows=6
-2026-12-17T15:27:57.400075+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/total_25/seriea_total_25_by_odds.csv | exists=1 | rows=1
-2026-12-17T15:27:57.400459+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/total_25/seriea_total_25_by_odds_over_under_summary.csv | exists=1 | rows=2
-2026-12-17T15:27:57.401276+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/total_25/seriea_total_25_by_model_prob.csv | exists=1 | rows=2
-2026-12-17T15:27:57.401639+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/total_25/seriea_total_25_by_model_prob_over_under_summary.csv | exists=1 | rows=2
-2026-12-17T15:27:57.402505+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/total_35/seriea_total_35_by_ev.csv | exists=1 | rows=4
-2026-12-17T15:27:57.402876+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/total_35/seriea_total_35_by_ev_over_under_summary.csv | exists=1 | rows=5
-2026-12-17T15:27:57.403746+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/total_35/seriea_total_35_by_kelly.csv | exists=1 | rows=7
-2026-12-17T15:27:57.404126+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/total_35/seriea_total_35_by_kelly_over_under_summary.csv | exists=1 | rows=9
-2026-12-17T15:27:57.405087+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/total_35/seriea_total_35_by_month.csv | exists=1 | rows=6
-2026-12-17T15:27:57.405550+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/total_35/seriea_total_35_by_month_over_under_summary.csv | exists=1 | rows=8
-2026-12-17T15:27:57.406424+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/total_35/seriea_total_35_by_odds.csv | exists=1 | rows=3
-2026-12-17T15:27:57.406795+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/total_35/seriea_total_35_by_odds_over_under_summary.csv | exists=1 | rows=3
-2026-12-17T15:27:57.407656+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/total_35/seriea_total_35_by_model_prob.csv | exists=1 | rows=4
-2026-12-17T15:27:57.408021+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/seriea/total_35/seriea_total_35_by_model_prob_over_under_summary.csv | exists=1 | rows=4
-2026-12-17T15:27:57.408890+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/bundesliga_market_tally.csv | exists=1 | rows=7
-2026-12-17T15:27:57.413189+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/match_odds/bundesliga_match_odds_by_ev.csv | exists=1 | rows=4
-2026-12-17T15:27:57.413614+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/match_odds/bundesliga_match_odds_by_ev_home_draw_away_summary.csv | exists=1 | rows=9
-2026-12-17T15:27:57.414533+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/match_odds/bundesliga_match_odds_by_kelly.csv | exists=1 | rows=5
-2026-12-17T15:27:57.414916+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/match_odds/bundesliga_match_odds_by_kelly_home_draw_away_summary.csv | exists=1 | rows=11
-2026-12-17T15:27:57.415783+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/match_odds/bundesliga_match_odds_by_month.csv | exists=1 | rows=11
-2026-12-17T15:27:57.416242+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/match_odds/bundesliga_match_odds_by_month_home_draw_away_summary.csv | exists=1 | rows=23
-2026-12-17T15:27:57.417146+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/match_odds/bundesliga_match_odds_by_odds.csv | exists=1 | rows=10
-2026-12-17T15:27:57.417528+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/match_odds/bundesliga_match_odds_by_odds_home_draw_away_summary.csv | exists=1 | rows=19
-2026-12-17T15:27:57.418431+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/match_odds/bundesliga_match_odds_by_model_prob.csv | exists=1 | rows=6
-2026-12-17T15:27:57.418811+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/match_odds/bundesliga_match_odds_by_model_prob_home_draw_away_summary.csv | exists=1 | rows=13
-2026-12-17T15:27:57.419682+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/match_odds/bundesliga_match_odds_by_win_prob.csv | exists=1 | rows=6
-2026-12-17T15:27:57.420055+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/match_odds/bundesliga_match_odds_by_win_prob_home_draw_away_summary.csv | exists=1 | rows=13
-2026-12-17T15:27:57.420945+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/btts/bundesliga_btts_by_ev.csv | exists=1 | rows=9
-2026-12-17T15:27:57.421339+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/btts/bundesliga_btts_by_ev_yes_no_summary.csv | exists=1 | rows=16
-2026-12-17T15:27:57.422228+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/btts/bundesliga_btts_by_kelly.csv | exists=1 | rows=12
-2026-12-17T15:27:57.422606+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/btts/bundesliga_btts_by_kelly_yes_no_summary.csv | exists=1 | rows=19
-2026-12-17T15:27:57.423502+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/btts/bundesliga_btts_by_month.csv | exists=1 | rows=11
-2026-12-17T15:27:57.423954+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/btts/bundesliga_btts_by_month_yes_no_summary.csv | exists=1 | rows=22
-2026-12-17T15:27:57.424867+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/btts/bundesliga_btts_by_odds.csv | exists=1 | rows=8
-2026-12-17T15:27:57.425267+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/btts/bundesliga_btts_by_odds_yes_no_summary.csv | exists=1 | rows=9
-2026-12-17T15:27:57.426611+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/btts/bundesliga_btts_by_model_prob.csv | exists=1 | rows=7
-2026-12-17T15:27:57.426992+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/btts/bundesliga_btts_by_model_prob_yes_no_summary.csv | exists=1 | rows=9
-2026-12-17T15:27:57.427897+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_25/bundesliga_total_25_by_ev.csv | exists=1 | rows=10
-2026-12-17T15:27:57.428290+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_25/bundesliga_total_25_by_ev_over_under_summary.csv | exists=1 | rows=10
-2026-12-17T15:27:57.429188+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_25/bundesliga_total_25_by_kelly.csv | exists=1 | rows=12
-2026-12-17T15:27:57.429563+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_25/bundesliga_total_25_by_kelly_over_under_summary.csv | exists=1 | rows=15
-2026-12-17T15:27:57.430448+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_25/bundesliga_total_25_by_month.csv | exists=1 | rows=11
-2026-12-17T15:27:57.430886+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_25/bundesliga_total_25_by_month_over_under_summary.csv | exists=1 | rows=21
-2026-12-17T15:27:57.431796+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_25/bundesliga_total_25_by_odds.csv | exists=1 | rows=8
-2026-12-17T15:27:57.432191+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_25/bundesliga_total_25_by_odds_over_under_summary.csv | exists=1 | rows=8
-2026-12-17T15:27:57.433050+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_25/bundesliga_total_25_by_model_prob.csv | exists=1 | rows=8
-2026-12-17T15:27:57.433442+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_25/bundesliga_total_25_by_model_prob_over_under_summary.csv | exists=1 | rows=8
-2026-12-17T15:27:57.433991+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_35/bundesliga_total_35_by_ev.csv | exists=0 | rows=0
-2026-12-17T15:27:57.434009+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_35/bundesliga_total_35_by_ev.csv
-2026-12-17T15:27:57.434133+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_35/bundesliga_total_35_by_ev_over_under_summary.csv | exists=0 | rows=0
-2026-12-17T15:27:57.434149+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_35/bundesliga_total_35_by_ev_over_under_summary.csv
-2026-12-17T15:27:57.434251+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_35/bundesliga_total_35_by_kelly.csv | exists=0 | rows=0
-2026-12-17T15:27:57.434276+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_35/bundesliga_total_35_by_kelly.csv
-2026-12-17T15:27:57.434359+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_35/bundesliga_total_35_by_kelly_over_under_summary.csv | exists=0 | rows=0
-2026-12-17T15:27:57.434374+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_35/bundesliga_total_35_by_kelly_over_under_summary.csv
-2026-12-17T15:27:57.434461+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_35/bundesliga_total_35_by_month.csv | exists=0 | rows=0
-2026-12-17T15:27:57.434475+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_35/bundesliga_total_35_by_month.csv
-2026-12-17T15:27:57.434552+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_35/bundesliga_total_35_by_month_over_under_summary.csv | exists=0 | rows=0
-2026-12-17T15:27:57.434566+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_35/bundesliga_total_35_by_month_over_under_summary.csv
-2026-12-17T15:27:57.434648+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_35/bundesliga_total_35_by_odds.csv | exists=0 | rows=0
-2026-12-17T15:27:57.434662+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_35/bundesliga_total_35_by_odds.csv
-2026-12-17T15:27:57.434736+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_35/bundesliga_total_35_by_odds_over_under_summary.csv | exists=0 | rows=0
-2026-12-17T15:27:57.434750+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_35/bundesliga_total_35_by_odds_over_under_summary.csv
-2026-12-17T15:27:57.434831+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_35/bundesliga_total_35_by_model_prob.csv | exists=0 | rows=0
-2026-12-17T15:27:57.434845+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_35/bundesliga_total_35_by_model_prob.csv
-2026-12-17T15:27:57.434918+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_35/bundesliga_total_35_by_model_prob_over_under_summary.csv | exists=0 | rows=0
-2026-12-17T15:27:57.434932+00:00 | INFO | Optional dashboard input missing: /home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/reports/bundesliga/total_35/bundesliga_total_35_by_model_prob_over_under_summary.csv
-2026-12-17T15:27:57.435446+00:00 | INFO | INPUT | file=/home/runner/work/soccer/soccer/docs/win/soccer/05_final_scores/all_soccer_market_tally.csv | exists=1 | rows=9
-2026-12-17T15:27:57.456958+00:00 | INFO | OUTPUT | file=/home/runner/work/soccer/soccer/frontend/data/dashboards/soccer.json | rows=1 | bytes=475516
-2026-12-17T15:27:57.456999+00:00 | INFO | dashboard data -> /home/runner/work/soccer/soccer/frontend/data/dashboards/soccer.json
+START_TIMESTAMP_UTC: 2026-12-18T16:42:19.924024+00:00
+2026-12-18T16:42:19.939852+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\model_evaluation\SOCCER_model_metrics.csv | exists=1 | rows=14
+2026-12-18T16:42:19.955743+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\model_evaluation\SOCCER_model_calibration.csv | exists=1 | rows=420
+2026-12-18T16:42:19.955743+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\model_evaluation\SOCCER_xg_metrics.csv | exists=1 | rows=7
+2026-12-18T16:42:19.955743+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\mls_market_tally.csv | exists=1 | rows=6
+2026-12-18T16:42:19.971454+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_ev.csv | exists=0 | rows=0
+2026-12-18T16:42:19.971454+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_ev.csv
+2026-12-18T16:42:19.971454+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_ev_home_draw_away_summary.csv | exists=0 | rows=0
+2026-12-18T16:42:19.971454+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_ev_home_draw_away_summary.csv
+2026-12-18T16:42:19.971454+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_kelly.csv | exists=0 | rows=0
+2026-12-18T16:42:19.971454+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_kelly.csv
+2026-12-18T16:42:19.971454+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_kelly_home_draw_away_summary.csv | exists=0 | rows=0
+2026-12-18T16:42:19.971454+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_kelly_home_draw_away_summary.csv
+2026-12-18T16:42:19.971454+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_month.csv | exists=0 | rows=0
+2026-12-18T16:42:19.971454+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_month.csv
+2026-12-18T16:42:19.971454+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_month_home_draw_away_summary.csv | exists=0 | rows=0
+2026-12-18T16:42:19.971454+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_month_home_draw_away_summary.csv
+2026-12-18T16:42:19.971454+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_odds.csv | exists=0 | rows=0
+2026-12-18T16:42:19.971454+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_odds.csv
+2026-12-18T16:42:19.971454+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_odds_home_draw_away_summary.csv | exists=0 | rows=0
+2026-12-18T16:42:19.971454+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_odds_home_draw_away_summary.csv
+2026-12-18T16:42:19.971454+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_model_prob.csv | exists=0 | rows=0
+2026-12-18T16:42:19.971454+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_model_prob.csv
+2026-12-18T16:42:19.979202+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_model_prob_home_draw_away_summary.csv | exists=0 | rows=0
+2026-12-18T16:42:19.979202+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_model_prob_home_draw_away_summary.csv
+2026-12-18T16:42:19.979202+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_win_prob.csv | exists=0 | rows=0
+2026-12-18T16:42:19.979202+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_win_prob.csv
+2026-12-18T16:42:19.979202+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_win_prob_home_draw_away_summary.csv | exists=0 | rows=0
+2026-12-18T16:42:19.979202+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\mls\match_odds\mls_match_odds_by_win_prob_home_draw_away_summary.csv
+2026-12-18T16:42:19.979202+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\btts\mls_btts_by_ev.csv | exists=1 | rows=5
+2026-12-18T16:42:19.987490+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\btts\mls_btts_by_ev_yes_no_summary.csv | exists=1 | rows=6
+2026-12-18T16:42:19.987490+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\btts\mls_btts_by_kelly.csv | exists=1 | rows=6
+2026-12-18T16:42:19.987490+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\btts\mls_btts_by_kelly_yes_no_summary.csv | exists=1 | rows=8
+2026-12-18T16:42:20.003180+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\btts\mls_btts_by_month.csv | exists=1 | rows=5
+2026-12-18T16:42:20.012054+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\btts\mls_btts_by_month_yes_no_summary.csv | exists=1 | rows=7
+2026-12-18T16:42:20.018813+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\btts\mls_btts_by_odds.csv | exists=1 | rows=3
+2026-12-18T16:42:20.018813+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\btts\mls_btts_by_odds_yes_no_summary.csv | exists=1 | rows=3
+2026-12-18T16:42:20.018813+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\btts\mls_btts_by_model_prob.csv | exists=1 | rows=4
+2026-12-18T16:42:20.033002+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\btts\mls_btts_by_model_prob_yes_no_summary.csv | exists=1 | rows=4
+2026-12-18T16:42:20.036738+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\total_25\mls_total_25_by_ev.csv | exists=1 | rows=4
+2026-12-18T16:42:20.036738+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\total_25\mls_total_25_by_ev_over_under_summary.csv | exists=1 | rows=4
+2026-12-18T16:42:20.036738+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\total_25\mls_total_25_by_kelly.csv | exists=1 | rows=3
+2026-12-18T16:42:20.052537+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\total_25\mls_total_25_by_kelly_over_under_summary.csv | exists=1 | rows=3
+2026-12-18T16:42:20.057303+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\total_25\mls_total_25_by_month.csv | exists=1 | rows=3
+2026-12-18T16:42:20.057303+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\total_25\mls_total_25_by_month_over_under_summary.csv | exists=1 | rows=3
+2026-12-18T16:42:20.066224+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\total_25\mls_total_25_by_odds.csv | exists=1 | rows=2
+2026-12-18T16:42:20.074317+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\total_25\mls_total_25_by_odds_over_under_summary.csv | exists=1 | rows=2
+2026-12-18T16:42:20.079149+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\total_25\mls_total_25_by_model_prob.csv | exists=1 | rows=2
+2026-12-18T16:42:20.081892+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\total_25\mls_total_25_by_model_prob_over_under_summary.csv | exists=1 | rows=2
+2026-12-18T16:42:20.081892+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\total_35\mls_total_35_by_ev.csv | exists=1 | rows=5
+2026-12-18T16:42:20.095175+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\total_35\mls_total_35_by_ev_over_under_summary.csv | exists=1 | rows=6
+2026-12-18T16:42:20.099924+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\total_35\mls_total_35_by_kelly.csv | exists=1 | rows=7
+2026-12-18T16:42:20.099924+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\total_35\mls_total_35_by_kelly_over_under_summary.csv | exists=1 | rows=8
+2026-12-18T16:42:20.099924+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\total_35\mls_total_35_by_month.csv | exists=1 | rows=6
+2026-12-18T16:42:20.113851+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\total_35\mls_total_35_by_month_over_under_summary.csv | exists=1 | rows=6
+2026-12-18T16:42:20.113851+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\total_35\mls_total_35_by_odds.csv | exists=1 | rows=4
+2026-12-18T16:42:20.113851+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\total_35\mls_total_35_by_odds_over_under_summary.csv | exists=1 | rows=4
+2026-12-18T16:42:20.129927+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\total_35\mls_total_35_by_model_prob.csv | exists=1 | rows=3
+2026-12-18T16:42:20.134941+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\mls\total_35\mls_total_35_by_model_prob_over_under_summary.csv | exists=1 | rows=3
+2026-12-18T16:42:20.142266+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\epl_market_tally.csv | exists=1 | rows=8
+2026-12-18T16:42:20.152222+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\match_odds\epl_match_odds_by_ev.csv | exists=1 | rows=9
+2026-12-18T16:42:20.152222+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\match_odds\epl_match_odds_by_ev_home_draw_away_summary.csv | exists=1 | rows=16
+2026-12-18T16:42:20.161665+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\match_odds\epl_match_odds_by_kelly.csv | exists=1 | rows=9
+2026-12-18T16:42:20.168426+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\match_odds\epl_match_odds_by_kelly_home_draw_away_summary.csv | exists=1 | rows=17
+2026-12-18T16:42:20.172561+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\match_odds\epl_match_odds_by_month.csv | exists=1 | rows=12
+2026-12-18T16:42:20.179332+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\match_odds\epl_match_odds_by_month_home_draw_away_summary.csv | exists=1 | rows=30
+2026-12-18T16:42:20.179332+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\match_odds\epl_match_odds_by_odds.csv | exists=1 | rows=8
+2026-12-18T16:42:20.179332+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\match_odds\epl_match_odds_by_odds_home_draw_away_summary.csv | exists=1 | rows=12
+2026-12-18T16:42:20.195419+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\match_odds\epl_match_odds_by_model_prob.csv | exists=1 | rows=5
+2026-12-18T16:42:20.195419+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\match_odds\epl_match_odds_by_model_prob_home_draw_away_summary.csv | exists=1 | rows=7
+2026-12-18T16:42:20.195419+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\match_odds\epl_match_odds_by_win_prob.csv | exists=1 | rows=5
+2026-12-18T16:42:20.195419+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\match_odds\epl_match_odds_by_win_prob_home_draw_away_summary.csv | exists=1 | rows=7
+2026-12-18T16:42:20.209435+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\btts\epl_btts_by_ev.csv | exists=1 | rows=2
+2026-12-18T16:42:20.209435+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\btts\epl_btts_by_ev_yes_no_summary.csv | exists=1 | rows=4
+2026-12-18T16:42:20.209435+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\btts\epl_btts_by_kelly.csv | exists=1 | rows=4
+2026-12-18T16:42:20.225251+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\btts\epl_btts_by_kelly_yes_no_summary.csv | exists=1 | rows=8
+2026-12-18T16:42:20.230385+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\btts\epl_btts_by_month.csv | exists=1 | rows=12
+2026-12-18T16:42:20.230385+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\btts\epl_btts_by_month_yes_no_summary.csv | exists=1 | rows=22
+2026-12-18T16:42:20.241044+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\btts\epl_btts_by_odds.csv | exists=1 | rows=5
+2026-12-18T16:42:20.241044+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\btts\epl_btts_by_odds_yes_no_summary.csv | exists=1 | rows=7
+2026-12-18T16:42:20.251109+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\btts\epl_btts_by_model_prob.csv | exists=1 | rows=5
+2026-12-18T16:42:20.256943+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\btts\epl_btts_by_model_prob_yes_no_summary.csv | exists=1 | rows=7
+2026-12-18T16:42:20.256943+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\total_25\epl_total_25_by_ev.csv | exists=1 | rows=13
+2026-12-18T16:42:20.256943+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\total_25\epl_total_25_by_ev_over_under_summary.csv | exists=1 | rows=15
+2026-12-18T16:42:20.272700+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\total_25\epl_total_25_by_kelly.csv | exists=1 | rows=15
+2026-12-18T16:42:20.279203+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\total_25\epl_total_25_by_kelly_over_under_summary.csv | exists=1 | rows=19
+2026-12-18T16:42:20.279203+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\total_25\epl_total_25_by_month.csv | exists=1 | rows=12
+2026-12-18T16:42:20.288704+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\total_25\epl_total_25_by_month_over_under_summary.csv | exists=1 | rows=22
+2026-12-18T16:42:20.293101+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\total_25\epl_total_25_by_odds.csv | exists=1 | rows=5
+2026-12-18T16:42:20.293101+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\total_25\epl_total_25_by_odds_over_under_summary.csv | exists=1 | rows=7
+2026-12-18T16:42:20.304598+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\total_25\epl_total_25_by_model_prob.csv | exists=1 | rows=4
+2026-12-18T16:42:20.304598+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\total_25\epl_total_25_by_model_prob_over_under_summary.csv | exists=1 | rows=5
+2026-12-18T16:42:20.316520+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\total_35\epl_total_35_by_ev.csv | exists=1 | rows=12
+2026-12-18T16:42:20.320642+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\total_35\epl_total_35_by_ev_over_under_summary.csv | exists=1 | rows=12
+2026-12-18T16:42:20.320642+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\total_35\epl_total_35_by_kelly.csv | exists=1 | rows=10
+2026-12-18T16:42:20.320642+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\total_35\epl_total_35_by_kelly_over_under_summary.csv | exists=1 | rows=10
+2026-12-18T16:42:20.336286+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\total_35\epl_total_35_by_month.csv | exists=1 | rows=12
+2026-12-18T16:42:20.336286+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\total_35\epl_total_35_by_month_over_under_summary.csv | exists=1 | rows=12
+2026-12-18T16:42:20.336286+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\total_35\epl_total_35_by_odds.csv | exists=1 | rows=7
+2026-12-18T16:42:20.352351+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\total_35\epl_total_35_by_odds_over_under_summary.csv | exists=1 | rows=7
+2026-12-18T16:42:20.356880+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\total_35\epl_total_35_by_model_prob.csv | exists=1 | rows=4
+2026-12-18T16:42:20.356880+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\epl\total_35\epl_total_35_by_model_prob_over_under_summary.csv | exists=1 | rows=4
+2026-12-18T16:42:20.368349+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\laliga_market_tally.csv | exists=1 | rows=8
+2026-12-18T16:42:20.379105+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\match_odds\laliga_match_odds_by_ev.csv | exists=1 | rows=24
+2026-12-18T16:42:20.384125+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\match_odds\laliga_match_odds_by_ev_home_draw_away_summary.csv | exists=1 | rows=25
+2026-12-18T16:42:20.389104+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\match_odds\laliga_match_odds_by_kelly.csv | exists=1 | rows=8
+2026-12-18T16:42:20.389104+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\match_odds\laliga_match_odds_by_kelly_home_draw_away_summary.csv | exists=1 | rows=13
+2026-12-18T16:42:20.400053+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\match_odds\laliga_match_odds_by_month.csv | exists=1 | rows=11
+2026-12-18T16:42:20.406281+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\match_odds\laliga_match_odds_by_month_home_draw_away_summary.csv | exists=1 | rows=23
+2026-12-18T16:42:20.410937+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\match_odds\laliga_match_odds_by_odds.csv | exists=1 | rows=7
+2026-12-18T16:42:20.415712+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\match_odds\laliga_match_odds_by_odds_home_draw_away_summary.csv | exists=1 | rows=9
+2026-12-18T16:42:20.415712+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\match_odds\laliga_match_odds_by_model_prob.csv | exists=1 | rows=4
+2026-12-18T16:42:20.429095+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\match_odds\laliga_match_odds_by_model_prob_home_draw_away_summary.csv | exists=1 | rows=5
+2026-12-18T16:42:20.431420+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\match_odds\laliga_match_odds_by_win_prob.csv | exists=1 | rows=4
+2026-12-18T16:42:20.431420+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\match_odds\laliga_match_odds_by_win_prob_home_draw_away_summary.csv | exists=1 | rows=5
+2026-12-18T16:42:20.431420+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\btts\laliga_btts_by_ev.csv | exists=1 | rows=13
+2026-12-18T16:42:20.443768+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\btts\laliga_btts_by_ev_yes_no_summary.csv | exists=1 | rows=21
+2026-12-18T16:42:20.449212+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\btts\laliga_btts_by_kelly.csv | exists=1 | rows=13
+2026-12-18T16:42:20.449212+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\btts\laliga_btts_by_kelly_yes_no_summary.csv | exists=1 | rows=24
+2026-12-18T16:42:20.449212+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\btts\laliga_btts_by_month.csv | exists=1 | rows=12
+2026-12-18T16:42:20.463308+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\btts\laliga_btts_by_month_yes_no_summary.csv | exists=1 | rows=22
+2026-12-18T16:42:20.468871+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\btts\laliga_btts_by_odds.csv | exists=1 | rows=6
+2026-12-18T16:42:20.468871+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\btts\laliga_btts_by_odds_yes_no_summary.csv | exists=1 | rows=11
+2026-12-18T16:42:20.479173+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\btts\laliga_btts_by_model_prob.csv | exists=1 | rows=3
+2026-12-18T16:42:20.479173+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\btts\laliga_btts_by_model_prob_yes_no_summary.csv | exists=1 | rows=5
+2026-12-18T16:42:20.493836+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\total_25\laliga_total_25_by_ev.csv | exists=1 | rows=8
+2026-12-18T16:42:20.494842+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\total_25\laliga_total_25_by_ev_over_under_summary.csv | exists=1 | rows=8
+2026-12-18T16:42:20.494842+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\total_25\laliga_total_25_by_kelly.csv | exists=1 | rows=7
+2026-12-18T16:42:20.494842+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\total_25\laliga_total_25_by_kelly_over_under_summary.csv | exists=1 | rows=7
+2026-12-18T16:42:20.515415+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\total_25\laliga_total_25_by_month.csv | exists=1 | rows=12
+2026-12-18T16:42:20.515415+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\total_25\laliga_total_25_by_month_over_under_summary.csv | exists=1 | rows=12
+2026-12-18T16:42:20.526826+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\total_25\laliga_total_25_by_odds.csv | exists=1 | rows=9
+2026-12-18T16:42:20.526826+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\total_25\laliga_total_25_by_odds_over_under_summary.csv | exists=1 | rows=9
+2026-12-18T16:42:20.536554+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\total_25\laliga_total_25_by_model_prob.csv | exists=1 | rows=7
+2026-12-18T16:42:20.536554+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\total_25\laliga_total_25_by_model_prob_over_under_summary.csv | exists=1 | rows=7
+2026-12-18T16:42:20.542577+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\total_35\laliga_total_35_by_ev.csv | exists=1 | rows=6
+2026-12-18T16:42:20.542577+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\total_35\laliga_total_35_by_ev_over_under_summary.csv | exists=1 | rows=8
+2026-12-18T16:42:20.555491+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\total_35\laliga_total_35_by_kelly.csv | exists=1 | rows=11
+2026-12-18T16:42:20.558708+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\total_35\laliga_total_35_by_kelly_over_under_summary.csv | exists=1 | rows=12
+2026-12-18T16:42:20.558708+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\total_35\laliga_total_35_by_month.csv | exists=1 | rows=12
+2026-12-18T16:42:20.572112+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\total_35\laliga_total_35_by_month_over_under_summary.csv | exists=1 | rows=19
+2026-12-18T16:42:20.576445+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\total_35\laliga_total_35_by_odds.csv | exists=1 | rows=6
+2026-12-18T16:42:20.579187+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\total_35\laliga_total_35_by_odds_over_under_summary.csv | exists=1 | rows=6
+2026-12-18T16:42:20.579187+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\total_35\laliga_total_35_by_model_prob.csv | exists=1 | rows=3
+2026-12-18T16:42:20.590663+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\laliga\total_35\laliga_total_35_by_model_prob_over_under_summary.csv | exists=1 | rows=3
+2026-12-18T16:42:20.598532+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\ligue1_market_tally.csv | exists=1 | rows=6
+2026-12-18T16:42:20.610404+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\match_odds\ligue1_match_odds_by_ev.csv | exists=1 | rows=6
+2026-12-18T16:42:20.612694+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\match_odds\ligue1_match_odds_by_ev_home_draw_away_summary.csv | exists=1 | rows=10
+2026-12-18T16:42:20.612694+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\match_odds\ligue1_match_odds_by_kelly.csv | exists=1 | rows=20
+2026-12-18T16:42:20.625254+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\match_odds\ligue1_match_odds_by_kelly_home_draw_away_summary.csv | exists=1 | rows=37
+2026-12-18T16:42:20.632122+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\match_odds\ligue1_match_odds_by_month.csv | exists=1 | rows=11
+2026-12-18T16:42:20.638068+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\match_odds\ligue1_match_odds_by_month_home_draw_away_summary.csv | exists=1 | rows=21
+2026-12-18T16:42:20.638068+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\match_odds\ligue1_match_odds_by_odds.csv | exists=1 | rows=10
+2026-12-18T16:42:20.638068+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\match_odds\ligue1_match_odds_by_odds_home_draw_away_summary.csv | exists=1 | rows=15
+2026-12-18T16:42:20.653899+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\match_odds\ligue1_match_odds_by_model_prob.csv | exists=1 | rows=8
+2026-12-18T16:42:20.653899+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\match_odds\ligue1_match_odds_by_model_prob_home_draw_away_summary.csv | exists=1 | rows=13
+2026-12-18T16:42:20.653899+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\match_odds\ligue1_match_odds_by_win_prob.csv | exists=1 | rows=8
+2026-12-18T16:42:20.653899+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\match_odds\ligue1_match_odds_by_win_prob_home_draw_away_summary.csv | exists=1 | rows=13
+2026-12-18T16:42:20.668339+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\btts\ligue1_btts_by_ev.csv | exists=1 | rows=7
+2026-12-18T16:42:20.669849+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\btts\ligue1_btts_by_ev_yes_no_summary.csv | exists=1 | rows=9
+2026-12-18T16:42:20.679491+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\btts\ligue1_btts_by_kelly.csv | exists=1 | rows=4
+2026-12-18T16:42:20.679491+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\btts\ligue1_btts_by_kelly_yes_no_summary.csv | exists=1 | rows=5
+2026-12-18T16:42:20.687873+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\btts\ligue1_btts_by_month.csv | exists=1 | rows=10
+2026-12-18T16:42:20.687873+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\btts\ligue1_btts_by_month_yes_no_summary.csv | exists=1 | rows=20
+2026-12-18T16:42:20.687873+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\btts\ligue1_btts_by_odds.csv | exists=1 | rows=2
+2026-12-18T16:42:20.702822+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\btts\ligue1_btts_by_odds_yes_no_summary.csv | exists=1 | rows=4
+2026-12-18T16:42:20.710946+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\btts\ligue1_btts_by_model_prob.csv | exists=1 | rows=2
+2026-12-18T16:42:20.717088+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\btts\ligue1_btts_by_model_prob_yes_no_summary.csv | exists=1 | rows=3
+2026-12-18T16:42:20.717088+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_25\ligue1_total_25_by_ev.csv | exists=0 | rows=0
+2026-12-18T16:42:20.717088+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_25\ligue1_total_25_by_ev.csv
+2026-12-18T16:42:20.717088+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_25\ligue1_total_25_by_ev_over_under_summary.csv | exists=0 | rows=0
+2026-12-18T16:42:20.717088+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_25\ligue1_total_25_by_ev_over_under_summary.csv
+2026-12-18T16:42:20.717088+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_25\ligue1_total_25_by_kelly.csv | exists=0 | rows=0
+2026-12-18T16:42:20.717088+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_25\ligue1_total_25_by_kelly.csv
+2026-12-18T16:42:20.717088+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_25\ligue1_total_25_by_kelly_over_under_summary.csv | exists=0 | rows=0
+2026-12-18T16:42:20.717088+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_25\ligue1_total_25_by_kelly_over_under_summary.csv
+2026-12-18T16:42:20.717088+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_25\ligue1_total_25_by_month.csv | exists=0 | rows=0
+2026-12-18T16:42:20.717088+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_25\ligue1_total_25_by_month.csv
+2026-12-18T16:42:20.717088+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_25\ligue1_total_25_by_month_over_under_summary.csv | exists=0 | rows=0
+2026-12-18T16:42:20.717088+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_25\ligue1_total_25_by_month_over_under_summary.csv
+2026-12-18T16:42:20.717088+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_25\ligue1_total_25_by_odds.csv | exists=0 | rows=0
+2026-12-18T16:42:20.717088+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_25\ligue1_total_25_by_odds.csv
+2026-12-18T16:42:20.717088+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_25\ligue1_total_25_by_odds_over_under_summary.csv | exists=0 | rows=0
+2026-12-18T16:42:20.717088+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_25\ligue1_total_25_by_odds_over_under_summary.csv
+2026-12-18T16:42:20.717088+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_25\ligue1_total_25_by_model_prob.csv | exists=0 | rows=0
+2026-12-18T16:42:20.717088+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_25\ligue1_total_25_by_model_prob.csv
+2026-12-18T16:42:20.717088+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_25\ligue1_total_25_by_model_prob_over_under_summary.csv | exists=0 | rows=0
+2026-12-18T16:42:20.717088+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_25\ligue1_total_25_by_model_prob_over_under_summary.csv
+2026-12-18T16:42:20.717088+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_35\ligue1_total_35_by_ev.csv | exists=1 | rows=12
+2026-12-18T16:42:20.728242+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_35\ligue1_total_35_by_ev_over_under_summary.csv | exists=1 | rows=18
+2026-12-18T16:42:20.734893+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_35\ligue1_total_35_by_kelly.csv | exists=1 | rows=10
+2026-12-18T16:42:20.734893+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_35\ligue1_total_35_by_kelly_over_under_summary.csv | exists=1 | rows=14
+2026-12-18T16:42:20.734893+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_35\ligue1_total_35_by_month.csv | exists=1 | rows=11
+2026-12-18T16:42:20.750852+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_35\ligue1_total_35_by_month_over_under_summary.csv | exists=1 | rows=21
+2026-12-18T16:42:20.757752+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_35\ligue1_total_35_by_odds.csv | exists=1 | rows=7
+2026-12-18T16:42:20.758258+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_35\ligue1_total_35_by_odds_over_under_summary.csv | exists=1 | rows=8
+2026-12-18T16:42:20.764772+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_35\ligue1_total_35_by_model_prob.csv | exists=1 | rows=7
+2026-12-18T16:42:20.764772+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\ligue1\total_35\ligue1_total_35_by_model_prob_over_under_summary.csv | exists=1 | rows=7
+2026-12-18T16:42:20.776814+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\seriea_market_tally.csv | exists=1 | rows=7
+2026-12-18T16:42:20.788975+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\match_odds\seriea_match_odds_by_ev.csv | exists=1 | rows=6
+2026-12-18T16:42:20.788975+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\match_odds\seriea_match_odds_by_ev_home_draw_away_summary.csv | exists=1 | rows=8
+2026-12-18T16:42:20.797425+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\match_odds\seriea_match_odds_by_kelly.csv | exists=1 | rows=7
+2026-12-18T16:42:20.797425+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\match_odds\seriea_match_odds_by_kelly_home_draw_away_summary.csv | exists=1 | rows=9
+2026-12-18T16:42:20.807948+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\match_odds\seriea_match_odds_by_month.csv | exists=1 | rows=6
+2026-12-18T16:42:20.812422+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\match_odds\seriea_match_odds_by_month_home_draw_away_summary.csv | exists=1 | rows=9
+2026-12-18T16:42:20.812422+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\match_odds\seriea_match_odds_by_odds.csv | exists=1 | rows=8
+2026-12-18T16:42:20.812422+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\match_odds\seriea_match_odds_by_odds_home_draw_away_summary.csv | exists=1 | rows=9
+2026-12-18T16:42:20.831888+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\match_odds\seriea_match_odds_by_model_prob.csv | exists=1 | rows=7
+2026-12-18T16:42:20.831888+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\match_odds\seriea_match_odds_by_model_prob_home_draw_away_summary.csv | exists=1 | rows=9
+2026-12-18T16:42:20.831888+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\match_odds\seriea_match_odds_by_win_prob.csv | exists=1 | rows=7
+2026-12-18T16:42:20.831888+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\match_odds\seriea_match_odds_by_win_prob_home_draw_away_summary.csv | exists=1 | rows=9
+2026-12-18T16:42:20.831888+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\btts\seriea_btts_by_ev.csv | exists=0 | rows=0
+2026-12-18T16:42:20.831888+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\btts\seriea_btts_by_ev.csv
+2026-12-18T16:42:20.831888+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\btts\seriea_btts_by_ev_yes_no_summary.csv | exists=0 | rows=0
+2026-12-18T16:42:20.831888+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\btts\seriea_btts_by_ev_yes_no_summary.csv
+2026-12-18T16:42:20.831888+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\btts\seriea_btts_by_kelly.csv | exists=0 | rows=0
+2026-12-18T16:42:20.831888+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\btts\seriea_btts_by_kelly.csv
+2026-12-18T16:42:20.831888+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\btts\seriea_btts_by_kelly_yes_no_summary.csv | exists=0 | rows=0
+2026-12-18T16:42:20.831888+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\btts\seriea_btts_by_kelly_yes_no_summary.csv
+2026-12-18T16:42:20.831888+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\btts\seriea_btts_by_month.csv | exists=0 | rows=0
+2026-12-18T16:42:20.844033+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\btts\seriea_btts_by_month.csv
+2026-12-18T16:42:20.844033+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\btts\seriea_btts_by_month_yes_no_summary.csv | exists=0 | rows=0
+2026-12-18T16:42:20.844033+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\btts\seriea_btts_by_month_yes_no_summary.csv
+2026-12-18T16:42:20.844033+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\btts\seriea_btts_by_odds.csv | exists=0 | rows=0
+2026-12-18T16:42:20.844033+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\btts\seriea_btts_by_odds.csv
+2026-12-18T16:42:20.844033+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\btts\seriea_btts_by_odds_yes_no_summary.csv | exists=0 | rows=0
+2026-12-18T16:42:20.844033+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\btts\seriea_btts_by_odds_yes_no_summary.csv
+2026-12-18T16:42:20.844033+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\btts\seriea_btts_by_model_prob.csv | exists=0 | rows=0
+2026-12-18T16:42:20.844033+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\btts\seriea_btts_by_model_prob.csv
+2026-12-18T16:42:20.844033+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\btts\seriea_btts_by_model_prob_yes_no_summary.csv | exists=0 | rows=0
+2026-12-18T16:42:20.844033+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\btts\seriea_btts_by_model_prob_yes_no_summary.csv
+2026-12-18T16:42:20.844033+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\total_25\seriea_total_25_by_ev.csv | exists=1 | rows=3
+2026-12-18T16:42:20.844033+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\total_25\seriea_total_25_by_ev_over_under_summary.csv | exists=1 | rows=3
+2026-12-18T16:42:20.860101+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\total_25\seriea_total_25_by_kelly.csv | exists=1 | rows=4
+2026-12-18T16:42:20.863955+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\total_25\seriea_total_25_by_kelly_over_under_summary.csv | exists=1 | rows=4
+2026-12-18T16:42:20.871229+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\total_25\seriea_total_25_by_month.csv | exists=1 | rows=5
+2026-12-18T16:42:20.875484+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\total_25\seriea_total_25_by_month_over_under_summary.csv | exists=1 | rows=6
+2026-12-18T16:42:20.879594+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\total_25\seriea_total_25_by_odds.csv | exists=1 | rows=1
+2026-12-18T16:42:20.885719+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\total_25\seriea_total_25_by_odds_over_under_summary.csv | exists=1 | rows=2
+2026-12-18T16:42:20.891385+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\total_25\seriea_total_25_by_model_prob.csv | exists=1 | rows=2
+2026-12-18T16:42:20.891385+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\total_25\seriea_total_25_by_model_prob_over_under_summary.csv | exists=1 | rows=2
+2026-12-18T16:42:20.891385+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\total_35\seriea_total_35_by_ev.csv | exists=1 | rows=4
+2026-12-18T16:42:20.891385+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\total_35\seriea_total_35_by_ev_over_under_summary.csv | exists=1 | rows=5
+2026-12-18T16:42:20.909936+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\total_35\seriea_total_35_by_kelly.csv | exists=1 | rows=7
+2026-12-18T16:42:20.909936+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\total_35\seriea_total_35_by_kelly_over_under_summary.csv | exists=1 | rows=9
+2026-12-18T16:42:20.909936+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\total_35\seriea_total_35_by_month.csv | exists=1 | rows=6
+2026-12-18T16:42:20.923051+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\total_35\seriea_total_35_by_month_over_under_summary.csv | exists=1 | rows=8
+2026-12-18T16:42:20.930840+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\total_35\seriea_total_35_by_odds.csv | exists=1 | rows=3
+2026-12-18T16:42:20.930840+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\total_35\seriea_total_35_by_odds_over_under_summary.csv | exists=1 | rows=3
+2026-12-18T16:42:20.938952+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\total_35\seriea_total_35_by_model_prob.csv | exists=1 | rows=4
+2026-12-18T16:42:20.938952+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\seriea\total_35\seriea_total_35_by_model_prob_over_under_summary.csv | exists=1 | rows=4
+2026-12-18T16:42:20.951688+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\bundesliga_market_tally.csv | exists=1 | rows=7
+2026-12-18T16:42:20.955020+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\match_odds\bundesliga_match_odds_by_ev.csv | exists=1 | rows=4
+2026-12-18T16:42:20.970998+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\match_odds\bundesliga_match_odds_by_ev_home_draw_away_summary.csv | exists=1 | rows=9
+2026-12-18T16:42:20.970998+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\match_odds\bundesliga_match_odds_by_kelly.csv | exists=1 | rows=5
+2026-12-18T16:42:20.981625+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\match_odds\bundesliga_match_odds_by_kelly_home_draw_away_summary.csv | exists=1 | rows=11
+2026-12-18T16:42:20.986850+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\match_odds\bundesliga_match_odds_by_month.csv | exists=1 | rows=11
+2026-12-18T16:42:20.986850+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\match_odds\bundesliga_match_odds_by_month_home_draw_away_summary.csv | exists=1 | rows=23
+2026-12-18T16:42:20.986850+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\match_odds\bundesliga_match_odds_by_odds.csv | exists=1 | rows=10
+2026-12-18T16:42:21.002683+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\match_odds\bundesliga_match_odds_by_odds_home_draw_away_summary.csv | exists=1 | rows=19
+2026-12-18T16:42:21.010140+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\match_odds\bundesliga_match_odds_by_model_prob.csv | exists=1 | rows=6
+2026-12-18T16:42:21.010140+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\match_odds\bundesliga_match_odds_by_model_prob_home_draw_away_summary.csv | exists=1 | rows=13
+2026-12-18T16:42:21.018783+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\match_odds\bundesliga_match_odds_by_win_prob.csv | exists=1 | rows=6
+2026-12-18T16:42:21.018783+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\match_odds\bundesliga_match_odds_by_win_prob_home_draw_away_summary.csv | exists=1 | rows=13
+2026-12-18T16:42:21.023292+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\btts\bundesliga_btts_by_ev.csv | exists=1 | rows=9
+2026-12-18T16:42:21.023292+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\btts\bundesliga_btts_by_ev_yes_no_summary.csv | exists=1 | rows=16
+2026-12-18T16:42:21.034864+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\btts\bundesliga_btts_by_kelly.csv | exists=1 | rows=12
+2026-12-18T16:42:21.040155+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\btts\bundesliga_btts_by_kelly_yes_no_summary.csv | exists=1 | rows=19
+2026-12-18T16:42:21.044783+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\btts\bundesliga_btts_by_month.csv | exists=1 | rows=11
+2026-12-18T16:42:21.050588+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\btts\bundesliga_btts_by_month_yes_no_summary.csv | exists=1 | rows=22
+2026-12-18T16:42:21.050588+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\btts\bundesliga_btts_by_odds.csv | exists=1 | rows=8
+2026-12-18T16:42:21.050588+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\btts\bundesliga_btts_by_odds_yes_no_summary.csv | exists=1 | rows=9
+2026-12-18T16:42:21.067751+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\btts\bundesliga_btts_by_model_prob.csv | exists=1 | rows=7
+2026-12-18T16:42:21.067751+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\btts\bundesliga_btts_by_model_prob_yes_no_summary.csv | exists=1 | rows=9
+2026-12-18T16:42:21.067751+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_25\bundesliga_total_25_by_ev.csv | exists=1 | rows=10
+2026-12-18T16:42:21.081582+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_25\bundesliga_total_25_by_ev_over_under_summary.csv | exists=1 | rows=10
+2026-12-18T16:42:21.086748+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_25\bundesliga_total_25_by_kelly.csv | exists=1 | rows=12
+2026-12-18T16:42:21.086748+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_25\bundesliga_total_25_by_kelly_over_under_summary.csv | exists=1 | rows=15
+2026-12-18T16:42:21.097391+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_25\bundesliga_total_25_by_month.csv | exists=1 | rows=11
+2026-12-18T16:42:21.104671+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_25\bundesliga_total_25_by_month_over_under_summary.csv | exists=1 | rows=21
+2026-12-18T16:42:21.110998+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_25\bundesliga_total_25_by_odds.csv | exists=1 | rows=8
+2026-12-18T16:42:21.113134+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_25\bundesliga_total_25_by_odds_over_under_summary.csv | exists=1 | rows=8
+2026-12-18T16:42:21.113134+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_25\bundesliga_total_25_by_model_prob.csv | exists=1 | rows=8
+2026-12-18T16:42:21.113134+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_25\bundesliga_total_25_by_model_prob_over_under_summary.csv | exists=1 | rows=8
+2026-12-18T16:42:21.113134+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_35\bundesliga_total_35_by_ev.csv | exists=0 | rows=0
+2026-12-18T16:42:21.113134+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_35\bundesliga_total_35_by_ev.csv
+2026-12-18T16:42:21.113134+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_35\bundesliga_total_35_by_ev_over_under_summary.csv | exists=0 | rows=0
+2026-12-18T16:42:21.113134+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_35\bundesliga_total_35_by_ev_over_under_summary.csv
+2026-12-18T16:42:21.113134+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_35\bundesliga_total_35_by_kelly.csv | exists=0 | rows=0
+2026-12-18T16:42:21.113134+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_35\bundesliga_total_35_by_kelly.csv
+2026-12-18T16:42:21.129041+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_35\bundesliga_total_35_by_kelly_over_under_summary.csv | exists=0 | rows=0
+2026-12-18T16:42:21.129041+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_35\bundesliga_total_35_by_kelly_over_under_summary.csv
+2026-12-18T16:42:21.129041+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_35\bundesliga_total_35_by_month.csv | exists=0 | rows=0
+2026-12-18T16:42:21.129041+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_35\bundesliga_total_35_by_month.csv
+2026-12-18T16:42:21.129041+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_35\bundesliga_total_35_by_month_over_under_summary.csv | exists=0 | rows=0
+2026-12-18T16:42:21.129041+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_35\bundesliga_total_35_by_month_over_under_summary.csv
+2026-12-18T16:42:21.129041+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_35\bundesliga_total_35_by_odds.csv | exists=0 | rows=0
+2026-12-18T16:42:21.129041+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_35\bundesliga_total_35_by_odds.csv
+2026-12-18T16:42:21.129041+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_35\bundesliga_total_35_by_odds_over_under_summary.csv | exists=0 | rows=0
+2026-12-18T16:42:21.129041+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_35\bundesliga_total_35_by_odds_over_under_summary.csv
+2026-12-18T16:42:21.130953+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_35\bundesliga_total_35_by_model_prob.csv | exists=0 | rows=0
+2026-12-18T16:42:21.130953+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_35\bundesliga_total_35_by_model_prob.csv
+2026-12-18T16:42:21.130953+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_35\bundesliga_total_35_by_model_prob_over_under_summary.csv | exists=0 | rows=0
+2026-12-18T16:42:21.130953+00:00 | INFO | Optional dashboard input missing: G:\soccer\docs\win\soccer\05_final_scores\reports\bundesliga\total_35\bundesliga_total_35_by_model_prob_over_under_summary.csv
+2026-12-18T16:42:21.136044+00:00 | INFO | INPUT | file=G:\soccer\docs\win\soccer\05_final_scores\all_soccer_market_tally.csv | exists=1 | rows=9
+2026-12-18T16:42:21.161022+00:00 | INFO | OUTPUT | file=G:\soccer\frontend\data\dashboards\soccer.json | rows=1 | bytes=475518
+2026-12-18T16:42:21.161022+00:00 | INFO | dashboard data -> G:\soccer\frontend\data\dashboards\soccer.json
 INPUT_SUMMARY | files=262 | rows=2378
 OUTPUT_SUMMARY | files=1 | rows=1
 WARNING_COUNT: 0
 ERROR_COUNT: 0
-END_TIMESTAMP_UTC: 2026-12-17T15:27:57.457007+00:00
+END_TIMESTAMP_UTC: 2026-12-18T16:42:21.161022+00:00
 STATUS: SUCCESS

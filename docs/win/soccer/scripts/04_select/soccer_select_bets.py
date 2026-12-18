@@ -9,8 +9,8 @@
 # invalid configured ML filter inputs are hard errors; they are never silently
 # ignored.
 #
-# Every available Stage-3 date is rebuilt using the current markets.yaml
-# filters. There is no tuning/evaluation date restriction or locking logic.
+# Re-evaluate changed edge slates or all slates when markets.yaml changes.
+# Existing immutable evaluation locks remain governed by the original policy.
 
 import hashlib
 import os
@@ -20,6 +20,10 @@ import traceback
 from collections import defaultdict
 from datetime import datetime, UTC
 from pathlib import Path
+
+import sys as _incremental_sys
+_incremental_sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import _incremental as inc
 from zoneinfo import ZoneInfo
 
 import pandas as pd
@@ -450,16 +454,6 @@ def validate_match_odds_provenance(row, side: str) -> None:
                 f"markets.yaml expects {expected!r}, stage-3 row says {actual!r}. "
                 "Rerun build_edges.py before selection."
             )
-
-
-def clear_old_outputs() -> None:
-    deleted = 0
-    for old_file in sorted(OUTPUT_DIR.glob("*_soccer_bets.csv")):
-        old_file.unlink()
-        deleted += 1
-        _log(f"DELETED OLD SELECT FILE: {old_file}")
-    DEBUG_COUNTS["deleted_old_select_files"] += deleted
-    _log(f"Old select files deleted: {deleted}")
 
 
 def selection_period(game_date: str) -> str:
@@ -932,8 +926,6 @@ def main():
     per_market = {}
     per_date = {}
     per_league = {}
-    all_bets = []
-    seen_input_dates = set()
 
     _log(f"INPUT_DIR : {INPUT_DIR}")
     _log(f"OUTPUT_DIR: {OUTPUT_DIR}")
@@ -955,50 +947,100 @@ def main():
     input_files = sorted(INPUT_DIR.glob("*.csv"))
     _log(f"Files found: {len(input_files)}")
 
+    state = inc.State(BASE, "selection", [Path(__file__)])
+    cfg_signature = inc.digest(CONFIG_PATH)
+    by_date = defaultdict(list)
+    unchanged = 0
+    changed = {}
+    dependencies = {}
+
     try:
+        if not input_files:
+            raise RuntimeError("No edge input files; prior outputs and locks preserved")
         for file in input_files:
             file_date, _, market_type = parse_filename(file.name)
             if file_date and market_type:
-                seen_input_dates.add(file_date)
+                by_date[file_date].append(file)
+            else:
+                summary["skipped"] += 1
+        if not by_date:
+            raise RuntimeError("No recognized edge inputs; prior outputs and locks preserved")
+        seen_input_dates = set(by_date)
 
-            try:
-                rows, status = process_file(file)
-                if status in ("skip", "empty", "disabled"):
-                    summary["skipped"] += 1
-                    continue
-                summary["files_processed"] += 1
-                all_bets.extend(rows)
-                for b in rows:
-                    mkt = b.get("market", "unknown")
-                    per_market[mkt] = per_market.get(mkt, 0) + 1
-                    lg = str(b.get("league", "unknown")).lower()
-                    per_league[lg] = per_league.get(lg, 0) + 1
-            except KeyError as e:
-                _log(f"{file.name} CONFIG ERROR: {e}", "ERROR")
-                summary["errors"] += 1
-            except Exception as e:
-                _log(f"{file.name} FAILED: {e}\n{traceback.format_exc()}", "ERROR")
-                summary["errors"] += 1
-
+        # Compute all affected dates before altering any selected-bet output.
+        for date, files in sorted(by_date.items()):
+            out_path = OUTPUT_DIR / f"{date}_soccer_bets.csv"
+            deps = [cfg_signature, [[file.name, inc.digest(file)] for file in files]]
+            dependencies[date] = deps
+            if state.valid(date, deps, inc.snapshot([out_path])):
+                unchanged += 1
+                continue
+            rows_for_date = []
+            for file in files:
+                try:
+                    rows, status = process_file(file)
+                    if status in ("skip", "empty", "disabled"):
+                        summary["skipped"] += 1
+                        continue
+                    summary["files_processed"] += 1
+                    for b in rows:
+                        if b.get("match_date") != date:
+                            raise ValueError(f"Selected row date disagrees with file date: {file.name}")
+                        rows_for_date.append(b)
+                except Exception as e:
+                    _log(f"{file.name} FAILED: {e}\n{traceback.format_exc()}", "ERROR")
+                    summary["errors"] += 1
+            changed[date] = rows_for_date
         if summary["errors"]:
             raise RuntimeError(f"Selection failed for {summary['errors']} input files; prior outputs and locks preserved")
-        if not input_files:
-            raise RuntimeError("No edge input files; prior outputs and locks preserved")
-        clear_old_outputs()
-        if all_bets:
-            df_all = pd.DataFrame(all_bets)
-            summary["total_bets"] = len(df_all)
-            for date, group in df_all.groupby("match_date"):
-                out_path = OUTPUT_DIR / f"{date}_soccer_bets.csv"
-                group.to_csv(out_path, index=False)
-                summary["dates_written"] += 1
-                per_date[str(date)] = {"bets": len(group), "file": out_path.name}
-                _log(f"WROTE: {out_path} ({len(group)} bets)")
-        else:
-            df_all = pd.DataFrame(columns=LOCK_BASE_COLUMNS)
-            _log("No bets selected across all files", "WARN")
 
-        lock_daily_picks(df_all, seen_input_dates, summary)
+        # Use the complete existing selection schema. On equivalent content
+        # preserve the original CSV bytes and column order.
+        for date, rows in changed.items():
+            out_path = OUTPUT_DIR / f"{date}_soccer_bets.csv"
+            if rows:
+                ordered = LOCK_BASE_COLUMNS[:17] + LOCK_BASE_COLUMNS[-4:] + LOCK_BASE_COLUMNS[17:-4]
+                if out_path.exists():
+                    old_header, _ = inc.table(out_path.read_bytes())
+                    if set(old_header) == set(ordered):
+                        ordered = old_header
+                df = pd.DataFrame(rows).reindex(columns=ordered)
+                if inc.write_csv(out_path, inc.frame_bytes(df), mode="derived",
+                                 allow_column_reorder=True):
+                    summary["dates_written"] += 1
+                    _log(f"WROTE: {out_path} ({len(df)} bets)")
+            elif out_path.exists():
+                out_path.unlink()
+                _log(f"DELETED STALE SELECT FILE: {out_path}")
+            state.record(date, dependencies[date], inc.snapshot([out_path]))
+
+        for old_file in OUTPUT_DIR.glob("*_soccer_bets.csv"):
+            old_date = old_file.name.removesuffix("_soccer_bets.csv")
+            if re.fullmatch(r"\d{4}_\d{2}_\d{2}", old_date) and old_date not in by_date:
+                old_file.unlink()
+                _log(f"DELETED STALE SELECT FILE: {old_file}")
+
+        # Preserve full-history reporting and use today's actual selected
+        # output for the unchanged daily-lock policy.
+        lock_date = resolve_lock_date()
+        today_bets = pd.DataFrame(columns=LOCK_BASE_COLUMNS)
+        for date in sorted(by_date):
+            out_path = OUTPUT_DIR / f"{date}_soccer_bets.csv"
+            if not out_path.exists():
+                continue
+            group = pd.read_csv(out_path)
+            summary["total_bets"] += len(group)
+            per_date[date] = {"bets": len(group), "file": out_path.name}
+            for name, count in group["market"].value_counts().items():
+                per_market[name] = per_market.get(name, 0) + int(count)
+            for name, count in group["league"].astype(str).str.lower().value_counts().items():
+                per_league[name] = per_league.get(name, 0) + int(count)
+            if date == lock_date:
+                today_bets = group
+        lock_daily_picks(today_bets, seen_input_dates, summary)
+        state.retain(set(by_date))
+        state.save()
+        _log(f"INCREMENTAL | unchanged_dates={unchanged} | re-evaluated_dates={len(changed)}")
     except Exception as e:
         _log(f"FATAL: {e}\n{traceback.format_exc()}", "ERROR")
         summary["errors"] += 1
@@ -1006,7 +1048,7 @@ def main():
         sys.exit(1)
 
     _write_summary(summary, per_market, per_date, per_league)
-    print("soccer select_bets complete.")
+    print(f"SELECT | unchanged_dates={unchanged} | re-evaluated_dates={len(changed)} | written={summary['dates_written']} | locked_preserved={summary['locked_preserved']}")
 
 
 if __name__ == "__main__":

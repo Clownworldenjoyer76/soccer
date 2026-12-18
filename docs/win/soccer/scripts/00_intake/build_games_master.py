@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import csv
 import re
-import os
-import tempfile
 from datetime import datetime
 from pathlib import Path
+
+import sys as _incremental_sys
+_incremental_sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import _incremental as inc
 
 
 SPORTSBOOK_ROOT = Path("docs/win/soccer/00_intake/sportsbook")
@@ -367,22 +369,12 @@ def main() -> None:
             / f"{match_date}_soccer_games.csv"
         )
 
-        fd, temp_name = tempfile.mkstemp(prefix=".games-master-", dir=OUTPUT_DIR)
-        try:
-            with os.fdopen(fd, "w", newline="", encoding="utf-8") as handle:
-                writer = csv.DictWriter(handle, fieldnames=FIELDS)
-                writer.writeheader()
-                writer.writerows(rows)
-            os.replace(temp_name, output_path)
-        finally:
-            if os.path.exists(temp_name):
-                os.unlink(temp_name)
-
-        files_written += 1
+        written = inc.write_csv(output_path, inc.dict_csv_bytes(FIELDS, rows))
+        files_written += int(written)
         games_written += len(rows)
 
         print(
-            f"WROTE {output_path} "
+            f"{'WROTE' if written else 'UNCHANGED'} {output_path} "
             f"({len(rows)} games)"
         )
 

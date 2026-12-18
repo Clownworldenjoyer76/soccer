@@ -9,6 +9,10 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
+import sys as _incremental_sys
+_incremental_sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import _incremental as inc
+
 
 SPORTSBOOK_DIR = Path(
     "docs/win/soccer/00_intake/sportsbook"
@@ -287,28 +291,13 @@ def sportsbook_source_files():
 
 
 def clear_normalized_outputs():
-    sportsbook_deleted = 0
-    prediction_deleted = 0
-
-    for path in SB_NORM_DIR.glob(
-        "*.csv"
-    ):
-        path.unlink()
-        sportsbook_deleted += 1
-
-    for path in PRED_NORM_DIR.glob(
-        "*.csv"
-    ):
-        path.unlink()
-        prediction_deleted += 1
-
-    log(
-        "CLEARED NORMALIZED OUTPUTS | "
-        f"sportsbook_files_deleted="
-        f"{sportsbook_deleted} | "
-        f"prediction_files_deleted="
-        f"{prediction_deleted}"
-    )
+    """Remove only obsolete files after both normalization passes succeed."""
+    for directory, rows in ((SB_NORM_DIR, sb_files_written), (PRED_NORM_DIR, pred_files_written)):
+        expected = {Path(row[0]).name for row in rows}
+        for path in directory.glob("*.csv"):
+            if path.name not in expected:
+                path.unlink()
+                log(f"DELETED STALE NORMALIZED OUTPUT: {path}")
 
 
 def finite_float(
@@ -1052,22 +1041,7 @@ def clean_sportsbook(
             f"{league_norm}.csv"
         )
 
-        with open(
-            out_path,
-            "w",
-            newline="",
-            encoding="utf-8",
-        ) as f:
-            writer = csv.DictWriter(
-                f,
-                fieldnames=SB_FIELDS,
-                extrasaction="ignore",
-            )
-
-            writer.writeheader()
-            writer.writerows(
-                rows
-            )
+        inc.write_csv(out_path, inc.dict_csv_bytes(SB_FIELDS, rows))
 
         sb_files_written.append(
             (
@@ -1717,29 +1691,8 @@ def clean_predictions(
                         f"{accounted}"
                     )
 
-                with open(
-                    out_path,
-                    "w",
-                    newline="",
-                    encoding="utf-8",
-                ) as f:
-                    writer = (
-                        csv.DictWriter(
-                            f,
-                            fieldnames=(
-                                PRED_FIELDS
-                            ),
-                            extrasaction=(
-                                "ignore"
-                            ),
-                        )
-                    )
-
-                    writer.writeheader()
-
-                    writer.writerows(
-                        rows_out
-                    )
+                inc.write_csv(out_path, inc.dict_csv_bytes(PRED_FIELDS, rows_out),
+                              mode="prediction")
 
                 total_prediction_rows_written += (
                     len(
@@ -1840,13 +1793,6 @@ def main():
         "negative_values=reject | "
         "separate_projected_goal_pair=accepted_without_xg_substitution"
     )
-
-    # Normalized files are generated
-    # outputs. Always rebuild them from
-    # the current source files so stale
-    # historical normalized files cannot
-    # survive a pipeline run.
-    clear_normalized_outputs()
 
     # The games master is built immediately
     # before this script in the workflow.
@@ -1961,6 +1907,8 @@ def main():
             in IDENTITY_REASONS
         )
     )
+
+    clear_normalized_outputs()
 
     status = (
         "SUCCESS WITH MISSING IDENTITY"
