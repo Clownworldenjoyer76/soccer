@@ -1,0 +1,215 @@
+﻿[2026-12-19 03:11:45] Start. Log=G:\soccer\local_pipeline_logs\pipeline_20261219_031145.log
+[2026-12-19 03:11:45] === Git pull (replaces Checkout) ===
+> git pull
+Already up to date.
+[2026-12-19 03:11:45] === Install dependencies ===
+> py -3.11 -m pip install --upgrade pip
+Requirement already satisfied: pip in C:\Users\Mat\AppData\Local\Programs\Python\Python311\Lib\site-packages (26.3.1)
+> py -3.11 -m pip install -r docs/win/soccer/requirements.txt
+Requirement already satisfied: pandas==2.2.3 in C:\Users\Mat\AppData\Local\Programs\Python\Python311\Lib\site-packages (from -r docs/win/soccer/requirements.txt (line 1)) (2.2.3)
+Requirement already satisfied: numpy==1.26.4 in C:\Users\Mat\AppData\Local\Programs\Python\Python311\Lib\site-packages (from -r docs/win/soccer/requirements.txt (line 2)) (1.26.4)
+Requirement already satisfied: PyYAML==6.0.2 in C:\Users\Mat\AppData\Local\Programs\Python\Python311\Lib\site-packages (from -r docs/win/soccer/requirements.txt (line 3)) (6.0.2)
+Requirement already satisfied: python-dateutil>=2.8.2 in C:\Users\Mat\AppData\Roaming\Python\Python311\site-packages (from pandas==2.2.3->-r docs/win/soccer/requirements.txt (line 1)) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in C:\Users\Mat\AppData\Roaming\Python\Python311\site-packages (from pandas==2.2.3->-r docs/win/soccer/requirements.txt (line 1)) (2026.3.post1)
+Requirement already satisfied: tzdata>=2022.7 in C:\Users\Mat\AppData\Local\Programs\Python\Python311\Lib\site-packages (from pandas==2.2.3->-r docs/win/soccer/requirements.txt (line 1)) (2026.5)
+Requirement already satisfied: six>=1.5 in C:\Users\Mat\AppData\Roaming\Python\Python311\site-packages (from python-dateutil>=2.8.2->pandas==2.2.3->-r docs/win/soccer/requirements.txt (line 1)) (1.17.0)
+[2026-12-19 03:11:49] === Create soccer directories ===
+[2026-12-19 03:11:49] === Diagnose ESPN fixture and odds endpoints ===
+> py -3.11 C:\Users\Mat\AppData\Local\Temp\espn-diagnostic\cdn_structure.py C:\Users\Mat\AppData\Local\Temp\espn-diagnostic\espn_cdn_scoreboard.json G:\soccer\docs\win\soccer\errors\00_intake\espn_endpoint_diagnostic.txt C:\Users\Mat\AppData\Local\Temp\espn-diagnostic\selected_event.env
+=== ESPN endpoint diagnostic ===
+utc_time=2026-12-19T08:11:49Z
+runner=DESKTOP-PSA331V
+date=20261219
+league=usa.1
+
+[production_limit_1000]
+url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261219&limit=1000
+curl_exit=0
+http|content_type|bytes|effective_url=403|text/html|451|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261219&limit=1000
+json=no
+
+[site_api_limit_100]
+url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261219&limit=100
+curl_exit=0
+http|content_type|bytes|effective_url=403|text/html|449|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261219&limit=100
+json=no
+
+[site_api_no_limit]
+url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261219
+curl_exit=0
+http|content_type|bytes|effective_url=403|text/html|449|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261219
+json=no
+
+[site_web_api]
+url=https://site.web.api.espn.com/apis/v2/sports/soccer/usa.1/scoreboard?region=us&lang=en&contentorigin=espn&isqualified=true&limit=1000&dates=20261219
+curl_exit=0
+http|content_type|bytes|effective_url=404||12|https://site.web.api.espn.com/apis/v2/sports/soccer/usa.1/scoreboard?region=us&lang=en&contentorigin=espn&isqualified=true&limit=1000&dates=20261219
+json=yes type=dict | keys=code
+
+[cdn_scoreboard]
+url=https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261219
+curl_exit=0
+http|content_type|bytes|effective_url=200|application/json;charset=utf-8|225341|https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261219
+json=yes type=dict | keys=news,pinnedCount,nowFeedMD5Hash,type,content,analytics,nowFeed,ads,targeting,nowFeedCount,meta,nowFeedSupported,sport,tier2Nav
+
+[public_scoreboard_page]
+url=https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261219
+curl_exit=0
+http|content_type|bytes|effective_url=200|text/html; charset=utf-8|415270|https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261219
+json=no
+
+[cdn_structure]
+top_level_keys=news,pinnedCount,nowFeedMD5Hash,type,content,analytics,nowFeed,ads,targeting,nowFeedCount,meta,nowFeedSupported,sport,tier2Nav
+event_list_paths_found=1
+event_list_path=$.content.sbData.events count=1
+event_candidates_found=1
+event_1=id:401938809 competition:401938809 date:2026-12-19T02:00Z home:Vancouver Whitecaps away:New England Revolution path:$.content.sbData.events[0]
+selected_event_id=401938809
+selected_competition_id=401938809
+
+[core_event]
+url=https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/events/401938809
+curl_exit=0
+http|content_type|bytes|effective_url=200|application/json;charset=utf-8|12509|https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/events/401938809
+json=yes type=dict | keys=$ref,id,uid,date,name,shortName,season,seasonType,timeValid,competitions,links,venues,league
+
+[site_summary]
+url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/summary?event=401938809
+curl_exit=0
+http|content_type|bytes|effective_url=403|text/html|446|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/summary?event=401938809
+json=no
+
+curl: (18) transfer closed with outstanding read data remaining
+[cdn_game]
+url=https://cdn.espn.com/core/soccer/game?xhr=1&gameId=401938809
+curl_exit=18
+http|content_type|bytes|effective_url=200|text/html;charset=UTF-8|335797|http://cdn.espn.com/core/soccer/match?gameId=401938809
+json=no
+
+[core_odds]
+url=https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/events/401938809/competitions/401938809/odds?limit=100
+curl_exit=0
+http|content_type|bytes|effective_url=200|application/json;charset=utf-8|11220|https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/events/401938809/competitions/401938809/odds?limit=100
+json=yes type=dict | keys=count,pageIndex,pageSize,pageCount,items | items=2
+
+[core_propbets]
+url=https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/events/401938809/competitions/401938809/propbets?limit=2000
+curl_exit=0
+http|content_type|bytes|effective_url=404||52|https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/events/401938809/competitions/401938809/propbets?limit=2000
+json=yes type=dict | keys=error
+
+[2026-12-19 03:12:03] === Pull ESPN soccer odds ===
+> py -3.11 docs/win/soccer/scripts/00_intake/soccer_odds.py --verbose
+System.Management.Automation.RemoteException
+=== bundesliga (ger.1) 2026-12-19 ===
+GET https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=ger.1&dates=20261218
+GET https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=ger.1&dates=20261219
+GET https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=ger.1&dates=20261220
+GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.1/events/401884698/competitions/401884698/odds?limit=100
+GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.1/events/401884698/competitions/401884698/odds/100/propBets?lang=en&region=us&limit=2000
+  bundesliga 401884698 Eintracht Frankfurt @ Bayer Leverkusen: home=1.42 [DraftKings/core_odds], draw=5.25 [DraftKings/cdn_scoreboard], away=5.50 [DraftKings/core_odds]
+GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.1/events/401884696/competitions/401884696/odds?limit=100
+GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.1/events/401884696/competitions/401884696/odds/100/propBets?lang=en&region=us&limit=2000
+  bundesliga 401884696 SC Paderborn 07 @ FC Augsburg: home=1.53 [DraftKings/core_odds], draw=4.60 [DraftKings/cdn_scoreboard], away=4.80 [DraftKings/core_odds], over35=1.87 [DraftKings/core_odds], under35=1.91 [DraftKings/core_odds]
+GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.1/events/401884695/competitions/401884695/odds?limit=100
+GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.1/events/401884695/competitions/401884695/odds/100/propBets?lang=en&region=us&limit=2000
+  bundesliga 401884695 FC Cologne @ Mainz: home=2.00 [DraftKings/core_odds], draw=3.70 [DraftKings/cdn_scoreboard], away=3.20 [DraftKings/core_odds], over35=2.25 [DraftKings/core_odds], under35=1.62 [DraftKings/core_odds]
+GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.1/events/401884692/competitions/401884692/odds?limit=100
+GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.1/events/401884692/competitions/401884692/odds/100/propBets?lang=en&region=us&limit=2000
+  bundesliga 401884692 Hamburg SV @ SV Elversberg: home=1.69 [DraftKings/core_odds], draw=4.00 [DraftKings/cdn_scoreboard], away=4.10 [DraftKings/core_odds], over35=2.30 [DraftKings/core_odds], under35=1.62 [DraftKings/core_odds]
+GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.1/events/401884699/competitions/401884699/odds?limit=100
+GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.1/events/401884699/competitions/401884699/odds/100/propBets?lang=en&region=us&limit=2000
+  bundesliga 401884699 Borussia Dortmund @ RB Leipzig: home=1.74 [DraftKings/core_odds], draw=4.30 [DraftKings/cdn_scoreboard], away=3.70 [DraftKings/core_odds], over35=1.62 [DraftKings/core_odds], under35=2.25 [DraftKings/core_odds]
+wrote  5 rows -> docs\win\soccer\00_intake\sportsbook\bundesliga\2026_12_19_bundesliga_soccer.csv
+System.Management.Automation.RemoteException
+=== la_liga (esp.1) 2026-12-19 ===
+GET https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=esp.1&dates=20261218
+GET https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=esp.1&dates=20261219
+GET https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=esp.1&dates=20261220
+GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/events/401882758/competitions/401882758/odds?limit=100
+GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/events/401882758/competitions/401882758/odds/100/propBets?lang=en&region=us&limit=2000
+  BTTS found for 401882758 via https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/events/401882758/competitions/401882758/odds/100/propBets?lang=en&region=us: yes=1.55, no=2.40, provider=DraftKings
+  la_liga 401882758 Racing Santander @ Sevilla: home=1.43 [DraftKings/core_odds], draw=5.00 [DraftKings/cdn_scoreboard], away=6.50 [DraftKings/core_odds], over35=2.00 [DraftKings/core_odds], under35=1.80 [DraftKings/core_odds], btts_yes=1.55 [DraftKings/provider_propbets], btts_no=2.40 [DraftKings/provider_propbets]
+GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/events/401882757/competitions/401882757/odds?limit=100
+GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/events/401882757/competitions/401882757/odds/100/propBets?lang=en&region=us&limit=2000
+  BTTS found for 401882757 via https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/events/401882757/competitions/401882757/odds/100/propBets?lang=en&region=us: yes=1.80, no=1.95, provider=DraftKings
+  la_liga 401882757 Espanyol @ Valencia: home=2.15 [DraftKings/core_odds], draw=3.35 [DraftKings/cdn_scoreboard], away=3.50 [DraftKings/core_odds], over25=2.10 [DraftKings/core_odds], under25=1.74 [DraftKings/core_odds], btts_yes=1.80 [DraftKings/provider_propbets], btts_no=1.95 [DraftKings/provider_propbets]
+GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/events/401882760/competitions/401882760/odds?limit=100
+GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/events/401882760/competitions/401882760/odds/100/propBets?lang=en&region=us&limit=2000
+  BTTS found for 401882760 via https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/events/401882760/competitions/401882760/odds/100/propBets?lang=en&region=us: yes=1.52, no=2.50, provider=DraftKings
+  la_liga 401882760 Villarreal @ Osasuna: home=3.20 [DraftKings/core_odds], draw=3.60 [DraftKings/cdn_scoreboard], away=2.20 [DraftKings/core_odds], over25=1.67 [DraftKings/core_odds], under25=2.25 [DraftKings/core_odds], btts_yes=1.52 [DraftKings/provider_propbets], btts_no=2.50 [DraftKings/provider_propbets]
+GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/events/401882762/competitions/401882762/odds?limit=100
+GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/events/401882762/competitions/401882762/odds/100/propBets?lang=en&region=us&limit=2000
+  la_liga 401882762 Real Sociedad @ Barcelona: home=1.15 [DraftKings/core_odds], draw=9.50 [DraftKings/cdn_scoreboard], away=14.00 [DraftKings/core_odds]
+wrote  4 rows -> docs\win\soccer\00_intake\sportsbook\la_liga\2026_12_19_la_liga_soccer.csv
+System.Management.Automation.RemoteException
+=== epl (eng.1) 2026-12-19 ===
+GET https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=eng.1&dates=20261218
+  failed: HTTPError: HTTP Error 404: Not Found
+  invalid CDN scoreboard payload for eng.1 20261218: missing content.sbData.events list
+GET https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=eng.1&dates=20261219
+  failed: HTTPError: HTTP Error 404: Not Found
+  invalid CDN scoreboard payload for eng.1 20261219: missing content.sbData.events list
+GET https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=eng.1&dates=20261220
+Traceback (most recent call last):
+  File "G:\soccer\docs\win\soccer\scripts\00_intake\soccer_odds.py", line 562, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "G:\soccer\docs\win\soccer\scripts\00_intake\_soccer_odds_core.py", line 2025, in main
+    events = fetch_scoreboard(
+             ^^^^^^^^^^^^^^^^^
+  File "G:\soccer\docs\win\soccer\scripts\00_intake\soccer_odds.py", line 148, in fetch_scoreboard
+    raise ScoreboardFetchError(
+ScoreboardFetchError: ESPN CDN scoreboard discovery incomplete for eng.1; failed date request(s): 20261218, 20261219. No sportsbook CSV was written.
+[2026-12-19 03:12:31] FAILED: Pull ESPN soccer odds
+[2026-12-19 03:12:31] SKIP (earlier failure): Normalize soccer names
+[2026-12-19 03:12:31] SKIP (earlier failure): Build soccer games master
+[2026-12-19 03:12:31] SKIP (earlier failure): Normalize sportsbook and predictions
+[2026-12-19 03:12:31] SKIP (earlier failure): Soccer merge intake
+[2026-12-19 03:12:31] SKIP (earlier failure): Set up Python 3.14 for EPL ML inference
+[2026-12-19 03:12:31] SKIP (earlier failure): Install EPL ML inference dependencies
+[2026-12-19 03:12:31] SKIP (earlier failure): EPL ML inference
+[2026-12-19 03:12:31] SKIP (earlier failure): Bundesliga ML inference
+[2026-12-19 03:12:31] SKIP (earlier failure): La Liga ML inference
+[2026-12-19 03:12:31] SKIP (earlier failure): Serie A ML inference
+[2026-12-19 03:12:31] SKIP (earlier failure): Ligue 1 ML inference
+[2026-12-19 03:12:31] SKIP (earlier failure): MLS ML inference
+[2026-12-19 03:12:31] SKIP (earlier failure): Soccer juice
+[2026-12-19 03:12:31] SKIP (earlier failure): Soccer edges
+[2026-12-19 03:12:31] SKIP (earlier failure): Soccer select
+[2026-12-19 03:12:31] SKIP (earlier failure): Add game IDs to soccer final scores
+[2026-12-19 03:12:31] SKIP (earlier failure): Run soccer results grade
+[2026-12-19 03:12:31] SKIP (earlier failure): Run soccer results analyze
+[2026-12-19 03:12:31] SKIP (earlier failure): Run soccer results reports
+[2026-12-19 03:12:31] SKIP (earlier failure): Run soccer model grade
+[2026-12-19 03:12:31] SKIP (earlier failure): Run soccer model reports
+[2026-12-19 03:12:31] SKIP (earlier failure): Build soccer dashboard
+[2026-12-19 03:12:31] SKIP (earlier failure): Show key soccer outputs and logs
+[2026-12-19 03:12:31] SKIP (earlier failure): Commit soccer pipeline outputs
+[2026-12-19 03:12:31] === Soccer Pipeline Health ===
+> py -3.11 docs/win/soccer/scripts/pipeline_health.py
+Soccer pipeline health: failed
+output: G:\soccer\docs\win\soccer\pipeline_health.json
+frontend: G:\soccer\frontend\data\pipeline_health\soccer.json
+FATAL: Soccer workflow status is FAILURE
+[2026-12-19 03:12:32] FAILED: Soccer Pipeline Health
+[2026-12-19 03:12:32] === Commit soccer pipeline health ===
+> git add docs/win/soccer/pipeline_health.json
+> git add docs/win/soccer/errors/pipeline_health.txt
+> git add frontend/data/pipeline_health/soccer.json
+> git diff --cached --quiet
+> git -c user.name=github-actions[bot] -c user.email=github-actions[bot]@users.noreply.github.com commit -m chore: update soccer pipeline health
+[main a90eed3852] chore: update soccer pipeline health
+ 3 files changed, 156 insertions(+), 313 deletions(-)
+> git -c user.name=github-actions[bot] -c user.email=github-actions[bot]@users.noreply.github.com pull --rebase --autostash origin main
+From https://github.com/Clownworldenjoyer76/soccer
+ * branch                  main       -> FETCH_HEAD
+warning: in the working copy of 'docs/win/soccer/errors/00_intake/espn_endpoint_diagnostic.txt', LF will be replaced by CRLF the next time Git touches it
+Created autostash: 83f2b997c9
+Current branch main is up to date.
+Applied autostash.
+> git push origin main
+To https://github.com/Clownworldenjoyer76/soccer.git
+   35942900a4..a90eed3852  main -> main
+[2026-12-19 03:13:14] SKIP (earlier failure): Build soccer frontend
+[2026-12-19 03:13:15] Finished. Result: FAILED
