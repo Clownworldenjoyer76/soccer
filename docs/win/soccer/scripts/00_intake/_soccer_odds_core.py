@@ -23,6 +23,8 @@ so parsing is deliberately defensive and failures are isolated per endpoint/even
 
 from __future__ import annotations
 
+import os
+import tempfile
 import argparse
 import csv
 import json
@@ -1567,6 +1569,61 @@ def event_competition_id(
     )
 
 
+
+def save_fixture_ids(root, league, day, tz, events):
+    """Persist schedule identities independently of price availability and the kickoff guard."""
+    fields = ("game_id", "sport", "league", "match_date", "match_time", "home_team", "away_team")
+    stamp = day.strftime("%Y_%m_%d")
+    folder = root.parent / "espn_fixture_ids" / league
+    path = folder / f"{stamp}_fixtures.csv"
+    by_id = {}
+    if path.exists():
+        with path.open(encoding="utf-8-sig", newline="") as handle:
+            reader = csv.DictReader(handle)
+            if reader.fieldnames != list(fields):
+                raise ValueError(f"Invalid fixture header: {path}")
+            for row in reader:
+                gid = row["game_id"]
+                if (not gid or not gid.isdigit() or row["league"] != league
+                        or row["match_date"] != stamp or gid in by_id):
+                    raise ValueError(f"Invalid saved ESPN fixture in {path}: {row}")
+                by_id[gid] = row
+    changed = False
+    for event in events:
+        gid = str(event.get("id") or "").strip()
+        kickoff = event_datetime(event)
+        if not kickoff or kickoff.astimezone(tz).date() != day:
+            continue
+        home, away = (name.strip() for name in event_teams(event))
+        if not gid.isdigit() or not home or not away or home.casefold() == away.casefold():
+            print(f"WARNING: incomplete ESPN fixture {league} {stamp} {gid}", file=sys.stderr)
+            continue
+        status = ((event.get("status") or {}).get("type") or {}).get("name", "")
+        if status in {"STATUS_CANCELED", "STATUS_CANCELLED", "STATUS_POSTPONED"}:
+            continue
+        row = dict(zip(fields, (gid, "soccer", league, stamp,
+                               kickoff.astimezone(tz).strftime("%I:%M %p"), home, away)))
+        if gid in by_id and any(by_id[gid][f].casefold() != row[f].casefold()
+                                   for f in ("home_team", "away_team")):
+            raise ValueError(f"ESPN fixture changed, review {path}: {by_id[gid]} vs {row}")
+        if by_id.get(gid) != row:
+            by_id[gid] = row
+            changed = True
+    if changed:
+        folder.mkdir(parents=True, exist_ok=True)
+        tmp = tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="",
+                                          dir=folder, suffix=".tmp", delete=False)
+        try:
+            with tmp:
+                writer = csv.DictWriter(tmp, fieldnames=fields)
+                writer.writeheader()
+                writer.writerows(by_id[key] for key in sorted(by_id))
+            os.replace(tmp.name, path)
+        finally:
+            Path(tmp.name).unlink(missing_ok=True)
+    print(f"ESPN FIXTURES | {stamp} {league} | saved={len(by_id)}")
+
+
 def row_for_event(
     client: ESPNClient,
     *,
@@ -2027,6 +2084,8 @@ def main(
                 league_slug,
                 target_date,
             )
+
+            save_fixture_ids(args.output_root, league_name, target_date, target_tz, events)
 
             rows: list[
                 dict[str, str]

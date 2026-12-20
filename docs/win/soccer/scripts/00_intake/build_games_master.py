@@ -304,6 +304,30 @@ def main() -> None:
                 elif not existing["match_time"]:
                     existing["match_time"] = row["match_time"]
 
+    # Supplement the master only. Never create prices or replace another source's ID.
+    espn_added = 0
+    fixture_root = SPORTSBOOK_ROOT.parent / "espn_fixture_ids"
+    for path in sorted(fixture_root.glob("*/*_fixtures.csv")):
+        file_date = source_date(path)
+        with path.open(newline="", encoding="utf-8-sig") as handle:
+            reader = csv.DictReader(handle)
+            if reader.fieldnames != FIELDS:
+                raise ValueError(f"Invalid ESPN fixture header: {path}")
+            for raw in reader:
+                row = row_from(raw, mapping=mapping)
+                validate_row(row, path)
+                if row["match_date"] != file_date or row["league"] != normalize_league(path.parent.name):
+                    raise ValueError(f"Off-date or wrong-league ESPN fixture in {path}: {row}")
+                key = fixture_key(row)
+                fixtures = by_date.setdefault(file_date, {})
+                existing = fixtures.get(key)
+                if existing is None:
+                    fixtures[key] = row
+                    espn_added += 1
+                elif existing["game_id"] != row["game_id"]:
+                    raise ValueError(f"ESPN ID conflict for {key}: {existing['game_id']} vs {row['game_id']}")
+    print(f"ESPN MASTER | supplemental fixtures={espn_added}")
+
     # Global uniqueness, including across dates and leagues, is checked BEFORE
     # writing a single output. Earlier logic only checked each day's file.
     all_ids = {}
