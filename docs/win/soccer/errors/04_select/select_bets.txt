@@ -1,67 +1,54 @@
-=== soccer select_bets RUN 2026-12-20T14:16:18.915579+00:00 ===
-2026-12-20T14:16:18.915703+00:00 | INFO  | INPUT_DIR : /home/runner/work/soccer/soccer/docs/win/soccer/03_edges
-2026-12-20T14:16:18.915747+00:00 | INFO  | OUTPUT_DIR: /home/runner/work/soccer/soccer/docs/win/soccer/04_select
-2026-12-20T14:16:18.915780+00:00 | INFO  | LOCKED_DIR: /home/runner/work/soccer/soccer/docs/win/soccer/04_select/locked
-2026-12-20T14:16:18.915805+00:00 | INFO  | CONFIG    : /home/runner/work/soccer/soccer/docs/win/soccer/config/markets.yaml
-2026-12-20T14:16:18.915843+00:00 | INFO  | BACKTEST POLICY | tuning=2026_04_06..2026_08_30 | evaluation_start=2026_08_31
-2026-12-20T14:16:18.915881+00:00 | INFO  | MATCH_ODDS PROBABILITY SOURCES | ev=engine | kelly=engine | fair_odds=engine | edge=engine | selection_filter=engine
-2026-12-20T14:16:19.036278+00:00 | INFO  | Files found: 21148
-2026-12-20T14:16:19.877615+00:00 | INFO  | --- FILE: 2026_12_20_bundesliga_btts.csv league=bundesliga market=btts rows=3 mode=best
-2026-12-20T14:16:19.878202+00:00 | INFO  | 2026_12_20_bundesliga_btts.csv | 0 selected from 3 rows
-2026-12-20T14:16:19.881436+00:00 | INFO  | --- FILE: 2026_12_20_bundesliga_match_odds.csv league=bundesliga market=match_odds rows=3 mode=best
-2026-12-20T14:16:19.881975+00:00 | INFO  | 2026_12_20_bundesliga_match_odds.csv | 0 selected from 3 rows
-2026-12-20T14:16:19.883829+00:00 | INFO  | --- FILE: 2026_12_20_bundesliga_total_25.csv league=bundesliga market=total25 rows=3 mode=best
-2026-12-20T14:16:19.884278+00:00 | INFO  | 2026_12_20_bundesliga_total_25.csv | 0 selected from 3 rows
-2026-12-20T14:16:19.884337+00:00 | INFO  | DISABLED in config: league=bundesliga market=total35
-2026-12-20T14:16:19.886161+00:00 | INFO  | --- FILE: 2026_12_20_epl_btts.csv league=epl market=btts rows=4 mode=best
-2026-12-20T14:16:19.886628+00:00 | INFO  | 2026_12_20_epl_btts.csv | 0 selected from 4 rows
-2026-12-20T14:16:19.889591+00:00 | INFO  | --- FILE: 2026_12_20_epl_match_odds.csv league=epl market=match_odds rows=4 mode=best
-2026-12-20T14:16:19.890217+00:00 | INFO  | 2026_12_20_epl_match_odds.csv | 0 selected from 4 rows
-2026-12-20T14:16:19.891984+00:00 | INFO  | --- FILE: 2026_12_20_epl_total_25.csv league=epl market=total25 rows=4 mode=best
-2026-12-20T14:16:19.892356+00:00 | INFO  | 2026_12_20_epl_total_25.csv | 0 selected from 4 rows
-2026-12-20T14:16:19.894081+00:00 | INFO  | --- FILE: 2026_12_20_epl_total_35.csv league=epl market=total35 rows=4 mode=best
-2026-12-20T14:16:19.894450+00:00 | INFO  | 2026_12_20_epl_total_35.csv | 0 selected from 4 rows
-2026-12-20T14:16:19.896283+00:00 | INFO  | --- FILE: 2026_12_20_laliga_btts.csv league=laliga market=btts rows=5 mode=best
-2026-12-20T14:16:19.896885+00:00 | INFO  | 2026_12_20_laliga_btts.csv | 0 selected from 5 rows
-2026-12-20T14:16:19.899797+00:00 | INFO  | --- FILE: 2026_12_20_laliga_match_odds.csv league=laliga market=match_odds rows=5 mode=best
-2026-12-20T14:16:19.900606+00:00 | INFO  | 2026_12_20_laliga_match_odds.csv | 0 selected from 5 rows
-2026-12-20T14:16:19.902355+00:00 | INFO  | --- FILE: 2026_12_20_laliga_total_25.csv league=laliga market=total25 rows=5 mode=best
-2026-12-20T14:16:19.902803+00:00 | INFO  | 2026_12_20_laliga_total_25.csv | 0 selected from 5 rows
-2026-12-20T14:16:19.904490+00:00 | INFO  | --- FILE: 2026_12_20_laliga_total_35.csv league=laliga market=total35 rows=5 mode=best
-2026-12-20T14:16:19.905014+00:00 | INFO  | 2026_12_20_laliga_total_35.csv | 0 selected from 5 rows
-2026-12-20T14:16:19.905072+00:00 | INFO  | DISABLED in config: league=seriea market=btts
-2026-12-20T14:16:19.907950+00:00 | INFO  | --- FILE: 2026_12_20_seriea_match_odds.csv league=seriea market=match_odds rows=5 mode=best
-2026-12-20T14:16:19.908427+00:00 | INFO  | 2026_12_20_seriea_match_odds.csv | 0 selected from 5 rows
-2026-12-20T14:16:19.910141+00:00 | INFO  | --- FILE: 2026_12_20_seriea_total_25.csv league=seriea market=total25 rows=5 mode=best
-2026-12-20T14:16:19.910624+00:00 | INFO  | 2026_12_20_seriea_total_25.csv | 0 selected from 5 rows
-2026-12-20T14:16:19.912333+00:00 | INFO  | --- FILE: 2026_12_20_seriea_total_35.csv league=seriea market=total35 rows=5 mode=best
-2026-12-20T14:16:19.912922+00:00 | INFO  | 2026_12_20_seriea_total_35.csv | 0 selected from 5 rows
-2026-12-20T14:16:22.921928+00:00 | INFO  | LOCK DATE: 2026_12_20
-2026-12-20T14:16:22.922070+00:00 | INFO  | LOCK PRESERVED | existing immutable file not overwritten: /home/runner/work/soccer/soccer/docs/win/soccer/04_select/locked/2026_12_20_soccer_bets.csv
-2026-12-20T14:16:22.944973+00:00 | INFO  | INCREMENTAL | unchanged_dates=2019 | re-evaluated_dates=1
+=== soccer select_bets RUN 2026-12-21T09:15:41.499055+00:00 ===
+2026-12-21T09:15:41.499055+00:00 | INFO  | INPUT_DIR : G:\soccer\docs\win\soccer\03_edges
+2026-12-21T09:15:41.499055+00:00 | INFO  | OUTPUT_DIR: G:\soccer\docs\win\soccer\04_select
+2026-12-21T09:15:41.499055+00:00 | INFO  | LOCKED_DIR: G:\soccer\docs\win\soccer\04_select\locked
+2026-12-21T09:15:41.499055+00:00 | INFO  | CONFIG    : G:\soccer\docs\win\soccer\config\markets.yaml
+2026-12-21T09:15:41.499055+00:00 | INFO  | BACKTEST POLICY | tuning=2026_04_06..2026_08_30 | evaluation_start=2026_08_31
+2026-12-21T09:15:41.499055+00:00 | INFO  | MATCH_ODDS PROBABILITY SOURCES | ev=engine | kelly=engine | fair_odds=engine | edge=engine | selection_filter=engine
+2026-12-21T09:15:41.625709+00:00 | INFO  | Files found: 21156
+2026-12-21T09:15:54.462267+00:00 | INFO  | --- FILE: 2026_12_21_epl_btts.csv league=epl market=btts rows=1 mode=best
+2026-12-21T09:15:54.462267+00:00 | INFO  | 2026_12_21_epl_btts.csv | 0 selected from 1 rows
+2026-12-21T09:15:54.468281+00:00 | INFO  | --- FILE: 2026_12_21_epl_match_odds.csv league=epl market=match_odds rows=1 mode=best
+2026-12-21T09:15:54.468281+00:00 | INFO  | 2026_12_21_epl_match_odds.csv | 1 selected from 1 rows
+2026-12-21T09:15:54.468281+00:00 | INFO  | --- FILE: 2026_12_21_epl_total_25.csv league=epl market=total25 rows=1 mode=best
+2026-12-21T09:15:54.468281+00:00 | INFO  | 2026_12_21_epl_total_25.csv | 0 selected from 1 rows
+2026-12-21T09:15:54.468281+00:00 | INFO  | --- FILE: 2026_12_21_epl_total_35.csv league=epl market=total35 rows=1 mode=best
+2026-12-21T09:15:54.468281+00:00 | INFO  | 2026_12_21_epl_total_35.csv | 0 selected from 1 rows
+2026-12-21T09:15:54.468281+00:00 | INFO  | --- FILE: 2026_12_21_laliga_btts.csv league=laliga market=btts rows=1 mode=best
+2026-12-21T09:15:54.468281+00:00 | INFO  | 2026_12_21_laliga_btts.csv | 0 selected from 1 rows
+2026-12-21T09:15:54.468281+00:00 | INFO  | --- FILE: 2026_12_21_laliga_match_odds.csv league=laliga market=match_odds rows=1 mode=best
+2026-12-21T09:15:54.468281+00:00 | INFO  | 2026_12_21_laliga_match_odds.csv | 0 selected from 1 rows
+2026-12-21T09:15:54.468281+00:00 | INFO  | --- FILE: 2026_12_21_laliga_total_25.csv league=laliga market=total25 rows=1 mode=best
+2026-12-21T09:15:54.483939+00:00 | INFO  | 2026_12_21_laliga_total_25.csv | 0 selected from 1 rows
+2026-12-21T09:15:54.483939+00:00 | INFO  | --- FILE: 2026_12_21_laliga_total_35.csv league=laliga market=total35 rows=1 mode=best
+2026-12-21T09:15:54.483939+00:00 | INFO  | 2026_12_21_laliga_total_35.csv | 0 selected from 1 rows
+2026-12-21T09:15:54.483939+00:00 | INFO  | WROTE: G:\soccer\docs\win\soccer\04_select\2026_12_21_soccer_bets.csv (1 bets)
+2026-12-21T09:15:57.508119+00:00 | INFO  | LOCK DATE: 2026_12_21
+2026-12-21T09:15:57.516733+00:00 | INFO  | LOCK CREATED | G:\soccer\docs\win\soccer\04_select\locked\2026_12_21_soccer_bets.csv | rows=1 | markets_sha256=9cb079c9be7446d684bb1cac8f6a75040bee1b411f07a49b6dbf81f1a7f2a19a | tuning=2026_04_06..2026_08_30 | evaluation_start=2026_08_31
+2026-12-21T09:15:57.540153+00:00 | INFO  | INCREMENTAL | unchanged_dates=2020 | re-evaluated_dates=1
 
 ======================================================================
-SUMMARY  2026-12-20T14:16:22.945014+00:00
+SUMMARY  2026-12-21T09:15:57.540153+00:00
 ======================================================================
-  files_processed : 14
-  total_bets      : 8331
-  dates_written   : 0
-  skipped_files   : 2
-  locked_created  : 0
-  locked_preserved: 1
+  files_processed : 8
+  total_bets      : 8332
+  dates_written   : 1
+  skipped_files   : 0
+  locked_created  : 1
+  locked_preserved: 0
   errors          : 0
 
 --- By Market ---
   market            bets
   btts              3107
-  match_odds        2255
+  match_odds        2256
   total25           1314
   total35           1655
 
 --- By League ---
   league            bets
   bundesliga        2422
-  epl               2301
+  epl               2302
   laliga            1105
   ligue1            2421
   mls                 35
@@ -1674,31 +1661,22 @@ SUMMARY  2026-12-20T14:16:22.945014+00:00
   2026_12_14          1  2026_12_14_soccer_bets.csv
   2026_12_18          1  2026_12_18_soccer_bets.csv
   2026_12_19          1  2026_12_19_soccer_bets.csv
+  2026_12_21          1  2026_12_21_soccer_bets.csv
 
 --- Filter Reject Counts ---
-  fail_american_odds                       : 3
-  fail_ev                                  : 25
-  fail_ml_predictability_bundesliga_match_odds : 2
-  fail_ml_predictability_epl_match_odds    : 2
-  fail_ml_predictability_epl_total25       : 3
-  fail_ml_predictability_epl_total35       : 3
-  fail_ml_predictability_laliga_btts       : 1
-  fail_ml_predictability_laliga_match_odds.away : 2
-  fail_ml_predictability_laliga_match_odds.draw : 3
-  fail_ml_predictability_laliga_match_odds.home : 2
-  fail_ml_predictability_laliga_total25    : 3
-  fail_ml_predictability_laliga_total35    : 2
-  fail_ml_predictability_seriea_match_odds.away : 5
-  fail_ml_predictability_seriea_match_odds.draw : 5
-  fail_ml_predictability_seriea_match_odds.home : 5
-  fail_ml_predictability_seriea_total25    : 3
-  fail_model_prob                          : 8
-  fail_odds                                : 35
-  locked_existing_preserved                : 1
-  rejected_btts                            : 22
-  rejected_match_odds                      : 17
-  rejected_total25                         : 14
-  rejected_total35                         : 18
+  fail_ev                                  : 5
+  fail_ml_predictability_epl_total35       : 1
+  fail_ml_predictability_laliga_match_odds.draw : 1
+  fail_ml_predictability_laliga_total25    : 1
+  fail_ml_predictability_laliga_total35    : 1
+  fail_model_prob                          : 1
+  fail_odds                                : 4
+  locked_files_created                     : 1
+  locked_rows_created                      : 1
+  rejected_btts                            : 4
+  rejected_match_odds                      : 4
+  rejected_total25                         : 2
+  selected                                 : 1
 
 STATUS: SUCCESS
 ======================================================================
