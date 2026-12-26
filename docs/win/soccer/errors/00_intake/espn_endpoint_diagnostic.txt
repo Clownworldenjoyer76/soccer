@@ -1,13 +1,13 @@
 === ESPN endpoint diagnostic ===
-utc_time=2026-12-26T09:25:33Z
-runner=DESKTOP-PSA331V
+utc_time=2026-12-26T12:35:59Z
+runner=GitHub Actions 1000115463
 date=20261226
 league=usa.1
 
 [production_limit_1000]
 url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261226&limit=1000
 curl_exit=0
-http|content_type|bytes|effective_url=403|text/html|451|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261226&limit=1000
+http|content_type|bytes|effective_url=403|text/html|449|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261226&limit=1000
 json=no
 
 [site_api_limit_100]
@@ -19,7 +19,7 @@ json=no
 [site_api_no_limit]
 url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261226
 curl_exit=0
-http|content_type|bytes|effective_url=403|text/html|451|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261226
+http|content_type|bytes|effective_url=403|text/html|449|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261226
 json=no
 
 [site_web_api]
@@ -31,13 +31,13 @@ json=yes type=dict | keys=code
 [cdn_scoreboard]
 url=https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261226
 curl_exit=0
-http|content_type|bytes|effective_url=200|application/json;charset=utf-8|214738|https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261226
+http|content_type|bytes|effective_url=200|application/json;charset=utf-8|228575|https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261226
 json=yes type=dict | keys=news,pinnedCount,nowFeedMD5Hash,type,content,analytics,nowFeed,ads,targeting,nowFeedCount,meta,nowFeedSupported,sport,tier2Nav
 
 [public_scoreboard_page]
 url=https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261226
 curl_exit=0
-http|content_type|bytes|effective_url=200|text/html; charset=utf-8|416439|https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261226
+http|content_type|bytes|effective_url=202|text/html; charset=UTF-8|0|https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261226
 json=no
 
 [cdn_structure]
