@@ -1,31 +1,23 @@
-=== soccer select_bets RUN 2026-12-27T09:40:54.956637+00:00 ===
-2026-12-27T09:40:54.956637+00:00 | INFO  | INPUT_DIR : G:\soccer\docs\win\soccer\03_edges
-2026-12-27T09:40:54.956637+00:00 | INFO  | OUTPUT_DIR: G:\soccer\docs\win\soccer\04_select
-2026-12-27T09:40:54.956637+00:00 | INFO  | LOCKED_DIR: G:\soccer\docs\win\soccer\04_select\locked
-2026-12-27T09:40:54.956637+00:00 | INFO  | CONFIG    : G:\soccer\docs\win\soccer\config\markets.yaml
-2026-12-27T09:40:54.956637+00:00 | INFO  | BACKTEST POLICY | tuning=2026_04_06..2026_08_30 | evaluation_start=2026_08_31
-2026-12-27T09:40:54.956637+00:00 | INFO  | MATCH_ODDS PROBABILITY SOURCES | ev=engine | kelly=engine | fair_odds=engine | edge=engine | selection_filter=engine
-2026-12-27T09:40:55.067679+00:00 | INFO  | Files found: 21164
-2026-12-27T09:41:09.325868+00:00 | INFO  | --- FILE: 2026_12_27_epl_btts.csv league=epl market=btts rows=3 mode=best
-2026-12-27T09:41:09.337118+00:00 | INFO  | 2026_12_27_epl_btts.csv | 0 selected from 3 rows
-2026-12-27T09:41:09.337118+00:00 | INFO  | --- FILE: 2026_12_27_epl_match_odds.csv league=epl market=match_odds rows=3 mode=best
-2026-12-27T09:41:09.337118+00:00 | INFO  | 2026_12_27_epl_match_odds.csv | 0 selected from 3 rows
-2026-12-27T09:41:09.337118+00:00 | INFO  | --- FILE: 2026_12_27_epl_total_25.csv league=epl market=total25 rows=3 mode=best
-2026-12-27T09:41:09.337118+00:00 | INFO  | 2026_12_27_epl_total_25.csv | 0 selected from 3 rows
-2026-12-27T09:41:09.337118+00:00 | INFO  | --- FILE: 2026_12_27_epl_total_35.csv league=epl market=total35 rows=3 mode=best
-2026-12-27T09:41:09.337118+00:00 | INFO  | 2026_12_27_epl_total_35.csv | 0 selected from 3 rows
-2026-12-27T09:41:12.425904+00:00 | INFO  | LOCK DATE: 2026_12_27
-2026-12-27T09:41:12.427910+00:00 | INFO  | LOCK CREATED | G:\soccer\docs\win\soccer\04_select\locked\2026_12_27_soccer_bets.csv | rows=0 | markets_sha256=9cb079c9be7446d684bb1cac8f6a75040bee1b411f07a49b6dbf81f1a7f2a19a | tuning=2026_04_06..2026_08_30 | evaluation_start=2026_08_31
-2026-12-27T09:41:12.441818+00:00 | INFO  | INCREMENTAL | unchanged_dates=2022 | re-evaluated_dates=1
+=== soccer select_bets RUN 2026-12-28T08:22:23.152736+00:00 ===
+2026-12-28T08:22:23.152736+00:00 | INFO  | INPUT_DIR : G:\soccer\docs\win\soccer\03_edges
+2026-12-28T08:22:23.152736+00:00 | INFO  | OUTPUT_DIR: G:\soccer\docs\win\soccer\04_select
+2026-12-28T08:22:23.152736+00:00 | INFO  | LOCKED_DIR: G:\soccer\docs\win\soccer\04_select\locked
+2026-12-28T08:22:23.152736+00:00 | INFO  | CONFIG    : G:\soccer\docs\win\soccer\config\markets.yaml
+2026-12-28T08:22:23.152736+00:00 | INFO  | BACKTEST POLICY | tuning=2026_04_06..2026_08_30 | evaluation_start=2026_08_31
+2026-12-28T08:22:23.152736+00:00 | INFO  | MATCH_ODDS PROBABILITY SOURCES | ev=engine | kelly=engine | fair_odds=engine | edge=engine | selection_filter=engine
+2026-12-28T08:22:23.247463+00:00 | INFO  | Files found: 21164
+2026-12-28T08:22:40.845070+00:00 | INFO  | LOCK DATE: 2026_12_28
+2026-12-28T08:22:40.845070+00:00 | WARN  | LOCK SKIPPED | no stage-3 input files found for run date 2026_12_28
+2026-12-28T08:22:40.861094+00:00 | INFO  | INCREMENTAL | unchanged_dates=2023 | re-evaluated_dates=0
 
 ======================================================================
-SUMMARY  2026-12-27T09:41:12.441818+00:00
+SUMMARY  2026-12-28T08:22:40.861094+00:00
 ======================================================================
-  files_processed : 4
+  files_processed : 0
   total_bets      : 8332
   dates_written   : 0
   skipped_files   : 0
-  locked_created  : 1
+  locked_created  : 0
   locked_preserved: 0
   errors          : 0
 
@@ -1655,18 +1647,7 @@ SUMMARY  2026-12-27T09:41:12.441818+00:00
   2026_12_21          1  2026_12_21_soccer_bets.csv
 
 --- Filter Reject Counts ---
-  fail_american_odds                       : 2
-  fail_ev                                  : 6
-  fail_ml_predictability_epl_btts          : 1
-  fail_ml_predictability_epl_match_odds    : 1
-  fail_ml_predictability_epl_total25       : 2
-  fail_ml_predictability_epl_total35       : 3
-  fail_odds                                : 4
-  locked_files_created                     : 1
-  locked_rows_created                      : 0
-  rejected_btts                            : 4
-  rejected_match_odds                      : 6
-  rejected_total25                         : 2
+  lock_skipped_no_run_date_input           : 1
 
 STATUS: SUCCESS
 ======================================================================
