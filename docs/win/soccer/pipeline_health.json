@@ -1,44 +1,28 @@
 {
   "counts": {
-    "edge_rows": 12,
+    "edge_rows": 0,
     "locked_bets": 0,
-    "merged_games": 3,
-    "prediction_games": 3,
-    "scheduled_games": 3,
+    "merged_games": 0,
+    "prediction_games": 0,
+    "scheduled_games": 0,
     "selected_bets": 0,
-    "sportsbook_games": 3
+    "sportsbook_games": 0
   },
   "fatal_errors": [],
-  "game_date_new_york": "2026_12_27",
-  "generated_at_utc": "2026-12-27T09:44:49.722341+00:00",
+  "game_date_new_york": "2026_12_28",
+  "generated_at_utc": "2026-12-28T08:27:56.372318+00:00",
   "paths": {
-    "edges": [
-      "G:\\soccer\\docs\\win\\soccer\\03_edges\\2026_12_27_epl_btts.csv",
-      "G:\\soccer\\docs\\win\\soccer\\03_edges\\2026_12_27_epl_match_odds.csv",
-      "G:\\soccer\\docs\\win\\soccer\\03_edges\\2026_12_27_epl_total_25.csv",
-      "G:\\soccer\\docs\\win\\soccer\\03_edges\\2026_12_27_epl_total_35.csv"
-    ],
+    "edges": [],
     "games": [
-      "G:\\soccer\\docs\\win\\soccer\\00_intake\\games\\2026_12_27_soccer_games.csv"
+      "G:\\soccer\\docs\\win\\soccer\\00_intake\\games\\2026_12_28_soccer_games.csv"
     ],
-    "locked": [
-      "G:\\soccer\\docs\\win\\soccer\\04_select\\locked\\2026_12_27_soccer_bets.csv"
-    ],
-    "merged": [
-      "G:\\soccer\\docs\\win\\soccer\\01_merge\\2026_12_27_epl_btts.csv",
-      "G:\\soccer\\docs\\win\\soccer\\01_merge\\2026_12_27_epl_match_odds.csv",
-      "G:\\soccer\\docs\\win\\soccer\\01_merge\\2026_12_27_epl_total_25.csv",
-      "G:\\soccer\\docs\\win\\soccer\\01_merge\\2026_12_27_epl_total_35.csv"
-    ],
-    "predictions": [
-      "G:\\soccer\\docs\\win\\soccer\\00_intake\\predictions\\normalized\\2026_12_27_epl.csv"
-    ],
+    "locked": [],
+    "merged": [],
+    "predictions": [],
     "selected": [],
-    "sportsbook": [
-      "G:\\soccer\\docs\\win\\soccer\\00_intake\\sportsbook\\normalized\\2026_12_27_epl.csv"
-    ]
+    "sportsbook": []
   },
-  "report_date": "2026_12_27",
+  "report_date": "2026_12_28",
   "schema_version": 1,
   "sport": "soccer",
   "stage_status": [
@@ -52,13 +36,13 @@
       "exists": true,
       "name": "Name Normalization",
       "path": "G:\\soccer\\docs\\win\\soccer\\errors\\00_intake\\name_normalization.txt",
-      "status": "2026-12-27T09:29:04.758000+00:00 | STATUS: SUCCESS"
+      "status": "2026-12-28T08:07:11.195496+00:00 | STATUS: SUCCESS"
     },
     {
       "exists": true,
       "name": "Soccer Cleaner",
       "path": "G:\\soccer\\docs\\win\\soccer\\errors\\00_intake\\soccer_cleaner.txt",
-      "status": "2026-12-27T09:30:59.004060+00:00 | STATUS: SUCCESS WITH MISSING IDENTITY"
+      "status": "2026-12-28T08:09:05.206427+00:00 | STATUS: SUCCESS WITH MISSING IDENTITY"
     },
     {
       "exists": true,
@@ -118,7 +102,7 @@
       "exists": true,
       "name": "Score Attachment",
       "path": "G:\\soccer\\docs\\win\\soccer\\05_final_scores\\errors\\01_soccer_add_game_id_summary.txt",
-      "status": "[2026-12-27T09:41:18.830087] STATUS: SUCCESS"
+      "status": "[2026-12-28T08:23:29.639003] STATUS: SUCCESS"
     },
     {
       "exists": true,
@@ -127,83 +111,60 @@
       "status": "STATUS: SUCCESS"
     },
     {
-      "exists": true,
-      "matched_files": [
-        "G:\\soccer\\docs\\win\\soccer\\00_intake\\games\\2026_12_27_soccer_games.csv"
-      ],
+      "exists": false,
+      "matched_files": [],
       "name": "Games Master",
-      "path": "G:\\soccer\\docs\\win\\soccer\\00_intake\\games\\2026_12_27_soccer_games.csv",
-      "status": "STATUS: OUTPUT PRESENT"
+      "path": "G:\\soccer\\docs\\win\\soccer\\00_intake\\games\\2026_12_28_soccer_games.csv",
+      "status": "STATUS: NO OUTPUT"
     },
     {
-      "exists": true,
-      "matched_files": [
-        "G:\\soccer\\docs\\win\\soccer\\00_intake\\predictions\\normalized\\2026_12_27_epl.csv"
-      ],
+      "exists": false,
+      "matched_files": [],
       "name": "Normalized Predictions",
-      "path": "G:\\soccer\\docs\\win\\soccer\\00_intake\\predictions\\normalized\\2026_12_27_*.csv",
-      "status": "STATUS: OUTPUT PRESENT"
+      "path": "G:\\soccer\\docs\\win\\soccer\\00_intake\\predictions\\normalized\\2026_12_28_*.csv",
+      "status": "STATUS: NO OUTPUT"
     },
     {
-      "exists": true,
-      "matched_files": [
-        "G:\\soccer\\docs\\win\\soccer\\00_intake\\sportsbook\\normalized\\2026_12_27_epl.csv"
-      ],
+      "exists": false,
+      "matched_files": [],
       "name": "Normalized Sportsbook",
-      "path": "G:\\soccer\\docs\\win\\soccer\\00_intake\\sportsbook\\normalized\\2026_12_27_*.csv",
-      "status": "STATUS: OUTPUT PRESENT"
+      "path": "G:\\soccer\\docs\\win\\soccer\\00_intake\\sportsbook\\normalized\\2026_12_28_*.csv",
+      "status": "STATUS: NO OUTPUT"
     },
     {
-      "exists": true,
-      "matched_files": [
-        "G:\\soccer\\docs\\win\\soccer\\01_merge\\2026_12_27_epl_btts.csv",
-        "G:\\soccer\\docs\\win\\soccer\\01_merge\\2026_12_27_epl_match_odds.csv",
-        "G:\\soccer\\docs\\win\\soccer\\01_merge\\2026_12_27_epl_total_25.csv",
-        "G:\\soccer\\docs\\win\\soccer\\01_merge\\2026_12_27_epl_total_35.csv"
-      ],
+      "exists": false,
+      "matched_files": [],
       "name": "Merge",
-      "path": "G:\\soccer\\docs\\win\\soccer\\01_merge\\**\\*2026_12_27*.csv",
-      "status": "STATUS: OUTPUT PRESENT"
+      "path": "G:\\soccer\\docs\\win\\soccer\\01_merge\\**\\*2026_12_28*.csv",
+      "status": "STATUS: NO OUTPUT"
     },
     {
-      "exists": true,
-      "matched_files": [
-        "G:\\soccer\\docs\\win\\soccer\\02_juice\\2026_12_27_epl_btts.csv",
-        "G:\\soccer\\docs\\win\\soccer\\02_juice\\2026_12_27_epl_match_odds.csv",
-        "G:\\soccer\\docs\\win\\soccer\\02_juice\\2026_12_27_epl_total_25.csv",
-        "G:\\soccer\\docs\\win\\soccer\\02_juice\\2026_12_27_epl_total_35.csv"
-      ],
+      "exists": false,
+      "matched_files": [],
       "name": "Juice",
-      "path": "G:\\soccer\\docs\\win\\soccer\\02_juice\\**\\*2026_12_27*.csv",
-      "status": "STATUS: OUTPUT PRESENT"
+      "path": "G:\\soccer\\docs\\win\\soccer\\02_juice\\**\\*2026_12_28*.csv",
+      "status": "STATUS: NO OUTPUT"
     },
     {
-      "exists": true,
-      "matched_files": [
-        "G:\\soccer\\docs\\win\\soccer\\03_edges\\2026_12_27_epl_btts.csv",
-        "G:\\soccer\\docs\\win\\soccer\\03_edges\\2026_12_27_epl_match_odds.csv",
-        "G:\\soccer\\docs\\win\\soccer\\03_edges\\2026_12_27_epl_total_25.csv",
-        "G:\\soccer\\docs\\win\\soccer\\03_edges\\2026_12_27_epl_total_35.csv"
-      ],
+      "exists": false,
+      "matched_files": [],
       "name": "Edges",
-      "path": "G:\\soccer\\docs\\win\\soccer\\03_edges\\**\\*2026_12_27*.csv",
-      "status": "STATUS: OUTPUT PRESENT"
+      "path": "G:\\soccer\\docs\\win\\soccer\\03_edges\\**\\*2026_12_28*.csv",
+      "status": "STATUS: NO OUTPUT"
     },
     {
       "exists": false,
       "matched_files": [],
       "name": "Select",
-      "path": "G:\\soccer\\docs\\win\\soccer\\04_select\\*2026_12_27*.csv",
+      "path": "G:\\soccer\\docs\\win\\soccer\\04_select\\*2026_12_28*.csv",
       "status": "STATUS: NO OUTPUT"
     },
     {
-      "exists": true,
-      "matched_files": [
-        "G:\\soccer\\docs\\win\\soccer\\04_select\\locked\\2026_12_27_soccer_bets.csv"
-      ],
+      "exists": false,
+      "matched_files": [],
       "name": "Locked Select",
-      "path": "G:\\soccer\\docs\\win\\soccer\\04_select\\locked\\*2026_12_27*.csv",
-      "status": "STATUS: OUTPUT PRESENT"
+      "path": "G:\\soccer\\docs\\win\\soccer\\04_select\\locked\\*2026_12_28*.csv",
+      "status": "STATUS: NO OUTPUT"
     }
   ],
   "status": "healthy",
