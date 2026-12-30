@@ -1,23 +1,32 @@
-=== soccer select_bets RUN 2026-12-30T08:23:44.888132+00:00 ===
-2026-12-30T08:23:44.888132+00:00 | INFO  | INPUT_DIR : G:\soccer\docs\win\soccer\03_edges
-2026-12-30T08:23:44.888132+00:00 | INFO  | OUTPUT_DIR: G:\soccer\docs\win\soccer\04_select
-2026-12-30T08:23:44.888132+00:00 | INFO  | LOCKED_DIR: G:\soccer\docs\win\soccer\04_select\locked
-2026-12-30T08:23:44.888132+00:00 | INFO  | CONFIG    : G:\soccer\docs\win\soccer\config\markets.yaml
-2026-12-30T08:23:44.888132+00:00 | INFO  | BACKTEST POLICY | tuning=2026_04_06..2026_08_30 | evaluation_start=2026_08_31
-2026-12-30T08:23:44.888132+00:00 | INFO  | MATCH_ODDS PROBABILITY SOURCES | ev=engine | kelly=engine | fair_odds=engine | edge=engine | selection_filter=engine
-2026-12-30T08:23:44.983106+00:00 | INFO  | Files found: 21168
-2026-12-30T08:24:00.777512+00:00 | INFO  | LOCK DATE: 2026_12_30
-2026-12-30T08:24:00.777512+00:00 | WARN  | LOCK SKIPPED | no stage-3 input files found for run date 2026_12_30
-2026-12-30T08:24:00.809357+00:00 | INFO  | INCREMENTAL | unchanged_dates=2024 | re-evaluated_dates=0
+=== soccer select_bets RUN 2026-12-30T14:47:52.142889+00:00 ===
+2026-12-30T14:47:52.142993+00:00 | INFO  | INPUT_DIR : /home/runner/work/soccer/soccer/docs/win/soccer/03_edges
+2026-12-30T14:47:52.143022+00:00 | INFO  | OUTPUT_DIR: /home/runner/work/soccer/soccer/docs/win/soccer/04_select
+2026-12-30T14:47:52.143037+00:00 | INFO  | LOCKED_DIR: /home/runner/work/soccer/soccer/docs/win/soccer/04_select/locked
+2026-12-30T14:47:52.143051+00:00 | INFO  | CONFIG    : /home/runner/work/soccer/soccer/docs/win/soccer/config/markets.yaml
+2026-12-30T14:47:52.143065+00:00 | INFO  | BACKTEST POLICY | tuning=2026_04_06..2026_08_30 | evaluation_start=2026_08_31
+2026-12-30T14:47:52.143083+00:00 | INFO  | MATCH_ODDS PROBABILITY SOURCES | ev=engine | kelly=engine | fair_odds=engine | edge=engine | selection_filter=engine
+2026-12-30T14:47:52.227563+00:00 | INFO  | Files found: 21172
+2026-12-30T14:47:52.760532+00:00 | INFO  | --- FILE: 2026_12_30_epl_btts.csv league=epl market=btts rows=7 mode=best
+2026-12-30T14:47:52.761170+00:00 | INFO  | 2026_12_30_epl_btts.csv | 0 selected from 7 rows
+2026-12-30T14:47:52.763395+00:00 | INFO  | --- FILE: 2026_12_30_epl_match_odds.csv league=epl market=match_odds rows=7 mode=best
+2026-12-30T14:47:52.764066+00:00 | INFO  | 2026_12_30_epl_match_odds.csv | 0 selected from 7 rows
+2026-12-30T14:47:52.765397+00:00 | INFO  | --- FILE: 2026_12_30_epl_total_25.csv league=epl market=total25 rows=7 mode=best
+2026-12-30T14:47:52.765872+00:00 | INFO  | 2026_12_30_epl_total_25.csv | 1 selected from 7 rows
+2026-12-30T14:47:52.767044+00:00 | INFO  | --- FILE: 2026_12_30_epl_total_35.csv league=epl market=total35 rows=7 mode=best
+2026-12-30T14:47:52.767292+00:00 | INFO  | 2026_12_30_epl_total_35.csv | 0 selected from 7 rows
+2026-12-30T14:47:52.769057+00:00 | INFO  | WROTE: /home/runner/work/soccer/soccer/docs/win/soccer/04_select/2026_12_30_soccer_bets.csv (1 bets)
+2026-12-30T14:47:54.356721+00:00 | INFO  | LOCK DATE: 2026_12_30
+2026-12-30T14:47:54.358866+00:00 | INFO  | LOCK CREATED | /home/runner/work/soccer/soccer/docs/win/soccer/04_select/locked/2026_12_30_soccer_bets.csv | rows=1 | markets_sha256=ff8823c50cf330c3c7161c7b61d91c3a6265f17bf9b1a211d302be8bf58e76cd | tuning=2026_04_06..2026_08_30 | evaluation_start=2026_08_31
+2026-12-30T14:47:54.375087+00:00 | INFO  | INCREMENTAL | unchanged_dates=2024 | re-evaluated_dates=1
 
 ======================================================================
-SUMMARY  2026-12-30T08:24:00.809357+00:00
+SUMMARY  2026-12-30T14:47:54.375121+00:00
 ======================================================================
-  files_processed : 0
-  total_bets      : 8332
-  dates_written   : 0
+  files_processed : 4
+  total_bets      : 8333
+  dates_written   : 1
   skipped_files   : 0
-  locked_created  : 0
+  locked_created  : 1
   locked_preserved: 0
   errors          : 0
 
@@ -25,13 +34,13 @@ SUMMARY  2026-12-30T08:24:00.809357+00:00
   market            bets
   btts              3107
   match_odds        2256
-  total25           1314
+  total25           1315
   total35           1655
 
 --- By League ---
   league            bets
   bundesliga        2422
-  epl               2302
+  epl               2303
   laliga            1105
   ligue1            2421
   mls                 35
@@ -1645,9 +1654,23 @@ SUMMARY  2026-12-30T08:24:00.809357+00:00
   2026_12_18          1  2026_12_18_soccer_bets.csv
   2026_12_19          1  2026_12_19_soccer_bets.csv
   2026_12_21          1  2026_12_21_soccer_bets.csv
+  2026_12_30          1  2026_12_30_soccer_bets.csv
 
 --- Filter Reject Counts ---
-  lock_skipped_no_run_date_input           : 1
+  fail_american_odds                       : 3
+  fail_ev                                  : 17
+  fail_ml_predictability_epl_btts          : 1
+  fail_ml_predictability_epl_match_odds    : 3
+  fail_ml_predictability_epl_total25       : 1
+  fail_ml_predictability_epl_total35       : 7
+  fail_model_prob                          : 1
+  fail_odds                                : 14
+  locked_files_created                     : 1
+  locked_rows_created                      : 1
+  rejected_btts                            : 12
+  rejected_match_odds                      : 12
+  rejected_total25                         : 11
+  selected                                 : 1
 
 STATUS: SUCCESS
 ======================================================================
