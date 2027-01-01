@@ -1,44 +1,43 @@
 === ESPN endpoint diagnostic ===
-utc_time=2026-12-31T08:03:41Z
+utc_time=2027-01-01T09:30:14Z
 runner=DESKTOP-PSA331V
-date=20261231
+date=20270101
 league=usa.1
 
-curl: (35) schannel: failed to receive handshake, SSL/TLS connection failed
 [production_limit_1000]
-url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261231&limit=1000
-curl_exit=35
-http|content_type|bytes|effective_url=000||0|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261231&limit=1000
+url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20270101&limit=1000
+curl_exit=0
+http|content_type|bytes|effective_url=403|text/html|451|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20270101&limit=1000
 json=no
 
 [site_api_limit_100]
-url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261231&limit=100
+url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20270101&limit=100
 curl_exit=0
-http|content_type|bytes|effective_url=403|text/html|451|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261231&limit=100
+http|content_type|bytes|effective_url=403|text/html|449|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20270101&limit=100
 json=no
 
 [site_api_no_limit]
-url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261231
+url=https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20270101
 curl_exit=0
-http|content_type|bytes|effective_url=403|text/html|451|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20261231
+http|content_type|bytes|effective_url=403|text/html|451|https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard?dates=20270101
 json=no
 
 [site_web_api]
-url=https://site.web.api.espn.com/apis/v2/sports/soccer/usa.1/scoreboard?region=us&lang=en&contentorigin=espn&isqualified=true&limit=1000&dates=20261231
+url=https://site.web.api.espn.com/apis/v2/sports/soccer/usa.1/scoreboard?region=us&lang=en&contentorigin=espn&isqualified=true&limit=1000&dates=20270101
 curl_exit=0
-http|content_type|bytes|effective_url=404||12|https://site.web.api.espn.com/apis/v2/sports/soccer/usa.1/scoreboard?region=us&lang=en&contentorigin=espn&isqualified=true&limit=1000&dates=20261231
+http|content_type|bytes|effective_url=404||12|https://site.web.api.espn.com/apis/v2/sports/soccer/usa.1/scoreboard?region=us&lang=en&contentorigin=espn&isqualified=true&limit=1000&dates=20270101
 json=yes type=dict | keys=code
 
 [cdn_scoreboard]
-url=https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261231
+url=https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20270101
 curl_exit=0
-http|content_type|bytes|effective_url=200|application/json;charset=utf-8|203590|https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20261231
+http|content_type|bytes|effective_url=200|application/json;charset=utf-8|208493|https://cdn.espn.com/core/soccer/scoreboard?xhr=1&league=usa.1&dates=20270101
 json=yes type=dict | keys=news,pinnedCount,nowFeedMD5Hash,type,content,analytics,nowFeed,ads,targeting,nowFeedCount,meta,nowFeedSupported,sport,tier2Nav
 
 [public_scoreboard_page]
-url=https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261231
+url=https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20270101
 curl_exit=0
-http|content_type|bytes|effective_url=200|text/html; charset=utf-8|413271|https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20261231
+http|content_type|bytes|effective_url=200|text/html; charset=utf-8|411886|https://www.espn.com/soccer/scoreboard/_/league/usa.1/date/20270101
 json=no
 
 [cdn_structure]
@@ -65,7 +64,7 @@ json=no
 [cdn_game]
 url=https://cdn.espn.com/core/soccer/game?xhr=1&gameId=401932555
 curl_exit=0
-http|content_type|bytes|effective_url=200|text/html;charset=UTF-8|222458|http://cdn.espn.com/core/soccer/match?gameId=401932555
+http|content_type|bytes|effective_url=200|text/html;charset=UTF-8|223629|http://cdn.espn.com/core/soccer/match?gameId=401932555
 json=no
 
 [core_odds]
